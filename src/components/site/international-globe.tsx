@@ -1,7 +1,6 @@
 "use client";
 
 import { Link } from "@tanstack/react-router";
-import { Globe } from "lucide-react";
 import { Globe3D, type GlobeMarker } from "@/components/ui/3d-globe";
 import { Button } from "@/components/ui/button";
 import { WhatsAppButton } from "@/components/site/sections";
@@ -124,16 +123,16 @@ export function InternationalGlobeShowcase() {
         </div>
       </div>
 
-      {/* 3D Globe Container — vertically centered and elevated */}
-      <div className="relative -mt-6 h-[400px] w-full sm:h-[460px] md:absolute md:-right-12 md:top-1/2 md:-translate-y-1/2 md:h-[560px] md:w-[560px] lg:right-0 lg:h-[640px] lg:w-[640px]">
+      {/* 3D Globe Container — centered within card */}
+      <div className="relative mx-auto h-[400px] w-full sm:h-[460px] md:absolute md:inset-y-0 md:right-0 md:flex md:h-full md:w-[520px] md:items-center md:justify-center lg:w-[600px]">
         <Globe3D
-          className="h-full w-full"
+          className="h-full w-full md:h-[520px] md:w-[520px] lg:h-[600px] lg:w-[600px]"
           markers={internationalMarkers}
           config={{
             atmosphereColor: "#4da6ff",
             atmosphereIntensity: 20,
             bumpScale: 5,
-            autoRotateSpeed: 0.3,
+            autoRotateSpeed: 0.8,
           }}
         />
       </div>
