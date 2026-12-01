@@ -30,8 +30,8 @@ function Index() {
     <>
       <Hero />
       <TrustBar />
-      <OneSupplierSection />
       <ProductsSection />
+      <OneSupplierSection />
       <IndustriesSection />
       <HowItWorksSection />
       <WhySection />
