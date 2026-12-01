@@ -21,6 +21,7 @@ import { ProductRangeGallery } from "@/components/site/product-range-gallery";
 import { QuoteCTA } from "@/components/site/sections";
 import { takeawayPaperBags, takeawayPaperBoxes } from "@/data/takeaway-packaging-range";
 import { foodBoxesRange } from "@/data/food-boxes-range";
+import { napkinsTissuesRange } from "@/data/napkins-tissues-range";
 import { buildWhatsAppUrl } from "@/config/business-facts";
 
 export const Route = createFileRoute("/products/$slug")({
@@ -171,6 +172,20 @@ function ProductDetailPage() {
 
       {/* Product Range Gallery (Custom Paper Cups only) */}
       {product.slug === "custom-paper-cups" && <PaperCupRangeSection />}
+
+      {/* Napkin & Tissue Range Gallery (Custom Napkins & Tissues only) */}
+      {product.slug === "custom-napkins-tissues" && (
+        <ProductRangeGallery
+          headingId="napkins-tissues-range-heading"
+          title="Napkin & Tissue Range"
+          subtitle="Explore our plain and custom printed paper napkins for cafes, coffee counters, and dining tables."
+          items={napkinsTissuesRange}
+          quoteProductSlug="custom-napkins-tissues"
+          sectionClassName="section-pad bg-muted/30 border-y border-border/40"
+          gridClassName="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          showCardQuoteLink
+        />
+      )}
 
       {/* Pizza Box Sizes Gallery (Custom Pizza Boxes only) */}
       {product.slug === "custom-pizza-boxes" && <PizzaBoxSizesSection />}

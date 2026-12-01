@@ -18,6 +18,9 @@ export interface ProductRangePhoto {
   /** Natural, descriptive alt text derived from the product title and description */
   alt: string;
   fileName: string;
+  width?: number;
+  height?: number;
+  fit?: "cover" | "contain";
 }
 
 export interface ProductRangeItem {
@@ -34,6 +37,7 @@ export interface ProductRangeGalleryProps {
   items: ProductRangeItem[];
   quoteProductSlug: string;
   sectionClassName?: string;
+  gridClassName?: string;
   eagerFirstImage?: boolean;
   showCardQuoteLink?: boolean;
 }
@@ -62,8 +66,8 @@ export function RangePicture({
       <img
         src={photo.webp}
         alt={photo.alt}
-        width={1024}
-        height={1024}
+        width={photo.width ?? 1024}
+        height={photo.height ?? 1024}
         loading={loading}
         decoding="async"
         fetchPriority={fetchPriority}
@@ -80,6 +84,7 @@ export function ProductRangeGallery({
   items,
   quoteProductSlug,
   sectionClassName = "section-pad bg-muted/30 border-y border-border/40",
+  gridClassName: customGridClassName,
   eagerFirstImage = false,
   showCardQuoteLink = false,
 }: ProductRangeGalleryProps) {
@@ -119,13 +124,14 @@ export function ProductRangeGallery({
   const activePhoto = lightbox ? lightbox.item.photos[lightbox.photoIndex] : undefined;
 
   const gridClassName =
-    items.length === 1
+    customGridClassName ??
+    (items.length === 1
       ? "mx-auto grid max-w-sm grid-cols-1 gap-6"
       : items.length === 2
         ? "mx-auto grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2"
         : items.length === 3
           ? "mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
-          : "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
+          : "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4");
 
   return (
     <section aria-labelledby={headingId} className={sectionClassName}>
@@ -155,13 +161,19 @@ export function ProductRangeGallery({
                   type="button"
                   onClick={() => openLightbox(item, 0)}
                   aria-label={`View photo gallery for ${item.title}`}
-                  className="group relative aspect-square w-full cursor-pointer overflow-hidden bg-muted/20 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
+                  className={`group relative aspect-square w-full cursor-pointer overflow-hidden text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2 ${
+                    mainPhoto.fit === "contain" ? "bg-white p-4" : "bg-muted/20"
+                  }`}
                 >
                   <RangePicture
                     photo={mainPhoto}
                     loading={isPriority ? "eager" : "lazy"}
                     fetchPriority={isPriority ? "high" : "auto"}
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    className={
+                      mainPhoto.fit === "contain"
+                        ? "h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                        : "h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    }
                   />
                   <span
                     aria-hidden="true"
@@ -176,9 +188,11 @@ export function ProductRangeGallery({
                   <h3 className="font-display text-base font-semibold leading-snug text-foreground">
                     {item.title}
                   </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {item.description}
-                  </p>
+                  {item.description && (
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {item.description}
+                    </p>
+                  )}
 
                   <div className="mt-auto pt-4">
                     {/* Thumbnail Strip for Extra Angles */}
@@ -259,7 +273,7 @@ export function ProductRangeGallery({
                 {lightbox.item.title}
               </DialogTitle>
               <DialogDescription className="text-sm text-muted-foreground">
-                {lightbox.item.description}
+                {lightbox.item.description || activePhoto.alt}
                 {lightbox.item.photos.length > 1
                   ? ` — Photo ${lightbox.photoIndex + 1} of ${lightbox.item.photos.length}`
                   : ""}
@@ -334,7 +348,9 @@ export function ProductRangeGallery({
 
             <div className="flex flex-col gap-3 border-t border-border/40 pt-3 sm:flex-row sm:items-center sm:justify-between">
               <p className="text-xs text-muted-foreground">
-                Use Left/Right arrow keys to browse photos, or Esc to close.
+                {lightbox.item.photos.length > 1
+                  ? "Use Left/Right arrow keys to browse photos, or Esc to close."
+                  : "Press Esc to close."}
               </p>
               <Button asChild size="sm">
                 <Link to="/quote" search={{ product: quoteProductSlug }}>
