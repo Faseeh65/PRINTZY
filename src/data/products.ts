@@ -164,16 +164,17 @@ export const products: Product[] = [
     title: "Custom Pizza Boxes",
     metaTitle: "Custom Pizza Boxes with Logo Pakistan | Printzy",
     metaDescription:
-      "Strong, printed corrugated pizza boxes in 7 to 16 inch sizes. Grease-resistant, rigid fluting. Free mockup, delivery across Pakistan.",
+      "Strong, printed corrugated pizza boxes in 7 to 16 inch sizes (including 8x8x2, 10x10x2, 13x13x2, and 16x16x2). Free mockup, delivery across Pakistan.",
     h1: "Custom Printed Pizza Boxes in Pakistan",
     benefit:
       "Sturdy, grease-resistant corrugated boxes that keep pizza hot, crust crisp, and branding intact.",
     intro:
-      "A pizza box is your brand's billboard on every delivery bike and every customer dining table. Printzy manufactures rigid, food-grade corrugated pizza boxes tailored to maintain structural strength under hot, steamy food. Available in kraft or white outer boards with crisp custom logo printing across sizes from 7-inch personal pans to 16-inch family pies.",
+      "A pizza box is your brand's billboard on every delivery bike and every customer dining table. Printzy manufactures rigid, food-grade corrugated pizza boxes tailored to maintain structural strength under hot, steamy food. Available in kraft or white outer boards with custom logo print or plain options across sizes from 7-inch personal pans and 8x8x2 Small to 16x16x2 XL family boxes.",
     image: images.food,
     imageAlt: "Custom printed corrugated kraft pizza boxes with restaurant branding",
     specs: {
-      sizes: '7", 9", 10", 11", 12", 14", 16" standard & custom cutter formats',
+      sizes:
+        '8x8x2" (Small), 10x10x2" (Medium), 13x13x2" (Large), 16x16x2" (XL), plus custom 7"–16" formats',
       material: "High-burst corrugated board (E-flute / B-flute micro-fluting)",
       printMethod: "Direct flexographic printing or high-resolution litho-laminated offset",
       colours: "1 to 4 spot colours or full-colour process",
@@ -246,7 +247,7 @@ export const products: Product[] = [
     faqs: [
       {
         q: "What sizes of pizza boxes do you manufacture?",
-        a: "We manufacture standard 7-inch, 9-inch, 10-inch, 12-inch, 14-inch, and 16-inch boxes, as well as custom rectangular calzone and garlic bread boxes.",
+        a: 'We manufacture standard 8x8x2" (Small), 10x10x2" (Medium), 13x13x2" (Large), and 16x16x2" (XL) brown kraft pizza boxes (in both custom logo print and plain styles), along with 7" to 16" and custom calzone dimensions.',
       },
       {
         q: "Will the box collapse when riders stack orders on delivery bikes?",

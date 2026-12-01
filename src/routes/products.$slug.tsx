@@ -16,6 +16,7 @@ import { responsiveImageProps } from "@/data/images";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { PaperCupRangeSection } from "@/components/site/paper-cup-range";
+import { PizzaBoxSizesSection } from "@/components/site/pizza-box-sizes";
 import { ProductRangeGallery } from "@/components/site/product-range-gallery";
 import { QuoteCTA } from "@/components/site/sections";
 import { takeawayPaperBags, takeawayPaperBoxes } from "@/data/takeaway-packaging-range";
@@ -47,6 +48,7 @@ export const Route = createFileRoute("/products/$slug")({
           "@type": "Brand",
           name: site.name,
         },
+        ...(p.specs.sizes ? { size: p.specs.sizes } : {}),
       },
     });
   },
@@ -169,6 +171,9 @@ function ProductDetailPage() {
 
       {/* Product Range Gallery (Custom Paper Cups only) */}
       {product.slug === "custom-paper-cups" && <PaperCupRangeSection />}
+
+      {/* Pizza Box Sizes Gallery (Custom Pizza Boxes only) */}
+      {product.slug === "custom-pizza-boxes" && <PizzaBoxSizesSection />}
 
       {/* Food Bowls, Buckets & Dessert Cups Gallery (Custom Food Boxes only) */}
       {product.slug === "custom-food-boxes" && (
