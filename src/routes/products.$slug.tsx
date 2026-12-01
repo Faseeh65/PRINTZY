@@ -260,13 +260,11 @@ function ProductDetailPage() {
         <div className="container-site">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
-              {product.slug === "custom-mailer-gift-boxes"
-                ? "Options Tailored to Your Products & Unboxing Experience"
-                : product.slug === "cup-sleeves-stickers"
-                  ? "Custom Branding & Size Formats"
-                  : product.slug === "custom-paper-bags"
-                    ? "Options Tailored to Your Retail Store & Budget"
-                    : "Options Tailored to Your Menu & Budget"}
+              {product.slug === "cup-sleeves-stickers"
+                ? "Custom Branding & Size Formats"
+                : product.slug === "custom-paper-bags"
+                  ? "Options Tailored to Your Retail Store & Budget"
+                  : "Options Tailored to Your Menu & Budget"}
             </h2>
           </div>
 
@@ -294,11 +292,9 @@ function ProductDetailPage() {
         <div className="container-site">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
-              {product.slug === "custom-mailer-gift-boxes"
-                ? "Trusted by E-Commerce, Retailers & Growing Brands"
-                : product.slug === "custom-paper-bags"
-                  ? "Trusted by Retail Stores, Boutiques & Restaurants"
-                  : "Packaging Options for Growing Businesses"}
+              {product.slug === "custom-paper-bags"
+                ? "Trusted by Retail Stores, Boutiques & Restaurants"
+                : "Packaging Options for Growing Businesses"}
             </h2>
           </div>
 

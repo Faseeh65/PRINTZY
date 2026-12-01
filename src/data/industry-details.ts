@@ -323,25 +323,25 @@ export const industryDetails: Record<string, IndustryDetail> = {
   ecommerce: {
     slug: "ecommerce",
     name: "E-Commerce & Retail",
-    metaTitle: "Custom Printed Mailer Boxes & E-commerce Packaging | Printzy",
+    metaTitle: "Custom Printed E-commerce Packaging & Bags | Printzy",
     metaDescription:
-      "Corrugated mailer boxes, retail shopping bags, and branded stickers for Pakistani online stores. Contact us to discuss options for your brand.",
+      "Custom packaging boxes, retail shopping bags, and branded stickers for Pakistani online stores. Contact us to discuss options for your brand.",
     h1: "Custom Printed Packaging for E-Commerce and Retail Brands",
     heroText:
-      "In e-commerce, the unboxing moment is your brand's physical handshake. Printzy crafts rigid corrugated mailer boxes, branded tissue wrap, luxury kraft carry bags, and seal stickers that delight customers and spark unboxing videos.",
+      "In e-commerce, the unboxing moment is your brand's physical handshake. Printzy crafts custom product boxes, branded tissue wrap, luxury kraft carry bags, and seal stickers that delight customers and elevate brand recall.",
     overview:
-      "Shipping directly to customer doorsteps via courier services (TCS, Leopards, Trax, Call Courier) exposes fragile parcels to rigorous handling. Flimsy flyer bags offer zero protection and feel cheap. Printzy's E-flute corrugated mailer boxes combine robust shipping protection with vibrant inside-and-out full-colour branding, turning practical transit parcels into shareable marketing assets.",
+      "Shipping directly to customer doorsteps via courier services (TCS, Leopards, Trax, Call Courier) exposes fragile parcels to rigorous handling. Plain generic packaging blends into the crowd. Printzy's sturdy paperboard cartons, kraft carrier bags, and branded seal stickers turn practical transit deliveries into memorable brand touchpoints.",
     keyChallengesSolved: [
-      "Rigid crush-resistant corrugated flute eliminating transit crushing and product return rates.",
-      "Inside-lid printing capability for personalized welcome messages, discount codes, or founder notes.",
+      "Durable packaging cartons and reinforced paper bags engineered for safer parcel transit.",
+      "Coordinated wrapping tissues and custom logo stickers for personalized brand presentation.",
       "Accessible order quantities allowing indie apparel, cosmetic, and artisanal brands to launch professionally.",
     ],
     recommendedProducts: [
       {
-        title: "Custom Mailer & Gift Boxes",
-        slug: "custom-mailer-gift-boxes",
+        title: "Takeaway & Bundled Sets",
+        slug: "custom-takeaway-packaging",
         reason:
-          "Ear-lock roll-end mailers built from durable corrugated board with optional interior printing.",
+          "Coordinated boxes, bags, and stickers produced in matching colour runs for unified retail presentation.",
       },
       {
         title: "Printed Paper Bags",
@@ -364,34 +364,34 @@ export const industryDetails: Record<string, IndustryDetail> = {
     ],
     packagingChecklist: [
       {
-        item: "Interior Printing Impact",
-        tip: "Print a bold welcome note or referral discount code on the inside lid so it's the very first thing customers see.",
+        item: "Consistent Brand Detailing",
+        tip: "Pair kraft or white boxes with custom logo seal stickers and branded wrapping tissue for a cohesive unboxing reveal.",
       },
       {
         item: "Courier Standard Sizing",
-        tip: "Size your boxes to fit within standard courier volumetric weight tiers to avoid unexpected shipping surcharges.",
+        tip: "Size your packaging to fit within standard courier volumetric weight tiers to avoid unexpected shipping surcharges.",
       },
       {
-        item: "Self-Locking Ear Tabs",
-        tip: "Choose roll-end tuck-front (RETF) mailer styles with dust flaps so packages remain securely closed without excessive messy tape.",
+        item: "Secure Tamper Sealing",
+        tip: "Add branded tamper-evident closure stickers on cartons and carrier bags so parcels stay sealed through transit.",
       },
       {
         item: "Eco Messaging",
-        tip: "Include a 100% recyclable paper logo on the bottom flap to resonate with eco-conscious online buyers.",
+        tip: "Include a 100% recyclable paper logo on your bags and cartons to resonate with eco-conscious online buyers.",
       },
     ],
     faqs: [
       {
-        q: "Can you print on both the inside and outside of mailer boxes?",
-        a: "Yes. We offer double-sided printing so you can feature bold exterior branding and an inspiring interior reveal message.",
+        q: "Can you bundle branded bags, stickers, and tissue paper in one order?",
+        a: "Yes. We coordinate colours and finishes across your bags, cartons, stickers, and wrapping tissue in a unified production run.",
       },
       {
-        q: "Do your mailer boxes require shipping tape to stay closed?",
-        a: "Our roll-end tuck-front mailers feature friction-locking ear tabs that stay securely closed, though a branded seal sticker is recommended.",
+        q: "Do you print branded tamper seals for courier parcels?",
+        a: "Yes. Custom die-cut seal stickers are ideal for securing folded cartons, polybags, and takeaway carrier bags.",
       },
       {
-        q: "What weight can your corrugated mailer boxes safely carry?",
-        a: "Depending on board grade, our E-flute and B-flute mailers safely support 3kg to 10kg loads without buckling.",
+        q: "Are kraft carrier bags strong enough for retail and e-commerce orders?",
+        a: "Yes. We manufacture reinforced kraft and art-paper carry bags in multiple GSM weights suited for apparel, cosmetics, and retail goods.",
       },
     ],
   },
@@ -414,10 +414,10 @@ export const industryDetails: Record<string, IndustryDetail> = {
     ],
     recommendedProducts: [
       {
-        title: "Custom Mailer & Gift Boxes",
-        slug: "custom-mailer-gift-boxes",
+        title: "Custom Paper Cups",
+        slug: "custom-paper-cups",
         reason:
-          "Rigid luxury gift boxes with magnetic closures or two-piece slip lids for VIP presentation.",
+          "Branded cups for seminars, executive events, office hospitality, and exhibition booths.",
       },
       {
         title: "Luxury Paper Bags",
@@ -490,10 +490,10 @@ export const industryDetails: Record<string, IndustryDetail> = {
     ],
     recommendedProducts: [
       {
-        title: "Custom Gift & Favor Boxes",
-        slug: "custom-mailer-gift-boxes",
+        title: "Custom Food & Sweet Boxes",
+        slug: "custom-food-boxes",
         reason:
-          "Elegant two-piece favor boxes and rigid sweets cartons with satin ribbon attachments.",
+          "Custom printed favour boxes and sweets cartons tailored to match wedding and event aesthetics.",
       },
       {
         title: "Custom Printed Napkins",

@@ -792,124 +792,17 @@ export const products: Product[] = [
     ],
     relatedSlugs: ["custom-paper-cups", "custom-food-boxes", "custom-paper-bags"],
   },
-  {
-    slug: "custom-mailer-gift-boxes",
-    title: "Custom Mailer & Gift Boxes",
-    metaTitle: "Custom Mailer & Gift Boxes with Logo Pakistan | Printzy",
-    metaDescription:
-      "Corrugated mailer boxes and gift packaging for e-commerce, corporate gifting and events. Free 3D proof, delivery across Pakistan.",
-    h1: "Custom Printed Mailer and Gift Boxes in Pakistan",
-    benefit:
-      "Premium corrugated mailer boxes engineered for memorable e-commerce unboxing and corporate gifting.",
-    intro:
-      "For e-commerce brands, subscription boxes, and corporate gifting, packaging contributes to the unboxing experience. Printzy makes corrugated mailer boxes with front tuck flaps and self-locking wings. Box construction and print options depend on the product specification.",
-    image: images.boxes,
-    imageAlt: "Custom printed kraft corrugated mailer boxes with locking tuck flap",
-    specs: {
-      sizes:
-        'Custom dimensions manufactured to your product specifications (e.g. 6x6x2", 9x6x3", 12x9x4", 14x10x5")',
-      material: "Rigid corrugated E-flute / B-flute with kraft, bleached white, or art paper liner",
-      printMethod: "High-resolution offset litho printing or direct digital UV printing",
-      colours: "Single colour minimalist print to full-coverage exterior and interior CMYK",
-      finish: "Soft-touch matte laminate, gloss varnish, spot UV, or metallic foil stamping",
-      moq: "Flexible run sizes available. Contact on WhatsApp for optimal tier volume.",
-      leadTime: "8–12 working days after artwork approval",
-      packing: "Flat-packed in protective master cartons with corner guards",
-    },
-    printOptions: [
-      {
-        title: "Interior & Exterior Double-Sided Print",
-        description:
-          "Print a minimalist brand exterior combined with a vibrant, welcoming surprise pattern or greeting on the inside lid for viral unboxing videos.",
-      },
-      {
-        title: "Self-Locking Front Tuck Flap",
-        description:
-          "Engineered with dust flaps and double-walled side panels that lock firmly into place, providing maximum rigidity and tamper resistance without exterior tape.",
-      },
-      {
-        title: "Custom Cut Foam & Paper Inserts",
-        description:
-          "Available with custom die-cut cardboard or velvet foam inserts to hold bottles, apparel, cosmetics, or corporate gift items firmly in position.",
-      },
-    ],
-    industries: [
-      {
-        name: "E-Commerce & D2C Brands",
-        slug: "ecommerce",
-        useCase: "Apparel, skincare, cosmetics, and jewelry shipping boxes.",
-      },
-      {
-        name: "Corporate Gifting & HR",
-        slug: "corporate-gifting",
-        useCase: "Employee welcome kits, executive holiday gifts, and brand merchandise.",
-      },
-      {
-        name: "Specialty Bakeries & Confectionery",
-        slug: "bakeries",
-        useCase: "Luxury gift boxes for macaroons, artisan chocolates, and festive sweets.",
-      },
-    ],
-    pricingGuidance:
-      "Pricing is based on box volume (length x width x depth), board fluting, print coverage (1 side vs 2 sides), and finishing treatments. Request a quote with your product dimensions for exact tier rates.",
-    orderingSteps: [
-      {
-        step: 1,
-        title: "Provide Product Dimensions",
-        description:
-          "Tell us what you are shipping and the internal box length, width, and depth you need.",
-      },
-      {
-        step: 2,
-        title: "Die-Line & 3D Mockup",
-        description:
-          "We provide an exact die-line template for your artwork and generate a 3D digital mockup.",
-      },
-      {
-        step: 3,
-        title: "Approve Proof",
-        description: "Confirm locking tabs, panel alignments, and print colours.",
-      },
-      {
-        step: 4,
-        title: "Precision Die-Cut & Delivery",
-        description:
-          "Boxes are printed, die-cut, packed flat, and delivered directly to your fulfillment warehouse.",
-      },
-    ],
-    faqs: [
-      {
-        q: "Can I ship these boxes directly through courier without an outer bag?",
-        a: "Yes. Our mailer boxes are constructed from heavy-gauge corrugated board with self-locking tabs built specifically to withstand courier transit across Pakistan.",
-      },
-      {
-        q: "Can I print both on the outside and inside of the mailer box?",
-        a: "Yes. Full-color double-sided printing (outside + inside lid and base) is one of our most popular unboxing features.",
-      },
-      {
-        q: "What is the minimum order quantity for custom mailer boxes?",
-        a: "Minimum order quantities are structured to support both boutique launches and volume e-commerce runs. Contact on WhatsApp for exact tier volume options.",
-      },
-      {
-        q: "Do you supply custom tissue paper and branded stickers to match?",
-        a: "Yes. We offer coordinated branded tissue wrap and sticker seals to complete your brand unboxing presentation.",
-      },
-    ],
-    relatedSlugs: ["custom-paper-bags", "cup-sleeves-stickers", "custom-food-boxes"],
-  },
 ];
 
 // Helper to look up products by canonical slug or legacy alias
 const legacySlugAliases: Record<string, string> = {
   cups: "custom-paper-cups",
-  boxes: "custom-mailer-gift-boxes",
   food: "custom-food-boxes",
   "pizza-food-boxes": "custom-pizza-boxes",
   takeaway: "custom-takeaway-packaging",
   tissues: "custom-napkins-tissues",
   "paper-bags": "custom-paper-bags",
   "sleeves-stickers": "cup-sleeves-stickers",
-  other: "custom-mailer-gift-boxes",
 };
 
 const quoteDatabaseProductSlugs = new Set([

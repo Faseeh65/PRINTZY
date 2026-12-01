@@ -13,10 +13,7 @@ describe("database product slug resolution", () => {
     expect(resolveDatabaseProductSlug(frontendSlug)).toBe(databaseSlug);
   });
 
-  it.each(["custom-mailer-gift-boxes", "custom-food-boxes"])(
-    "leaves unconfirmed slug %s unresolved",
-    (frontendSlug) => {
-      expect(resolveDatabaseProductSlug(frontendSlug)).toBe(frontendSlug);
-    },
-  );
+  it("leaves unconfirmed slug custom-food-boxes unresolved", () => {
+    expect(resolveDatabaseProductSlug("custom-food-boxes")).toBe("custom-food-boxes");
+  });
 });

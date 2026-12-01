@@ -22,7 +22,7 @@ export const industries = [
   {
     title: "Retail & E-commerce",
     slug: "ecommerce",
-    text: "Mailer boxes and bags for a memorable unboxing.",
+    text: "Custom bags, boxes and seal stickers for a memorable unboxing.",
   },
   {
     title: "Corporate Gifting",

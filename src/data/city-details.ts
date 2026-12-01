@@ -127,10 +127,10 @@ export const cityDetails: Record<string, CityDetail> = {
           "Single and double-wall cups for chai spots, karak counters, and cold beverage bars.",
       },
       {
-        title: "Custom Mailer Boxes",
-        slug: "custom-mailer-gift-boxes",
+        title: "Custom Paper Bags",
+        slug: "custom-paper-bags",
         reason:
-          "E-commerce shipping boxes for Karachi's thriving direct-to-consumer online brands.",
+          "Branded kraft and bleached white bags for Karachi retail stores, cafes, and takeaway brands.",
       },
       {
         title: "Custom Takeaway Packaging",
@@ -167,7 +167,7 @@ export const cityDetails: Record<string, CityDetail> = {
     cityName: "Islamabad & Rawalpindi",
     metaTitle: "Custom Packaging Printing Islamabad & Rawalpindi | Printzy",
     metaDescription:
-      "Custom packaging options for Islamabad and Rawalpindi businesses, including branded cups, mailer boxes, and food cartons. Contact us for a quote.",
+      "Custom packaging options for Islamabad and Rawalpindi businesses, including branded cups, paper bags, and food cartons. Contact us for a quote.",
     h1: "Custom Printed Packaging for Islamabad & Rawalpindi Businesses",
     intro:
       "From diplomatic enclaves and trendy F-6, F-7, and F-10 cafe strips to commercial hubs in Bahria Town and Saddar Rawalpindi, Islamabad demands refined, eco-conscious, and polished brand presentation. Printzy supplies custom packaging that reflects your brand's prestige.",
@@ -191,10 +191,10 @@ export const cityDetails: Record<string, CityDetail> = {
           "Minimalist, aesthetic double-wall cups popular with Islamabad's specialty coffee crowd.",
       },
       {
-        title: "Custom Mailer & Gift Boxes",
-        slug: "custom-mailer-gift-boxes",
+        title: "Custom Food Boxes",
+        slug: "custom-food-boxes",
         reason:
-          "Refined presentation boxes for Islamabad corporate gifts, NGO kits, and luxury retail.",
+          "Refined presentation food cartons and takeaway boxes for Islamabad bakeries, cafes, and events.",
       },
       {
         title: "Custom Printed Napkins",
@@ -290,7 +290,7 @@ export const cityDetails: Record<string, CityDetail> = {
       },
       {
         q: "Do you supply retail packaging for Faisalabad textile and apparel brands?",
-        a: "Yes. In addition to food packaging, we manufacture custom mailer boxes, product boxes, and branded shopping bags for textile and garment companies.",
+        a: "Yes. In addition to food packaging, we manufacture custom printed product cartons and branded shopping bags for textile and garment companies.",
       },
       {
         q: "What payment methods are supported for Faisalabad orders?",

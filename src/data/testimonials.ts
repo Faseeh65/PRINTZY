@@ -13,7 +13,7 @@ export const testimonials = [
   },
   {
     quote:
-      "Our mailer boxes made unboxing feel premium without needing a huge minimum order. Great for a growing brand.",
+      "Our custom boxes and paper bags made unboxing feel premium without needing a huge minimum order. Great for a growing brand.",
     name: "Bilal K.",
     role: "Founder, ThreadBox",
   },
