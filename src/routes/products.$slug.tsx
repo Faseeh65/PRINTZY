@@ -189,6 +189,31 @@ function ProductDetailPage() {
         />
       )}
 
+      {/* Takeaway Packaging Galleries (Custom Takeaway Packaging only) */}
+      {product.slug === "custom-takeaway-packaging" && (
+        <>
+          <ProductRangeGallery
+            headingId="takeaway-paper-bags-heading"
+            title="Paper Bags"
+            subtitle="Explore takeaway carrier bags in brown kraft and bleached white finishes across cafe, bakery, meal, and retail sizes."
+            items={takeawayPaperBags}
+            quoteProductSlug="custom-takeaway-packaging"
+            sectionClassName="section-pad bg-background border-t border-border/40"
+            eagerFirstImage
+            showCardQuoteLink
+          />
+          <ProductRangeGallery
+            headingId="takeaway-paper-boxes-heading"
+            title="Paper Boxes"
+            subtitle="Takeaway food boxes designed for hot meals, burgers, fries, and sauces with crisp brand presentation."
+            items={takeawayPaperBoxes}
+            quoteProductSlug="custom-takeaway-packaging"
+            sectionClassName="section-pad bg-muted/30 border-y border-border/40"
+            showCardQuoteLink
+          />
+        </>
+      )}
+
       {/* Technical Specifications Table */}
       <section className="section-pad bg-background">
         <div className="container-site max-w-4xl">
@@ -391,30 +416,6 @@ function ProductDetailPage() {
           </ol>
         </div>
       </section>
-
-      {/* Takeaway Packaging Galleries (Custom Takeaway Packaging only) */}
-      {product.slug === "custom-takeaway-packaging" && (
-        <>
-          <ProductRangeGallery
-            headingId="takeaway-paper-bags-heading"
-            title="Paper Bags"
-            subtitle="Explore takeaway carrier bags in brown kraft and bleached white finishes across cafe, bakery, meal, and retail sizes."
-            items={takeawayPaperBags}
-            quoteProductSlug="custom-takeaway-packaging"
-            sectionClassName="section-pad bg-muted/30 border-t border-border/40"
-            showCardQuoteLink
-          />
-          <ProductRangeGallery
-            headingId="takeaway-paper-boxes-heading"
-            title="Paper Boxes"
-            subtitle="Takeaway food boxes designed for hot meals, burgers, fries, and sauces with crisp brand presentation."
-            items={takeawayPaperBoxes}
-            quoteProductSlug="custom-takeaway-packaging"
-            sectionClassName="section-pad bg-background border-t border-border/40"
-            showCardQuoteLink
-          />
-        </>
-      )}
 
       {/* Product-Specific FAQ (100% Crawlable in SSR HTML) */}
       <section className="section-pad bg-muted/30">

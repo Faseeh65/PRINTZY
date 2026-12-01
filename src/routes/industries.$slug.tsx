@@ -82,6 +82,75 @@ function IndustryDetailPage() {
             </ol>
           </nav>
 
+          {/* Featured Food Bowls & Containers Strip (food/dessert sectors) */}
+          {featuredFoodContainers.length > 0 && (
+            <div className="space-y-6">
+              <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <h2 className="text-2xl font-bold text-foreground">
+                    Featured Food Bowls & Containers for {industry.name}
+                  </h2>
+                  <p className="mt-1 text-sm text-muted-foreground">
+                    Ready-to-brand bowls, buckets, and dessert containers available for bulk orders.
+                  </p>
+                </div>
+                <Link
+                  to="/products/$slug"
+                  params={{ slug: "custom-food-boxes" }}
+                  className="inline-flex items-center gap-1 font-display text-sm font-semibold text-secondary hover:underline shrink-0"
+                >
+                  <span>View all Food Boxes &amp; Bowls</span>
+                  <ChevronRight className="size-4" aria-hidden="true" />
+                </Link>
+              </div>
+
+              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {featuredFoodContainers.map((item) => {
+                  const mainPhoto = item.photos[0];
+                  if (!mainPhoto) return null;
+                  return (
+                    <article
+                      key={item.id}
+                      className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft card-lift"
+                    >
+                      <div className="aspect-square overflow-hidden bg-muted/20">
+                        <RangePicture
+                          photo={mainPhoto}
+                          loading="lazy"
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                      <div className="flex flex-1 flex-col p-4">
+                        <h3 className="font-display text-sm font-semibold text-foreground leading-snug">
+                          {item.title}
+                        </h3>
+                        <p className="mt-1.5 flex-1 text-xs text-muted-foreground leading-relaxed">
+                          {item.description}
+                        </p>
+                        <div className="mt-3 pt-3 border-t border-border/60 flex items-center justify-between gap-2">
+                          <Link
+                            to="/products/$slug"
+                            params={{ slug: "custom-food-boxes" }}
+                            className="text-xs font-semibold text-secondary hover:underline"
+                          >
+                            View Range
+                          </Link>
+                          <Link
+                            to="/quote"
+                            search={{ product: "custom-food-boxes" }}
+                            className="text-xs font-semibold text-primary hover:underline"
+                          >
+                            Get Quote
+                          </Link>
+                        </div>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          )}
+
           {/* Overview & Market Reality */}
           <div className="grid gap-8 lg:grid-cols-3">
             <div className="lg:col-span-2 space-y-6">
@@ -199,75 +268,6 @@ function IndustryDetailPage() {
               )}
             </div>
           </div>
-
-          {/* Featured Food Bowls & Containers Strip (food/dessert sectors) */}
-          {featuredFoodContainers.length > 0 && (
-            <div className="space-y-6">
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-                <div>
-                  <h2 className="text-2xl font-bold text-foreground">
-                    Featured Food Bowls & Containers for {industry.name}
-                  </h2>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    Ready-to-brand bowls, buckets, and dessert containers available for bulk orders.
-                  </p>
-                </div>
-                <Link
-                  to="/products/$slug"
-                  params={{ slug: "custom-food-boxes" }}
-                  className="inline-flex items-center gap-1 font-display text-sm font-semibold text-secondary hover:underline shrink-0"
-                >
-                  <span>View all Food Boxes &amp; Bowls</span>
-                  <ChevronRight className="size-4" aria-hidden="true" />
-                </Link>
-              </div>
-
-              <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-                {featuredFoodContainers.map((item) => {
-                  const mainPhoto = item.photos[0];
-                  if (!mainPhoto) return null;
-                  return (
-                    <article
-                      key={item.id}
-                      className="flex flex-col overflow-hidden rounded-2xl border border-border bg-card shadow-soft card-lift"
-                    >
-                      <div className="aspect-square overflow-hidden bg-muted/20">
-                        <RangePicture
-                          photo={mainPhoto}
-                          loading="lazy"
-                          className="h-full w-full object-cover"
-                        />
-                      </div>
-                      <div className="flex flex-1 flex-col p-4">
-                        <h3 className="font-display text-sm font-semibold text-foreground leading-snug">
-                          {item.title}
-                        </h3>
-                        <p className="mt-1.5 flex-1 text-xs text-muted-foreground leading-relaxed">
-                          {item.description}
-                        </p>
-                        <div className="mt-3 pt-3 border-t border-border/60 flex items-center justify-between gap-2">
-                          <Link
-                            to="/products/$slug"
-                            params={{ slug: "custom-food-boxes" }}
-                            className="text-xs font-semibold text-secondary hover:underline"
-                          >
-                            View Range
-                          </Link>
-                          <Link
-                            to="/quote"
-                            search={{ product: "custom-food-boxes" }}
-                            className="text-xs font-semibold text-primary hover:underline"
-                          >
-                            Get Quote
-                          </Link>
-                        </div>
-                      </div>
-                    </article>
-                  );
-                })}
-              </div>
-            </div>
-          )}
 
           {/* Mini Checklist */}
           <div className="rounded-2xl border border-border bg-card p-8 shadow-soft">
