@@ -157,7 +157,7 @@ export const products: Product[] = [
         a: "Price cup ke size (single vs double wall), quantity, aur print colours par depend karti hai. Apna required size aur quantity WhatsApp karein, mockup ke saath exact rate mil jayega.",
       },
     ],
-    relatedSlugs: ["cup-sleeves-stickers", "custom-napkins-tissues", "custom-paper-bags"],
+    relatedSlugs: ["cup-sleeves-stickers", "custom-napkins-tissues", "custom-takeaway-packaging"],
   },
   {
     slug: "custom-pizza-boxes",
@@ -265,7 +265,7 @@ export const products: Product[] = [
         a: "Yes. We provide custom printed or plain food-grade greaseproof liners cut precisely to your box dimensions.",
       },
     ],
-    relatedSlugs: ["custom-food-boxes", "custom-takeaway-packaging", "custom-paper-bags"],
+    relatedSlugs: ["custom-food-boxes", "custom-takeaway-packaging", "custom-napkins-tissues"],
   },
   {
     slug: "custom-food-boxes",
@@ -370,7 +370,7 @@ export const products: Product[] = [
         a: "No. Our boxes are pre-glued crash-bottom or self-locking fold designs that pop open instantly during kitchen service.",
       },
     ],
-    relatedSlugs: ["custom-pizza-boxes", "custom-takeaway-packaging", "custom-paper-bags"],
+    relatedSlugs: ["custom-pizza-boxes", "custom-takeaway-packaging", "cup-sleeves-stickers"],
   },
   {
     slug: "custom-takeaway-packaging",
@@ -475,112 +475,7 @@ export const products: Product[] = [
         a: "Absolutely. Once initial artwork is approved, you can reorder individual items whenever needed without re-paying die setup fees.",
       },
     ],
-    relatedSlugs: ["custom-paper-cups", "custom-food-boxes", "custom-paper-bags"],
-  },
-  {
-    slug: "custom-paper-bags",
-    title: "Custom Paper Bags",
-    metaTitle: "Custom Printed Paper Bags with Logo Pakistan | Printzy",
-    metaDescription:
-      "Custom kraft and white paper bags with handles for retail, restaurants and cafes. High strength. Free design proof, nationwide delivery.",
-    h1: "Custom Printed Paper Bags in Pakistan",
-    benefit:
-      "High-strength kraft and white paper carrier bags with sturdy handles that elevate your customer takeaway experience.",
-    intro:
-      "When a customer leaves your store or receives a food delivery, your paper bag is their first physical interaction with your brand. Printzy prints eco-friendly brown kraft and bleached white paper carrier bags built with reinforced handles and durable gusseted bases. Perfect for boutique retail, coffee shops, bakeries, and takeaway food delivery.",
-    image: images.bags,
-    imageAlt: "Custom printed kraft paper carrier bags with handles and company logo",
-    specs: {
-      sizes:
-        'Small (6x8x3"), Medium (8x10x4"), Large (10x14x5"), Takeaway Flat-Bottom (12x12x7") standard & custom dimensions',
-      material: "Heavy-duty virgin brown kraft (120–180 GSM) or premium bleached white kraft",
-      printMethod: "High-precision flexographic or offset printing",
-      colours: "1 to 4 spot colours or full-coverage CMYK print",
-      finish: "Natural textured kraft, smooth matte, or reinforced turn-top rim",
-      moq: "Flexible run sizes available. Contact on WhatsApp for optimal tier volume.",
-      leadTime: "7–10 working days after artwork approval",
-      packing: "Packed flat in heavy protective cartons of 250 or 500 pieces",
-    },
-    printOptions: [
-      {
-        title: "Handle Configurations",
-        description:
-          "Choose twisted paper rope handles for retail luxury, flat folded kraft handles for comfortable food delivery carry, or die-cut D-punch handles for counter convenience.",
-      },
-      {
-        title: "Brown Kraft vs Bleached White",
-        description:
-          "Brown kraft communicates organic sustainability and natural quality. Bleached white kraft produces high-contrast, vivid brand colours that stand out on busy streets.",
-      },
-      {
-        title: "Reinforced Block Bottoms",
-        description:
-          "Engineered with rectangular flat bottoms so bags stay upright on restaurant packing counters without tipping over.",
-      },
-    ],
-    industries: [
-      {
-        name: "Retail & Apparel Boutiques",
-        slug: "ecommerce",
-        useCase: "Luxury shopping bags with twisted rope handles.",
-      },
-      {
-        name: "Cafes & Bakeries",
-        slug: "bakeries",
-        useCase: "Sturdy flat-bottom takeaway bags that hold pastry boxes flat.",
-      },
-      {
-        name: "Restaurants & Delivery",
-        slug: "restaurants",
-        useCase: "Large volume food carrier bags designed to fit multiple food containers.",
-      },
-    ],
-    pricingGuidance:
-      "Bag price is determined by paper weight (GSM), bag dimensions, handle style, and number of printed ink colours. Ordering in higher volume bands provides substantial cost savings per unit.",
-    orderingSteps: [
-      {
-        step: 1,
-        title: "Select Bag Size & Style",
-        description:
-          "Choose small, medium, large, or provide your exact required width, height, and gusset.",
-      },
-      {
-        step: 2,
-        title: "Artwork Placement",
-        description:
-          "Send your logo; we generate a 3D digital bag mockup showing both sides and gusset print.",
-      },
-      {
-        step: 3,
-        title: "Approve Proof",
-        description: "Review print margins, handle alignment, and paper substrate selection.",
-      },
-      {
-        step: 4,
-        title: "Print & Deliver",
-        description:
-          "Bags are printed, handle-assembled, carton-packed, and shipped to your address.",
-      },
-    ],
-    faqs: [
-      {
-        q: "What weight capacity can your paper bags hold?",
-        a: "Our standard 130–150 GSM kraft bags safely support 3kg to 7kg of weight, reinforced with strong adhesive along the bottom fold and handle anchors.",
-      },
-      {
-        q: "Can you print on both sides and on the side gussets?",
-        a: "Yes. We offer full wrap-around printing including front, back, side gussets, and bottom exterior panel.",
-      },
-      {
-        q: "Are the paper bags eco-friendly and biodegradable?",
-        a: "Yes. All our kraft paper bags are 100% recyclable, biodegradable, and made from responsibly managed pulp sources.",
-      },
-      {
-        q: "What is your minimum order quantity for custom printed bags?",
-        a: "Minimum order quantities vary by bag dimensions and handle type. Message us on WhatsApp with your target size for the most economical run size.",
-      },
-    ],
-    relatedSlugs: ["custom-paper-cups", "custom-food-boxes", "custom-takeaway-packaging"],
+    relatedSlugs: ["custom-paper-cups", "custom-food-boxes", "custom-napkins-tissues"],
   },
   {
     slug: "custom-napkins-tissues",
@@ -790,7 +685,7 @@ export const products: Product[] = [
         a: "We will confirm production and delivery timing with your quote.",
       },
     ],
-    relatedSlugs: ["custom-paper-cups", "custom-food-boxes", "custom-paper-bags"],
+    relatedSlugs: ["custom-paper-cups", "custom-food-boxes", "custom-takeaway-packaging"],
   },
 ];
 
@@ -801,7 +696,6 @@ const legacySlugAliases: Record<string, string> = {
   "pizza-food-boxes": "custom-pizza-boxes",
   takeaway: "custom-takeaway-packaging",
   tissues: "custom-napkins-tissues",
-  "paper-bags": "custom-paper-bags",
   "sleeves-stickers": "cup-sleeves-stickers",
 };
 
@@ -809,7 +703,6 @@ const quoteDatabaseProductSlugs = new Set([
   "cups",
   "pizza-food-boxes",
   "takeaway",
-  "paper-bags",
   "tissues",
   "sleeves-stickers",
 ]);

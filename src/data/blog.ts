@@ -253,7 +253,7 @@ export const blogPosts: BlogPost[] = [
     publishedDate: "2026-03-15",
     updatedDate: "2026-04-14",
     readingTime: "9 min read",
-    relatedProductSlugs: ["custom-food-boxes", "custom-paper-bags", "cup-sleeves-stickers"],
+    relatedProductSlugs: ["custom-food-boxes", "custom-takeaway-packaging", "cup-sleeves-stickers"],
     tableOfContents: [
       { id: "what-is-moq", title: "What is an MOQ and Why Does It Exist?" },
       { id: "fixed-costs", title: "The Mechanics of Print: Plates, Dies, and Calibration" },

@@ -57,9 +57,10 @@ export const industryDetails: Record<string, IndustryDetail> = {
         reason: "Absorbent 2-ply napkins with food-safe ink that polish the counter experience.",
       },
       {
-        title: "Takeaway Paper Bags",
-        slug: "custom-paper-bags",
-        reason: "Sturdy flat-bottom kraft bags for pastry-and-coffee breakfast combos.",
+        title: "Takeaway Packaging Sets",
+        slug: "custom-takeaway-packaging",
+        reason:
+          "Coordinated takeaway sets with bags and boxes for pastry-and-coffee breakfast combos.",
       },
     ],
     packagingChecklist: [
@@ -130,10 +131,10 @@ export const industryDetails: Record<string, IndustryDetail> = {
           "Coordinated sets with liner paper, dipping tub sleeves, and branded cutlery packs.",
       },
       {
-        title: "Reinforced Paper Bags",
-        slug: "custom-paper-bags",
+        title: "Custom Printed Napkins",
+        slug: "custom-napkins-tissues",
         reason:
-          "Heavy-duty kraft bags with twisted paper handles that carry multiple meal boxes safely.",
+          "Soft, absorbent 2-ply dining napkins branded cleanly for family dining and dine-in tables.",
       },
     ],
     packagingChecklist: [
@@ -194,9 +195,9 @@ export const industryDetails: Record<string, IndustryDetail> = {
           "Heavy-weight rigid cake boxes (1lb to 5lb) with easy-open side panels for damage-free removal.",
       },
       {
-        title: "Custom Paper Bags",
-        slug: "custom-paper-bags",
-        reason: "Wide-bottom white and kraft bags designed to hold flat cake bases horizontally.",
+        title: "Takeaway Bakery Sets",
+        slug: "custom-takeaway-packaging",
+        reason: "Wide-bottom takeaway bags and coordinated food boxes for safe dessert carry.",
       },
       {
         title: "Custom Printed Napkins",
@@ -280,10 +281,10 @@ export const industryDetails: Record<string, IndustryDetail> = {
           "Aggressive adhesive safety seals that tear upon opening to assure customers of tamper-free meals.",
       },
       {
-        title: "Heavy-Duty Paper Bags",
-        slug: "custom-paper-bags",
+        title: "Custom Pizza Boxes",
+        slug: "custom-pizza-boxes",
         reason:
-          "Reinforced handle bags designed to withstand weight without tearing in courier transit.",
+          "Crush-resistant corrugated boxes engineered to retain heat and crunch across bike transit.",
       },
     ],
     packagingChecklist: [
@@ -342,12 +343,6 @@ export const industryDetails: Record<string, IndustryDetail> = {
         slug: "custom-takeaway-packaging",
         reason:
           "Coordinated boxes, bags, and stickers produced in matching colour runs for unified retail presentation.",
-      },
-      {
-        title: "Printed Paper Bags",
-        slug: "custom-paper-bags",
-        reason:
-          "White and kraft shopping bags with twisted paper or ribbon handles for retail pop-ups and retail stores.",
       },
       {
         title: "Branded Stickers & Labels",
@@ -420,10 +415,10 @@ export const industryDetails: Record<string, IndustryDetail> = {
           "Branded cups for seminars, executive events, office hospitality, and exhibition booths.",
       },
       {
-        title: "Luxury Paper Bags",
-        slug: "custom-paper-bags",
+        title: "Bundled Packaging Sets",
+        slug: "custom-takeaway-packaging",
         reason:
-          "Heavy-weight art paper bags with grosgrain ribbon handles and metallic foil logos.",
+          "Coordinated branded carry bags, event napkins, and gift boxes produced with matched colour standards.",
       },
       {
         title: "Embossed Seal Stickers",
@@ -507,9 +502,9 @@ export const industryDetails: Record<string, IndustryDetail> = {
         reason: "Custom cups for Kashmiri chai stations, cold mocktail counters, and coffee bars.",
       },
       {
-        title: "Custom Favor Bags",
-        slug: "custom-paper-bags",
-        reason: "Luxury gift bags with custom printed gift tags for wedding attendees.",
+        title: "Custom Favor Stickers & Seals",
+        slug: "cup-sleeves-stickers",
+        reason: "Foil and emblem closure seals for wedding favor boxes and celebration packs.",
       },
     ],
     packagingChecklist: [

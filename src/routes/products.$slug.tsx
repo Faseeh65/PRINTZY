@@ -277,9 +277,7 @@ function ProductDetailPage() {
             <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
               {product.slug === "cup-sleeves-stickers"
                 ? "Custom Branding & Size Formats"
-                : product.slug === "custom-paper-bags"
-                  ? "Options Tailored to Your Retail Store & Budget"
-                  : "Options Tailored to Your Menu & Budget"}
+                : "Options Tailored to Your Menu & Budget"}
             </h2>
           </div>
 
@@ -307,9 +305,7 @@ function ProductDetailPage() {
         <div className="container-site">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <h2 className="text-2xl font-bold text-foreground sm:text-3xl">
-              {product.slug === "custom-paper-bags"
-                ? "Trusted by Retail Stores, Boutiques & Restaurants"
-                : "Packaging Options for Growing Businesses"}
+              Packaging Options for Growing Businesses
             </h2>
           </div>
 

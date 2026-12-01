@@ -64,9 +64,9 @@ export const cityDetails: Record<string, CityDetail> = {
           "Greaseproof lock-corner burger cartons and loaded fries packaging built for speedy dining.",
       },
       {
-        title: "Kraft Paper Bags",
-        slug: "custom-paper-bags",
-        reason: "Heavy-duty takeaway bags for bakery purchases and retail boutique carryouts.",
+        title: "Custom Takeaway Packaging",
+        slug: "custom-takeaway-packaging",
+        reason: "Coordinated takeaway sets, bags, and food boxes for Lahore delivery brands.",
       },
     ],
     orderingSteps: [
@@ -127,10 +127,10 @@ export const cityDetails: Record<string, CityDetail> = {
           "Single and double-wall cups for chai spots, karak counters, and cold beverage bars.",
       },
       {
-        title: "Custom Paper Bags",
-        slug: "custom-paper-bags",
+        title: "Cup Sleeves & Stickers",
+        slug: "cup-sleeves-stickers",
         reason:
-          "Branded kraft and bleached white bags for Karachi retail stores, cafes, and takeaway brands.",
+          "Tamper-evident seals, branding labels, and heat sleeves for Karachi retail stores and cafes.",
       },
       {
         title: "Custom Takeaway Packaging",
@@ -202,9 +202,9 @@ export const cityDetails: Record<string, CityDetail> = {
         reason: "Embossed 2-ply dinner napkins that complement upscale restaurant interiors.",
       },
       {
-        title: "Kraft Paper Bags",
-        slug: "custom-paper-bags",
-        reason: "Eco-friendly recyclable kraft shopping bags favoured by green-conscious shoppers.",
+        title: "Takeaway Packaging Sets",
+        slug: "custom-takeaway-packaging",
+        reason: "Coordinated takeaway bags and boxes designed for Islamabad cafes and retailers.",
       },
     ],
     orderingSteps: [
@@ -265,10 +265,10 @@ export const cityDetails: Record<string, CityDetail> = {
           "Rigid micro-flute pizza packaging for local pizzerias that keeps hot food crispy in transit.",
       },
       {
-        title: "Printed Paper Bags",
-        slug: "custom-paper-bags",
+        title: "Takeaway Packaging Sets",
+        slug: "custom-takeaway-packaging",
         reason:
-          "Cost-effective kraft and white retail bags for textile shops, shoe boutiques, and bakeries.",
+          "Cost-effective kraft bags and retail takeaway sets for Faisalabad shops and bakeries.",
       },
       {
         title: "Custom Paper Cups",

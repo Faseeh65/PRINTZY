@@ -6,7 +6,6 @@ describe("database product slug resolution", () => {
     ["custom-paper-cups", "cups"],
     ["custom-pizza-boxes", "pizza-food-boxes"],
     ["custom-takeaway-packaging", "takeaway"],
-    ["custom-paper-bags", "paper-bags"],
     ["custom-napkins-tissues", "tissues"],
     ["cup-sleeves-stickers", "sleeves-stickers"],
   ])("resolves %s to the database slug %s", (frontendSlug, databaseSlug) => {

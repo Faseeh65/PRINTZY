@@ -178,15 +178,6 @@ export const businessFacts: BusinessFacts = {
       startingPrice: null,
       materials: "Coordinated food-grade kraft and coated paperboard",
     },
-    "custom-paper-bags": {
-      slug: "custom-paper-bags",
-      name: "Custom Printed Paper Bags",
-      moq: null, // TODO: Owner to confirm MOQ
-      leadTimeDays: "7–10 working days after artwork approval",
-      sizes: "Small, Medium, Large, and Extra-Large grocery/takeaway formats",
-      startingPrice: null,
-      materials: "100–150 GSM brown kraft & bleached white paper with twisted paper handles",
-    },
     "custom-napkins-tissues": {
       slug: "custom-napkins-tissues",
       name: "Custom Printed Napkins & Tissues",

@@ -218,8 +218,8 @@ export function OneSupplierSection() {
     },
     {
       title: "3. Doorstep & Takeaway",
-      desc: "Reinforced kraft paper bags that carry your full menu safely into customer homes.",
-      slug: "custom-paper-bags",
+      desc: "Coordinated takeaway packaging sets and carrier bags that deliver your menu safely.",
+      slug: "custom-takeaway-packaging",
       img: images.bags,
     },
     {
@@ -300,13 +300,13 @@ export function ProductsSection({ heading = "h2" as "h1" | "h2" }) {
           title="Engineered for Food Brands & Growing Retailers"
           text="Select a category to view full material specifications, print options, and request a tailored quote."
         />
-        {/* Bento grid: featured first item spans 2 cols, balancing the 7-card grid */}
+        {/* Bento grid: first 2 items span 2 cols each on row 1, remaining 4 fill row 2 cleanly */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {products.map((p, idx) => (
             <div
               key={p.slug}
               className={
-                idx === 0
+                idx < 2
                   ? "h-full flex flex-col sm:col-span-1 lg:col-span-2"
                   : "h-full flex flex-col sm:col-span-1"
               }
