@@ -118,6 +118,15 @@ export function ProductRangeGallery({
 
   const activePhoto = lightbox ? lightbox.item.photos[lightbox.photoIndex] : undefined;
 
+  const gridClassName =
+    items.length === 1
+      ? "mx-auto grid max-w-sm grid-cols-1 gap-6"
+      : items.length === 2
+        ? "mx-auto grid max-w-3xl grid-cols-1 gap-6 sm:grid-cols-2"
+        : items.length === 3
+          ? "mx-auto grid max-w-5xl grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
+          : "grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4";
+
   return (
     <section aria-labelledby={headingId} className={sectionClassName}>
       <div className="container-site">
@@ -128,7 +137,7 @@ export function ProductRangeGallery({
           <p className="mt-3 text-base text-muted-foreground">{subtitle}</p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        <div className={gridClassName}>
           {items.map((item, cardIndex) => {
             const mainPhoto = item.photos[0];
             if (!mainPhoto) return null;
@@ -167,70 +176,72 @@ export function ProductRangeGallery({
                   <h3 className="font-display text-base font-semibold leading-snug text-foreground">
                     {item.title}
                   </h3>
-                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
                     {item.description}
                   </p>
 
-                  {/* Thumbnail Strip for Extra Angles */}
-                  {hasMultiple && (
-                    <div
-                      className="mt-4 flex flex-wrap items-center gap-2"
-                      role="group"
-                      aria-label={`More photos of ${item.title}`}
-                    >
-                      {extraPhotos.slice(0, 4).map((photo, extraIdx) => {
-                        const targetIndex = extraIdx + 1;
-                        return (
+                  <div className="mt-auto pt-4">
+                    {/* Thumbnail Strip for Extra Angles */}
+                    {hasMultiple && (
+                      <div
+                        className="mb-4 flex flex-wrap items-center gap-2"
+                        role="group"
+                        aria-label={`More photos of ${item.title}`}
+                      >
+                        {extraPhotos.slice(0, 4).map((photo, extraIdx) => {
+                          const targetIndex = extraIdx + 1;
+                          return (
+                            <button
+                              key={photo.fileName}
+                              type="button"
+                              onClick={() => openLightbox(item, targetIndex)}
+                              aria-label={`Open photo ${targetIndex + 1} of ${item.photos.length} for ${item.title}`}
+                              className="size-12 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-border/60 bg-muted/20 transition-colors hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-1"
+                            >
+                              <RangePicture
+                                photo={photo}
+                                loading="lazy"
+                                className="h-full w-full object-cover"
+                              />
+                            </button>
+                          );
+                        })}
+                        {extraPhotos.length > 4 && (
                           <button
-                            key={photo.fileName}
                             type="button"
-                            onClick={() => openLightbox(item, targetIndex)}
-                            aria-label={`Open photo ${targetIndex + 1} of ${item.photos.length} for ${item.title}`}
-                            className="size-12 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-border/60 bg-muted/20 transition-colors hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-1"
+                            onClick={() => openLightbox(item, 5)}
+                            aria-label={`View ${extraPhotos.length - 4} more photos of ${item.title}`}
+                            className="inline-flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border/60 bg-muted/40 font-display text-xs font-semibold text-foreground transition-colors hover:border-secondary hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                           >
-                            <RangePicture
-                              photo={photo}
-                              loading="lazy"
-                              className="h-full w-full object-cover"
-                            />
+                            +{extraPhotos.length - 4}
                           </button>
-                        );
-                      })}
-                      {extraPhotos.length > 4 && (
-                        <button
-                          type="button"
-                          onClick={() => openLightbox(item, 5)}
-                          aria-label={`View ${extraPhotos.length - 4} more photos of ${item.title}`}
-                          className="inline-flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border/60 bg-muted/40 font-display text-xs font-semibold text-foreground transition-colors hover:border-secondary hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                        )}
+                      </div>
+                    )}
+
+                    {/* Card Actions */}
+                    <div className="flex items-center justify-between gap-2 border-t border-border/40 pt-3">
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={() => openLightbox(item, 0)}
+                        className="min-h-9 px-3 text-xs font-semibold text-secondary hover:bg-accent hover:text-secondary"
+                      >
+                        <Images className="size-4" aria-hidden="true" />
+                        {hasMultiple ? `View all ${item.photos.length} photos` : "View photo"}
+                      </Button>
+                      {showCardQuoteLink && (
+                        <Link
+                          to="/quote"
+                          search={{ product: quoteProductSlug }}
+                          className="inline-flex items-center gap-1 font-display text-xs font-semibold text-primary transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                         >
-                          +{extraPhotos.length - 4}
-                        </button>
+                          <span>Get a Quote</span>
+                          <ArrowRight className="size-3.5" aria-hidden="true" />
+                        </Link>
                       )}
                     </div>
-                  )}
-
-                  {/* Card Actions */}
-                  <div className="mt-4 flex items-center justify-between gap-2 border-t border-border/40 pt-3">
-                    <Button
-                      type="button"
-                      variant="ghost"
-                      size="sm"
-                      onClick={() => openLightbox(item, 0)}
-                      className="min-h-9 px-3 text-xs font-semibold text-secondary hover:bg-accent hover:text-secondary"
-                    >
-                      <Images className="size-4" aria-hidden="true" />
-                      {hasMultiple ? `View all ${item.photos.length} photos` : "View photo"}
-                    </Button>
-                    {showCardQuoteLink && (
-                      <Link
-                        to="/quote"
-                        search={{ product: quoteProductSlug }}
-                        className="inline-flex items-center gap-1 font-display text-xs font-semibold text-primary transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
-                      >
-                        <span>Get a Quote</span>
-                        <ArrowRight className="size-3.5" aria-hidden="true" />
-                      </Link>
-                    )}
                   </div>
                 </div>
               </article>
