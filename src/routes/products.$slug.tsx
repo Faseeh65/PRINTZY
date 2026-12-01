@@ -22,6 +22,7 @@ import { QuoteCTA } from "@/components/site/sections";
 import { takeawayPaperBags, takeawayPaperBoxes } from "@/data/takeaway-packaging-range";
 import { foodBoxesRange } from "@/data/food-boxes-range";
 import { napkinsTissuesRange } from "@/data/napkins-tissues-range";
+import { cupSleevesRange, packagingStickersRange } from "@/data/cup-sleeves-stickers-range";
 import { buildWhatsAppUrl } from "@/config/business-facts";
 
 export const Route = createFileRoute("/products/$slug")({
@@ -185,6 +186,31 @@ function ProductDetailPage() {
           gridClassName="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
           showCardQuoteLink
         />
+      )}
+
+      {/* Cup Sleeves & Packaging Stickers Galleries (Cup Sleeves & Stickers only) */}
+      {product.slug === "cup-sleeves-stickers" && (
+        <>
+          <ProductRangeGallery
+            headingId="cup-sleeves-range-heading"
+            title="Cup Sleeves"
+            subtitle="Explore insulating takeaway coffee cup sleeves with crisp custom print ready for hot and iced cups."
+            items={cupSleevesRange}
+            quoteProductSlug="cup-sleeves-stickers"
+            sectionClassName="section-pad bg-background border-t border-border/40"
+            eagerFirstImage
+            showCardQuoteLink
+          />
+          <ProductRangeGallery
+            headingId="packaging-stickers-range-heading"
+            title="Packaging Stickers"
+            subtitle="Custom round seal and logo stickers for burger boxes, takeaway paper bags, and coffee cups."
+            items={packagingStickersRange}
+            quoteProductSlug="cup-sleeves-stickers"
+            sectionClassName="section-pad bg-muted/30 border-y border-border/40"
+            showCardQuoteLink
+          />
+        </>
       )}
 
       {/* Pizza Box Sizes Gallery (Custom Pizza Boxes only) */}

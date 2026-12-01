@@ -52,6 +52,7 @@ interface PictureProps {
   className?: string;
   loading?: "lazy" | "eager";
   fetchPriority?: "high" | "low" | "auto";
+  constrainToNaturalSize?: boolean;
 }
 
 export function RangePicture({
@@ -59,9 +60,21 @@ export function RangePicture({
   className,
   loading = "lazy",
   fetchPriority = "auto",
+  constrainToNaturalSize = false,
 }: PictureProps) {
+  const sizeCapStyle =
+    constrainToNaturalSize && photo.width && photo.height
+      ? { maxWidth: photo.width, maxHeight: photo.height }
+      : undefined;
+
   return (
-    <picture className="block h-full w-full">
+    <picture
+      className={
+        constrainToNaturalSize
+          ? "flex h-full w-full items-center justify-center"
+          : "block h-full w-full"
+      }
+    >
       <source srcSet={photo.avif} type="image/avif" />
       <img
         src={photo.webp}
@@ -71,6 +84,7 @@ export function RangePicture({
         loading={loading}
         decoding="async"
         fetchPriority={fetchPriority}
+        style={sizeCapStyle}
         className={className}
       />
     </picture>
@@ -169,9 +183,10 @@ export function ProductRangeGallery({
                     photo={mainPhoto}
                     loading={isPriority ? "eager" : "lazy"}
                     fetchPriority={isPriority ? "high" : "auto"}
+                    constrainToNaturalSize={mainPhoto.fit === "contain"}
                     className={
                       mainPhoto.fit === "contain"
-                        ? "h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                        ? "h-auto max-h-full w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                         : "h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     }
                   />
@@ -280,12 +295,21 @@ export function ProductRangeGallery({
               </DialogDescription>
             </DialogHeader>
 
-            <div className="relative overflow-hidden rounded-xl border border-border/40 bg-muted/20">
+            <div
+              className={`relative overflow-hidden rounded-xl border border-border/40 ${
+                activePhoto.fit === "contain" ? "bg-white p-4" : "bg-muted/20"
+              }`}
+            >
               <div className="mx-auto aspect-square max-h-[60vh] w-full max-w-[540px]">
                 <RangePicture
                   photo={activePhoto}
                   loading="eager"
-                  className="h-full w-full object-contain"
+                  constrainToNaturalSize={activePhoto.fit === "contain"}
+                  className={
+                    activePhoto.fit === "contain"
+                      ? "h-auto max-h-full w-auto max-w-full object-contain"
+                      : "h-full w-full object-contain"
+                  }
                 />
               </div>
 
