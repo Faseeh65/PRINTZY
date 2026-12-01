@@ -16,7 +16,9 @@ import { responsiveImageProps } from "@/data/images";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { PaperCupRangeSection } from "@/components/site/paper-cup-range";
+import { ProductRangeGallery } from "@/components/site/product-range-gallery";
 import { QuoteCTA } from "@/components/site/sections";
+import { takeawayPaperBags, takeawayPaperBoxes } from "@/data/takeaway-packaging-range";
 import { buildWhatsAppUrl } from "@/config/business-facts";
 
 export const Route = createFileRoute("/products/$slug")({
@@ -377,6 +379,30 @@ function ProductDetailPage() {
           </ol>
         </div>
       </section>
+
+      {/* Takeaway Packaging Galleries (Custom Takeaway Packaging only) */}
+      {product.slug === "custom-takeaway-packaging" && (
+        <>
+          <ProductRangeGallery
+            headingId="takeaway-paper-bags-heading"
+            title="Paper Bags"
+            subtitle="Explore takeaway carrier bags in brown kraft and bleached white finishes across cafe, bakery, meal, and retail sizes."
+            items={takeawayPaperBags}
+            quoteProductSlug="custom-takeaway-packaging"
+            sectionClassName="section-pad bg-muted/30 border-t border-border/40"
+            showCardQuoteLink
+          />
+          <ProductRangeGallery
+            headingId="takeaway-paper-boxes-heading"
+            title="Paper Boxes"
+            subtitle="Takeaway food boxes designed for hot meals, burgers, fries, and sauces with crisp brand presentation."
+            items={takeawayPaperBoxes}
+            quoteProductSlug="custom-takeaway-packaging"
+            sectionClassName="section-pad bg-background border-t border-border/40"
+            showCardQuoteLink
+          />
+        </>
+      )}
 
       {/* Product-Specific FAQ (100% Crawlable in SSR HTML) */}
       <section className="section-pad bg-muted/30">
