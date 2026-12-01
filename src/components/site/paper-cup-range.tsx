@@ -1,0 +1,296 @@
+import * as React from "react";
+import { Link } from "@tanstack/react-router";
+import { ChevronLeft, ChevronRight, Expand, Images } from "lucide-react";
+import { paperCupRange, type PaperCupPhoto, type PaperCupRangeItem } from "@/data/paper-cup-range";
+import { Button } from "@/components/ui/button";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
+
+interface LightboxState {
+  item: PaperCupRangeItem;
+  photoIndex: number;
+}
+
+interface PictureProps {
+  photo: PaperCupPhoto;
+  className?: string;
+  loading?: "lazy" | "eager";
+  fetchPriority?: "high" | "low" | "auto";
+}
+
+function CupPicture({ photo, className, loading = "lazy", fetchPriority }: PictureProps) {
+  return (
+    <picture className="block h-full w-full">
+      <source srcSet={photo.avif} type="image/avif" />
+      <img
+        src={photo.webp}
+        alt={photo.alt}
+        width={1024}
+        height={1024}
+        loading={loading}
+        decoding="async"
+        fetchPriority={fetchPriority}
+        className={className}
+      />
+    </picture>
+  );
+}
+
+export function PaperCupRangeSection() {
+  const [lightbox, setLightbox] = React.useState<LightboxState | null>(null);
+
+  const openLightbox = React.useCallback((item: PaperCupRangeItem, photoIndex = 0) => {
+    setLightbox({ item, photoIndex });
+  }, []);
+
+  const stepPhoto = React.useCallback((delta: number) => {
+    setLightbox((prev) => {
+      if (!prev) return null;
+      const total = prev.item.photos.length;
+      if (total <= 1) return prev;
+      return {
+        ...prev,
+        photoIndex: (prev.photoIndex + delta + total) % total,
+      };
+    });
+  }, []);
+
+  React.useEffect(() => {
+    if (!lightbox) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "ArrowLeft") {
+        event.preventDefault();
+        stepPhoto(-1);
+      } else if (event.key === "ArrowRight") {
+        event.preventDefault();
+        stepPhoto(1);
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [lightbox, stepPhoto]);
+
+  const activePhoto = lightbox ? lightbox.item.photos[lightbox.photoIndex] : undefined;
+
+  return (
+    <section
+      aria-labelledby="paper-cup-range-heading"
+      className="section-pad bg-muted/30 border-y border-border/40"
+    >
+      <div className="container-site">
+        <div className="mx-auto mb-10 max-w-2xl text-center">
+          <h2
+            id="paper-cup-range-heading"
+            className="text-2xl font-bold text-foreground sm:text-3xl"
+          >
+            Our Paper Cup Range
+          </h2>
+          <p className="mt-3 text-base text-muted-foreground">
+            Browse our cup styles, ice cream cups, and bakery paper essentials available for custom
+            branding and bulk orders. Select any photo to inspect all angles.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {paperCupRange.map((item, cardIndex) => {
+            const mainPhoto = item.photos[0];
+            if (!mainPhoto) return null;
+            const extraPhotos = item.photos.slice(1);
+            const hasMultiple = item.photos.length > 1;
+
+            return (
+              <article
+                key={item.id}
+                className="flex flex-col overflow-hidden rounded-2xl border border-border/40 bg-card shadow-soft card-lift"
+              >
+                {/* Main Product Image */}
+                <button
+                  type="button"
+                  onClick={() => openLightbox(item, 0)}
+                  aria-label={`View photo gallery for ${item.title}`}
+                  className="group relative aspect-square w-full cursor-pointer overflow-hidden bg-muted/20 text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
+                >
+                  <CupPicture
+                    photo={mainPhoto}
+                    loading={cardIndex === 0 ? "eager" : "lazy"}
+                    fetchPriority={cardIndex === 0 ? "high" : "auto"}
+                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute right-3 top-3 inline-flex size-9 items-center justify-center rounded-full bg-card/90 text-foreground opacity-0 shadow-soft backdrop-blur transition-opacity duration-200 group-hover:opacity-100 group-focus-visible:opacity-100"
+                  >
+                    <Expand className="size-4" />
+                  </span>
+                </button>
+
+                {/* Card Body */}
+                <div className="flex flex-1 flex-col p-5">
+                  <h3 className="font-display text-base font-semibold leading-snug text-foreground">
+                    {item.title}
+                  </h3>
+                  <p className="mt-2 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    {item.description}
+                  </p>
+
+                  {/* Thumbnail Strip for Extra Angles */}
+                  {hasMultiple && (
+                    <div
+                      className="mt-4 flex flex-wrap items-center gap-2"
+                      role="group"
+                      aria-label={`More photos of ${item.title}`}
+                    >
+                      {extraPhotos.slice(0, 4).map((photo, extraIdx) => {
+                        const targetIndex = extraIdx + 1;
+                        return (
+                          <button
+                            key={photo.fileName}
+                            type="button"
+                            onClick={() => openLightbox(item, targetIndex)}
+                            aria-label={`Open photo ${targetIndex + 1} of ${item.photos.length} for ${item.title}`}
+                            className="size-12 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-border/60 bg-muted/20 transition-colors hover:border-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-1"
+                          >
+                            <CupPicture
+                              photo={photo}
+                              loading="lazy"
+                              className="h-full w-full object-cover"
+                            />
+                          </button>
+                        );
+                      })}
+                      {extraPhotos.length > 4 && (
+                        <button
+                          type="button"
+                          onClick={() => openLightbox(item, 5)}
+                          aria-label={`View ${extraPhotos.length - 4} more photos of ${item.title}`}
+                          className="inline-flex size-12 shrink-0 cursor-pointer items-center justify-center rounded-lg border border-border/60 bg-muted/40 font-display text-xs font-semibold text-foreground transition-colors hover:border-secondary hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                        >
+                          +{extraPhotos.length - 4}
+                        </button>
+                      )}
+                    </div>
+                  )}
+
+                  {/* Gallery Action */}
+                  <div className="mt-4 pt-3 border-t border-border/40 flex items-center justify-between gap-2">
+                    <Button
+                      type="button"
+                      variant="ghost"
+                      size="sm"
+                      onClick={() => openLightbox(item, 0)}
+                      className="min-h-9 px-3 text-xs font-semibold text-secondary hover:text-secondary hover:bg-accent"
+                    >
+                      <Images className="size-4" aria-hidden="true" />
+                      {hasMultiple ? `View all ${item.photos.length} photos` : "View photo"}
+                    </Button>
+                  </div>
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Accessible Lightbox Modal (Radix Dialog handles focus trap + Esc) */}
+      <Dialog open={Boolean(lightbox)} onOpenChange={(open) => !open && setLightbox(null)}>
+        {lightbox && activePhoto && (
+          <DialogContent className="max-w-3xl gap-4 border-border/60 bg-card p-4 sm:p-6">
+            <DialogHeader className="pr-8 text-left">
+              <DialogTitle className="font-display text-lg font-bold text-foreground sm:text-xl">
+                {lightbox.item.title}
+              </DialogTitle>
+              <DialogDescription className="text-sm text-muted-foreground">
+                {lightbox.item.description}
+                {lightbox.item.photos.length > 1
+                  ? ` — Photo ${lightbox.photoIndex + 1} of ${lightbox.item.photos.length}`
+                  : ""}
+              </DialogDescription>
+            </DialogHeader>
+
+            <div className="relative overflow-hidden rounded-xl border border-border/40 bg-muted/20">
+              <div className="mx-auto aspect-square max-h-[60vh] w-full max-w-[540px]">
+                <CupPicture
+                  photo={activePhoto}
+                  loading="eager"
+                  className="h-full w-full object-contain"
+                />
+              </div>
+
+              {lightbox.item.photos.length > 1 && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => stepPhoto(-1)}
+                    aria-label="Previous photo"
+                    className="absolute left-3 top-1/2 -translate-y-1/2 inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-border/60 bg-card/95 text-foreground shadow-soft transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                  >
+                    <ChevronLeft className="size-5" aria-hidden="true" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => stepPhoto(1)}
+                    aria-label="Next photo"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 inline-flex size-10 cursor-pointer items-center justify-center rounded-full border border-border/60 bg-card/95 text-foreground shadow-soft transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                  >
+                    <ChevronRight className="size-5" aria-hidden="true" />
+                  </button>
+                </>
+              )}
+            </div>
+
+            {lightbox.item.photos.length > 1 && (
+              <div
+                className="flex flex-wrap items-center justify-center gap-2"
+                role="tablist"
+                aria-label={`Select photo for ${lightbox.item.title}`}
+              >
+                {lightbox.item.photos.map((photo, idx) => {
+                  const isActive = idx === lightbox.photoIndex;
+                  return (
+                    <button
+                      key={photo.fileName}
+                      type="button"
+                      role="tab"
+                      aria-selected={isActive}
+                      aria-label={`Photo ${idx + 1}: ${photo.alt}`}
+                      onClick={() =>
+                        setLightbox((prev) => (prev ? { ...prev, photoIndex: idx } : null))
+                      }
+                      className={`size-14 cursor-pointer overflow-hidden rounded-lg border-2 transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary ${
+                        isActive
+                          ? "border-secondary ring-2 ring-secondary/30"
+                          : "border-border/60 opacity-75 hover:opacity-100"
+                      }`}
+                    >
+                      <CupPicture
+                        photo={photo}
+                        loading="eager"
+                        className="h-full w-full object-cover"
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+            )}
+
+            <div className="flex flex-col gap-3 border-t border-border/40 pt-3 sm:flex-row sm:items-center sm:justify-between">
+              <p className="text-xs text-muted-foreground">
+                Use Left/Right arrow keys to browse photos, or Esc to close.
+              </p>
+              <Button asChild size="sm">
+                <Link to="/quote" search={{ product: "custom-paper-cups" }}>
+                  Request Custom Quote
+                </Link>
+              </Button>
+            </div>
+          </DialogContent>
+        )}
+      </Dialog>
+    </section>
+  );
+}

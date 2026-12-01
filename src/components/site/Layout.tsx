@@ -314,7 +314,16 @@ export function Footer() {
           <div className="space-y-1 text-center md:text-left">
             <p>{`© ${CURRENT_YEAR} Printzy. All rights reserved.`}</p>
             <p className="text-xs text-navy-foreground/65">
-              A project made with care by <a href="https://www.devnexinnovation.online/" target="_blank" rel="noopener noreferrer" className="font-semibold underline decoration-navy-foreground/30 underline-offset-2 transition-colors hover:text-primary hover:decoration-primary">Devnex Innovation</a>.
+              A project made with care by{" "}
+              <a
+                href="https://www.devnexinnovation.online/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-semibold underline decoration-navy-foreground/30 underline-offset-2 transition-colors hover:text-primary hover:decoration-primary"
+              >
+                Devnex Innovation
+              </a>
+              .
             </p>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2 text-center text-xs text-navy-foreground/75">

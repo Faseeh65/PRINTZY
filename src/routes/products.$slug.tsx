@@ -15,6 +15,7 @@ import { getProductBySlug, products, type Product, type ProductFaq } from "@/dat
 import { responsiveImageProps } from "@/data/images";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
+import { PaperCupRangeSection } from "@/components/site/paper-cup-range";
 import { QuoteCTA } from "@/components/site/sections";
 import { buildWhatsAppUrl } from "@/config/business-facts";
 
@@ -162,6 +163,9 @@ function ProductDetailPage() {
           </div>
         </div>
       </section>
+
+      {/* Product Range Gallery (Custom Paper Cups only) */}
+      {product.slug === "custom-paper-cups" && <PaperCupRangeSection />}
 
       {/* Technical Specifications Table */}
       <section className="section-pad bg-background">
