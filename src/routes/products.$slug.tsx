@@ -19,6 +19,7 @@ import { PaperCupRangeSection } from "@/components/site/paper-cup-range";
 import { ProductRangeGallery } from "@/components/site/product-range-gallery";
 import { QuoteCTA } from "@/components/site/sections";
 import { takeawayPaperBags, takeawayPaperBoxes } from "@/data/takeaway-packaging-range";
+import { foodBoxesRange } from "@/data/food-boxes-range";
 import { buildWhatsAppUrl } from "@/config/business-facts";
 
 export const Route = createFileRoute("/products/$slug")({
@@ -168,6 +169,20 @@ function ProductDetailPage() {
 
       {/* Product Range Gallery (Custom Paper Cups only) */}
       {product.slug === "custom-paper-cups" && <PaperCupRangeSection />}
+
+      {/* Food Bowls, Buckets & Dessert Cups Gallery (Custom Food Boxes only) */}
+      {product.slug === "custom-food-boxes" && (
+        <ProductRangeGallery
+          headingId="food-boxes-range-heading"
+          title="Food Bowls, Buckets & Dessert Cups"
+          subtitle="Browse our kraft and white takeaway paper bowls, fries bowls, 3-litre buckets, and scoop dessert cups available for custom branding and bulk food orders."
+          items={foodBoxesRange}
+          quoteProductSlug="custom-food-boxes"
+          sectionClassName="section-pad bg-muted/30 border-y border-border/40"
+          eagerFirstImage
+          showCardQuoteLink
+        />
+      )}
 
       {/* Technical Specifications Table */}
       <section className="section-pad bg-background">

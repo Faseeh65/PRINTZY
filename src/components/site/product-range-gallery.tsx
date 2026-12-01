@@ -50,7 +50,7 @@ interface PictureProps {
   fetchPriority?: "high" | "low" | "auto";
 }
 
-function RangePicture({
+export function RangePicture({
   photo,
   className,
   loading = "lazy",
