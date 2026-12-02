@@ -180,6 +180,16 @@ function ProductDetailPage() {
           headingId="napkins-tissues-range-heading"
           title="Napkin & Tissue Range"
           subtitle="Explore our plain and custom printed paper napkins for cafes, coffee counters, and dining tables."
+          headerAction={
+            <Link
+              to="/blog/$slug"
+              params={{ slug: "custom-printed-napkins-ply-size-guide-pakistan" }}
+              className="inline-flex items-center gap-1.5 font-display text-sm font-semibold text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary focus-visible:ring-offset-2"
+            >
+              <span>Read our Napkin Ply, Size &amp; Print Guide</span>
+              <ArrowRight className="size-3.5" aria-hidden="true" />
+            </Link>
+          }
           items={napkinsTissuesRange}
           quoteProductSlug="custom-napkins-tissues"
           sectionClassName="section-pad bg-muted/30 border-y border-border/40"

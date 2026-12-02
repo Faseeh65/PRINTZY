@@ -22,16 +22,42 @@ export function seo({
   description,
   path,
   robots,
+  ogType = "website",
+  imagePath,
+  imageAlt,
+  imageWidth,
+  imageHeight,
+  articlePublishedTime,
+  articleAuthor,
+  breadcrumbCategoryName,
+  breadcrumbTitle,
   structuredData,
 }: {
   title: string;
   description: string;
   path: string;
-  robots?: string;
-  structuredData?: Record<string, unknown>;
+  robots?: string | undefined;
+  ogType?: "website" | "article" | undefined;
+  imagePath?: string | undefined;
+  imageAlt?: string | undefined;
+  imageWidth?: string | undefined;
+  imageHeight?: string | undefined;
+  articlePublishedTime?: string | undefined;
+  articleAuthor?: string | undefined;
+  breadcrumbCategoryName?: string | undefined;
+  breadcrumbTitle?: string | undefined;
+  structuredData?: Record<string, unknown> | Record<string, unknown>[] | undefined;
 }) {
   const siteUrl = site.url.replace(/\/$/, "");
   const url = `${siteUrl}${path}`;
+  const ogImageUrl = imagePath
+    ? imagePath.startsWith("http")
+      ? imagePath
+      : `${siteUrl}${imagePath.startsWith("/") ? "" : "/"}${imagePath}`
+    : `${siteUrl}/og-image.jpg`;
+  const resolvedImageAlt = imageAlt ?? `${site.name} — ${title}`;
+  const resolvedImageWidth = imageWidth ?? "1456";
+  const resolvedImageHeight = imageHeight ?? "816";
   const breadcrumbName = breadcrumbLabels[path];
   let breadcrumb: Record<string, unknown> | undefined;
 
@@ -124,13 +150,13 @@ export function seo({
         {
           "@type": "ListItem",
           position: 2,
-          name: "Packaging Guides",
+          name: breadcrumbCategoryName ?? "Packaging Guides",
           item: `${siteUrl}/blog`,
         },
         {
           "@type": "ListItem",
           position: 3,
-          name: title.split("|")[0]?.trim() || "Guide",
+          name: breadcrumbTitle ?? (title.split("|")[0]?.trim() || "Guide"),
           item: url,
         },
       ],
@@ -156,6 +182,12 @@ export function seo({
     };
   }
 
+  const extraSchemas = Array.isArray(structuredData)
+    ? structuredData
+    : structuredData
+      ? [structuredData]
+      : [];
+
   return {
     meta: [
       { title },
@@ -165,20 +197,26 @@ export function seo({
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:url", content: url },
-      { property: "og:type", content: "website" },
+      { property: "og:type", content: ogType },
       { property: "og:locale", content: "en_PK" },
-      { property: "og:image", content: `${siteUrl}/og-image.jpg` },
-      { property: "og:image:alt", content: `${site.name} — ${title}` },
-      { property: "og:image:width", content: "1456" },
-      { property: "og:image:height", content: "816" },
+      ...(ogType === "article" && articlePublishedTime
+        ? [{ property: "article:published_time", content: articlePublishedTime }]
+        : []),
+      ...(ogType === "article" && articleAuthor
+        ? [{ property: "article:author", content: articleAuthor }]
+        : []),
+      { property: "og:image", content: ogImageUrl },
+      { property: "og:image:alt", content: resolvedImageAlt },
+      { property: "og:image:width", content: resolvedImageWidth },
+      { property: "og:image:height", content: resolvedImageHeight },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
-      { name: "twitter:image", content: `${siteUrl}/og-image.jpg` },
-      { name: "twitter:image:alt", content: `${site.name} — ${title}` },
+      { name: "twitter:image", content: ogImageUrl },
+      { name: "twitter:image:alt", content: resolvedImageAlt },
     ],
     links: [{ rel: "canonical", href: url }],
-    scripts: [breadcrumb, structuredData]
+    scripts: [breadcrumb, ...extraSchemas]
       .filter((data): data is Record<string, unknown> => data !== undefined)
       .map((data) => ({
         type: "application/ld+json",

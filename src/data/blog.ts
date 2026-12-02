@@ -1,16 +1,56 @@
+import { site } from "@/data/site";
+
+export interface BlogTable {
+  headers: string[];
+  rows: string[][];
+}
+
+export interface BlogSubsection {
+  id: string;
+  title: string;
+  paragraphs?: string[];
+  orderedList?: string[];
+  table?: BlogTable;
+}
+
+export interface BlogFaqItem {
+  id: string;
+  question: string;
+  answer: string;
+}
+
+export interface BlogSourceItem {
+  label: string;
+  url: string;
+}
+
 export interface BlogSection {
   id: string;
   title: string;
   paragraphs: string[];
+  bullets?: string[];
+  orderedList?: string[];
+  afterOrderedParagraphs?: string[];
   checklist?: {
     title?: string;
     items: string[];
   };
-  table?: {
-    headers: string[];
-    rows: string[][];
-  };
+  table?: BlogTable;
+  afterTableParagraphs?: string[];
+  subsections?: BlogSubsection[];
+  afterSubsectionsParagraphs?: string[];
+  faqs?: BlogFaqItem[];
+  sources?: BlogSourceItem[];
   proTip?: string;
+}
+
+export interface BlogHeroImage {
+  avif: string;
+  webp: string;
+  ogImage: string;
+  alt: string;
+  width: number;
+  height: number;
 }
 
 export interface BlogPost {
@@ -19,6 +59,8 @@ export interface BlogPost {
   seoTitle: string;
   metaDescription: string;
   summary: string;
+  introParagraphs?: string[];
+  heroImage?: BlogHeroImage;
   category: "Cups & Beverages" | "Food Packaging" | "Guides & Setup" | "Design & Print";
   author: {
     name: string;
@@ -29,6 +71,7 @@ export interface BlogPost {
   readingTime: string;
   tableOfContents: { id: string; title: string }[];
   relatedProductSlugs: string[];
+  relatedGuideSlugs?: string[];
   sections: BlogSection[];
 }
 
@@ -530,6 +573,401 @@ export const blogPosts: BlogPost[] = [
           "3. Are the folding score lines deep and clean so kitchen staff can fold each box in under 5 seconds?",
           "4. Does the box feature easy-open front thumb tabs and perforated steam vents?",
           "5. How are boxes packaged—bundled in plastic wrap or packed into heavy master shipping cartons for transit?",
+        ],
+      },
+    ],
+  },
+  {
+    slug: "custom-printed-napkins-ply-size-guide-pakistan",
+    title: "Custom Printed Napkins in Pakistan: Ply, Size, Fold and Logo Print Guide",
+    seoTitle: "Custom Napkins: 1-Ply vs 2-Ply vs 3-Ply Guide | Printzy",
+    metaDescription:
+      "Choosing custom printed napkins for your cafe or restaurant in Pakistan? Compare 1-, 2- and 3-ply, sizes, folds and food-safe logo printing.",
+    summary:
+      "Compare 1-, 2- and 3-ply napkins, sizes, folds and food-safe logo printing before you order for your cafe or restaurant.",
+    heroImage: {
+      avif: "/images/custom-napkins-tissues/coffee-napkin.avif",
+      webp: "/images/custom-napkins-tissues/coffee-napkin.webp",
+      ogImage: "/images/custom-napkins-tissues/coffee-napkin-og.jpg",
+      alt: "Custom logo printed white embossed coffee napkins resting on a wooden cafe table beside a cup",
+      width: 1080,
+      height: 1080,
+    },
+    introParagraphs: [
+      "A napkin is one of the few branded items that reaches your customer's hands at the exact moment they finish eating. Pick the wrong one and it tears, smears or looks cheap. Pick the right one and it quietly does its job while carrying your logo.",
+      "This guide explains how to choose custom printed napkins for a cafe, restaurant, bakery or catering business: what ply means, which size and fold suit your service style, how to think about logo printing and ink safety, and what to ask a supplier before you place an order.",
+    ],
+    category: "Food Packaging",
+    author: {
+      name: "Printzy Packaging Team",
+      role: "Napkin & Food-Contact Packaging Specialists",
+    },
+    publishedDate: "2026-12-02",
+    updatedDate: "2026-12-02",
+    readingTime: "8 min read",
+    relatedProductSlugs: [
+      "custom-napkins-tissues",
+      "custom-paper-cups",
+      "cup-sleeves-stickers",
+      "custom-pizza-boxes",
+    ],
+    relatedGuideSlugs: [
+      "how-to-prepare-logo-for-packaging-print",
+      "custom-packaging-moq-explained-pakistan",
+    ],
+    tableOfContents: [
+      {
+        id: "quick-answer-which-napkin-for-which-business",
+        title: "Quick answer: which napkin for which business?",
+      },
+      { id: "what-does-ply-mean", title: 'What does "ply" mean?' },
+      {
+        id: "napkin-sizes-always-compare-unfolded-and-folded",
+        title: "Napkin sizes: always compare unfolded and folded",
+      },
+      {
+        id: "napkin-folds-match-the-fold-to-your-dispenser-or-table",
+        title: "Napkin folds: match the fold to your dispenser or table",
+      },
+      { id: "white-or-kraft", title: "White or kraft?" },
+      {
+        id: "logo-printing-what-to-prepare-and-what-to-ask",
+        title: "Logo printing: what to prepare and what to ask",
+      },
+      { id: "how-to-think-about-cost", title: "How to think about cost" },
+      { id: "checklist-before-you-order", title: "Checklist before you order" },
+      { id: "common-mistakes-to-avoid", title: "Common mistakes to avoid" },
+      { id: "frequently-asked-questions", title: "Frequently asked questions" },
+      {
+        id: "get-a-free-mockup-for-your-custom-napkins",
+        title: "Get a free mockup for your custom napkins",
+      },
+      { id: "sources", title: "Sources" },
+    ],
+    sections: [
+      {
+        id: "quick-answer-which-napkin-for-which-business",
+        title: "Quick answer: which napkin for which business?",
+        paragraphs: [
+          "These are practical starting points, not strict rules. Your menu, dispenser and budget can change the answer.",
+        ],
+        table: {
+          headers: ["Your business", "Sensible starting point", "Why"],
+          rows: [
+            [
+              "Fast food, takeaway, high-volume counters",
+              "1-ply, dispenser or quarter-fold",
+              "Lowest cost per napkin and suited to quick, casual use",
+            ],
+            [
+              "Cafes serving coffee and pastries",
+              "Small beverage-size napkins, 1-ply or 2-ply",
+              "Handy under a cup or around a pastry",
+            ],
+            [
+              "Sit-down restaurants, BBQ and greasy food",
+              "2-ply",
+              "Holds up better against grease and spills",
+            ],
+            [
+              "Catering, weddings and events",
+              "2-ply or 3-ply, luncheon size",
+              "Better feel and presentation on the table",
+            ],
+            [
+              "Bakeries and sweet shops",
+              "1-ply, small size",
+              "Used to hold or rest items, rarely for heavy mess",
+            ],
+          ],
+        },
+      },
+      {
+        id: "what-does-ply-mean",
+        title: 'What does "ply" mean?',
+        paragraphs: [
+          "Ply is the number of layers of tissue paper bonded together to make one napkin. More layers generally mean a thicker napkin with more absorbency and durability.",
+        ],
+        bullets: [
+          "**1-ply** is a single layer. It is the economical choice and works well for grab-and-go service, though it is more prone to tearing when wet.",
+          "**2-ply** is two bonded layers. It is more durable and more absorbent, which makes it the usual choice for larger spills and messier food.",
+          "**3-ply** is three layers. It is the thickest option and is commonly seen in beverage and cocktail napkins and event settings. It costs more, so it makes most sense where presentation matters more than volume.",
+        ],
+        subsections: [
+          {
+            id: "1-ply-vs-2-ply-vs-3-ply-at-a-glance",
+            title: "1-ply vs 2-ply vs 3-ply at a glance",
+            table: {
+              headers: ["", "1-ply", "2-ply", "3-ply"],
+              rows: [
+                ["Layers", "1", "2", "3"],
+                ["Absorbency and strength", "Basic", "Good", "Highest of the three"],
+                ["Typical cost", "Lowest", "Medium", "Highest"],
+                [
+                  "Best for",
+                  "High-volume, casual, grab-and-go",
+                  "Dine-in, grease, general restaurant use",
+                  "Events, premium cafes, beverage service",
+                ],
+                [
+                  "Watch out for",
+                  "Tears more easily when wet",
+                  "Uses more paper than 1-ply",
+                  "Higher cost per napkin",
+                ],
+              ],
+            },
+          },
+        ],
+        afterSubsectionsParagraphs: [
+          "Printzy makes 1-ply, 2-ply and 3-ply printed napkins, so the decision comes down to how your guests actually use them.",
+        ],
+      },
+      {
+        id: "napkin-sizes-always-compare-unfolded-and-folded",
+        title: "Napkin sizes: always compare unfolded and folded",
+        paragraphs: [
+          "Napkin sizes are usually quoted **unfolded**. Once folded in the pack they look much smaller, which causes many ordering mistakes. Sizes also vary between manufacturers, so treat the figures below as common examples rather than a universal standard.",
+        ],
+        table: {
+          headers: ["Type", "Common unfolded size", "Common folded size", "Typical use"],
+          rows: [
+            [
+              "Beverage / cocktail",
+              "about 9.5 x 9.5 in (about 24 x 24 cm)",
+              "about 4.75 x 4.75 in (about 12 x 12 cm), quarter-fold",
+              "Under a cup, drinks, small snacks",
+            ],
+            [
+              "Luncheon",
+              "about 13 x 13 in (about 33 x 33 cm)",
+              "about 6.5 x 6.5 in (about 16.5 x 16.5 cm), quarter-fold",
+              "Lunch, brunch, casual meals",
+            ],
+            [
+              "Dinner (paper)",
+              "roughly 15 x 17 in or larger",
+              "varies",
+              "Sit-down meals, cutlery rolls",
+            ],
+          ],
+        },
+        afterTableParagraphs: [
+          "The folded size also decides how much of the napkin is visible, and that is where your logo sits. Always confirm the exact **printable area** with your printer before approving artwork.",
+        ],
+      },
+      {
+        id: "napkin-folds-match-the-fold-to-your-dispenser-or-table",
+        title: "Napkin folds: match the fold to your dispenser or table",
+        paragraphs: [
+          "If you serve napkins from a dispenser, the fold must match the dispenser. Common dispenser fold styles include:",
+        ],
+        table: {
+          headers: ["Fold", "What it is good for"],
+          rows: [
+            [
+              "Full fold",
+              "Wide surface area and strong absorbency, often near self-serve condiment stations",
+            ],
+            ["Side fold", "Classic style for lunchroom tables and booths"],
+            [
+              "Low fold",
+              "Low-hanging portion is easy to grab, popular on diner and restaurant tables",
+            ],
+            ["Mini fold", "Compact size for coffee shops and on-the-go treats"],
+            ["Tall fold", "Saves counter space, commonly found in pizza shops"],
+            ["Interfold", "Accordion style that dispenses one at a time and reduces waste"],
+            ["Roll", "Single roll for high-traffic areas, tear and go"],
+          ],
+        },
+        afterTableParagraphs: [
+          "These fold names come from international foodservice supply conventions. Local suppliers may use different names, so confirm by **dimensions and the dispenser model** rather than by name alone.",
+        ],
+      },
+      {
+        id: "white-or-kraft",
+        title: "White or kraft?",
+        paragraphs: [
+          "Napkins are generally offered in bright white or natural kraft brown. White gives a clean, traditional look and makes any smudge easy to spot. Kraft brown is a natural, rustic look that suits cafes and farm-to-table style venues, and it is often marketed as bleach-free or made from recycled material. Ask your supplier to confirm what their kraft stock actually contains rather than assuming.",
+          "Colour also affects how your logo looks. Dark ink on white paper gives the strongest contrast. On kraft, light ink colours may look weaker, so ask for a printed proof.",
+        ],
+      },
+      {
+        id: "logo-printing-what-to-prepare-and-what-to-ask",
+        title: "Logo printing: what to prepare and what to ask",
+        paragraphs: [],
+        subsections: [
+          {
+            id: "artwork",
+            title: "Artwork",
+            paragraphs: [
+              "Send your logo as a vector file wherever possible, and keep the design simple. Single-colour or two-colour logos usually print more cleanly on thin tissue than detailed artwork with fine lines. Our guide on [preparing your logo file for packaging print](/blog/how-to-prepare-logo-for-packaging-print) explains vector and PNG formats in detail.",
+            ],
+          },
+          {
+            id: "why-ink-safety-matters-on-napkins",
+            title: "Why ink safety matters on napkins",
+            paragraphs: [
+              "A napkin can end up touching food: it may wrap a burger, line a tray, or sit under a pastry. In those situations, printed ink on the napkin is not a purely cosmetic matter.",
+              "The German Federal Institute for Risk Assessment (BfR) has pointed out that primary aromatic amines can transfer to food as impurities from certain pigments used to print packaging and even paper napkins. These substances come from azo pigments, and the colour range concerned is yellow, orange and red. The BfR notes that a health-threatening transfer is not expected after brief contact with the skin and lips, and that the risk relates to longer contact with food. The BfR also recommends using pigments that do not contain carcinogenic aromatic amine components.",
+              "A second route is called set-off, where ink on the printed outer side transfers to the food-contact side when printed items are stacked or reeled. This is a general food-packaging printing concern and one reason printers choose inks and drying methods carefully.",
+              "None of this means printed napkins are unsafe. It means you should ask your supplier how the napkins are printed.",
+            ],
+          },
+          {
+            id: "questions-to-ask-your-printer",
+            title: "Questions to ask your printer",
+            orderedList: [
+              "What type of ink is used on the napkins, and is it intended for food-contact or food-packaging use?",
+              "Can you confirm in writing that the pigments do not rely on azo pigments that release carcinogenic aromatic amines?",
+              "How do you prevent ink set-off when napkins are stacked and packed?",
+              "Can I see a printed sample or digital mockup before the full run, and is the proof approved before printing?",
+              "What is the printable area and the folded size?",
+            ],
+          },
+          {
+            id: "what-pakistans-rules-say-in-plain-terms",
+            title: "What Pakistan's rules say, in plain terms",
+            paragraphs: [
+              "Pakistan has national and provincial food packaging requirements. The Pakistan Standards and Quality Control Authority (PSQCA) published guideline **PS 5474-2021** on materials and articles intended to come into contact with foods, and it draws on European frameworks such as Regulation (EC) No 1935/2004. In Punjab, the **Punjab Food Authority (Food Packaging/Contact Material) Regulation, 2018** places responsibility on food operators to make sure the food contact materials they use comply with the law and are used safely.",
+              "This is general information and not legal advice. If you run a food business, check the current text with your provincial food authority and ask your packaging supplier what documentation they can provide.",
+            ],
+          },
+        ],
+      },
+      {
+        id: "how-to-think-about-cost",
+        title: "How to think about cost",
+        paragraphs: [
+          "Avoid comparing only the price per pack. A better way to compare is **cost per customer served**:",
+        ],
+        orderedList: [
+          "Estimate how many napkins one customer actually uses.",
+          "Multiply by the cost per napkin for each option.",
+          "Add the cost of napkins that are wasted or have to be replaced because they tear or smudge.",
+        ],
+        afterOrderedParagraphs: [
+          "A cheaper 1-ply napkin can cost more in practice if guests take three instead of one, while a 2-ply napkin may be used once. Test both options with real customers before committing to a large run. Minimum order quantities matter here too, and our guide on [custom packaging MOQ for small food brands](/blog/custom-packaging-moq-explained-pakistan) explains how printing setup affects the minimum.",
+        ],
+      },
+      {
+        id: "checklist-before-you-order",
+        title: "Checklist before you order",
+        paragraphs: [],
+        checklist: {
+          items: [
+            "Decide the main use: dine-in, takeaway, events or a mix",
+            "Choose ply based on the messiest item on your menu",
+            "Confirm unfolded size, folded size and printable area",
+            "Match the fold to your dispenser or table setup",
+            "Choose white or kraft and request a proof on that paper",
+            "Prepare a vector logo with one or two colours",
+            "Ask the printer the ink safety questions above",
+            "Confirm the quantity, delivery timeline and who approves the proof",
+          ],
+        },
+      },
+      {
+        id: "common-mistakes-to-avoid",
+        title: "Common mistakes to avoid",
+        paragraphs: [],
+        bullets: [
+          "**Ordering by folded size.** Check the unfolded size and the printable area as well.",
+          "**Choosing 1-ply for very greasy food.** If guests keep grabbing extra napkins, 2-ply may be cheaper overall.",
+          "**Over-detailed logos.** Fine lines and small text can blur on tissue paper.",
+          "**Skipping the proof.** Colours can look different on kraft paper than on a screen.",
+          "**Ignoring ink questions.** Ask how the napkins are printed, especially if they will wrap or touch food.",
+        ],
+      },
+      {
+        id: "frequently-asked-questions",
+        title: "Frequently asked questions",
+        paragraphs: [],
+        faqs: [
+          {
+            id: "what-is-the-difference-between-1-ply-and-2-ply-napkins",
+            question: "What is the difference between 1-ply and 2-ply napkins?",
+            answer:
+              "A 1-ply napkin has one layer of tissue and a 2-ply napkin has two bonded layers. The 2-ply version is thicker, more durable and more absorbent, while the 1-ply version costs less and suits casual, high-volume use.",
+          },
+          {
+            id: "which-napkin-ply-is-best-for-a-restaurant",
+            question: "Which napkin ply is best for a restaurant?",
+            answer:
+              "For sit-down service and messy or greasy food, 2-ply is a common choice because it holds up better. For fast food and quick service, 1-ply is often enough and keeps costs down.",
+          },
+          {
+            id: "what-size-napkin-should-a-cafe-use",
+            question: "What size napkin should a cafe use?",
+            answer:
+              "Many cafes use small beverage-size napkins that measure about 9.5 inches square unfolded and about 4.75 inches folded, because they fit easily under a cup or around a pastry. Sizes vary by manufacturer, so confirm the dimensions with your supplier.",
+          },
+          {
+            id: "are-printed-napkins-safe-for-food",
+            question: "Are printed napkins safe for food?",
+            answer:
+              "It depends on the inks and pigments used. German food safety authority BfR has flagged certain azo pigments in the yellow, orange and red range because of possible primary aromatic amines, particularly when printed napkins are in longer contact with food. Ask your printer which inks they use and whether they can confirm they are suitable for food-contact applications.",
+          },
+          {
+            id: "should-i-choose-white-or-kraft-napkins",
+            question: "Should I choose white or kraft napkins?",
+            answer:
+              "White gives a clean, traditional look and the best contrast for dark logos. Kraft has a natural, rustic look that suits many cafes. Request a printed proof on your chosen paper before a full run.",
+          },
+          {
+            id: "can-i-print-my-logo-on-napkins-in-small-quantities",
+            question: "Can I print my logo on napkins in small quantities?",
+            answer:
+              "Minimum quantities depend on the printing process and the supplier. Read our guide on custom packaging MOQ, then share your logo and expected volume with us for a quote.",
+          },
+        ],
+      },
+      {
+        id: "get-a-free-mockup-for-your-custom-napkins",
+        title: "Get a free mockup for your custom napkins",
+        paragraphs: [
+          `Share your logo, choose your napkin ply, size and fold, and we will prepare a free digital mockup. You approve the proof before anything is printed. [Get a Free Quote](/contact) or [chat with us on WhatsApp](${site.whatsapp}).`,
+          "Explore our [custom napkins and tissues](/products/custom-napkins-tissues), and match your branding across [custom paper cups](/products/custom-paper-cups), [cup sleeves and stickers](/products/cup-sleeves-stickers) and [custom pizza boxes](/products/custom-pizza-boxes).",
+        ],
+      },
+      {
+        id: "sources",
+        title: "Sources",
+        paragraphs: [],
+        sources: [
+          {
+            label: 'WebstaurantStore, "Types of Dispenser Napkins" (ply, fold styles and colours)',
+            url: "https://www.webstaurantstore.com/guide/605/dispenser-napkins-folds-and-sizes-guide.html",
+          },
+          {
+            label:
+              'German Federal Institute for Risk Assessment (BfR), "Frequently Asked Questions about Printing Inks and Primary Aromatic Amines in Food Contact Materials" (22 June 2017)',
+            url: "https://bfr.bund.de/cd/191650",
+          },
+          {
+            label:
+              'Food Safety Magazine, "The Use of Printing Inks for Food Packaging in the United States" (set-off migration)',
+            url: "https://www.food-safety.com/articles/7001-the-use-of-printing-inks-for-food-packaging-in-the-united-states",
+          },
+          {
+            label:
+              'WebstaurantStore product specification, Hoffmaster 9 1/2" x 9 1/2" 2-ply beverage napkin (unfolded 9.5 in, folded 4.75 in)',
+            url: "https://www.webstaurantstore.com/bevnap-red-2-ply-250-10x10/999180311.html",
+          },
+          {
+            label: "Homenish, napkin types and sizes (beverage and luncheon sizes)",
+            url: "https://www.homenish.com/?p=19206",
+          },
+          {
+            label:
+              "Pakistan Standards and Quality Control Authority, PS 5474-2021 guideline on materials and articles intended to come into contact with foods; status listed by ChemLinked Food",
+            url: "https://food.chemlinked.com/database/view/7509",
+          },
+          {
+            label:
+              "Overview of packaging legislation in Pakistan, summarising the Punjab Food Authority (Food Packaging/Contact Material) Regulation, 2018",
+            url: "https://library.regask.com/docs/overview-of-packaging-legislation-in-pakistan",
+          },
         ],
       },
     ],

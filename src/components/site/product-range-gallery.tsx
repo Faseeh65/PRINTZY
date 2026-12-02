@@ -34,6 +34,7 @@ export interface ProductRangeGalleryProps {
   headingId: string;
   title: string;
   subtitle: string;
+  headerAction?: React.ReactNode;
   items: ProductRangeItem[];
   quoteProductSlug: string;
   sectionClassName?: string;
@@ -95,6 +96,7 @@ export function ProductRangeGallery({
   headingId,
   title,
   subtitle,
+  headerAction,
   items,
   quoteProductSlug,
   sectionClassName = "section-pad bg-muted/30 border-y border-border/40",
@@ -155,6 +157,7 @@ export function ProductRangeGallery({
             {title}
           </h2>
           <p className="mt-3 text-base text-muted-foreground">{subtitle}</p>
+          {headerAction && <div className="mt-3">{headerAction}</div>}
         </div>
 
         <div className={gridClassName}>
