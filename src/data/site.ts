@@ -4,7 +4,7 @@ import { buildWhatsAppUrl } from "@/config/business-facts";
 // Single source of truth for brand + contact details.
 export const site = {
   name: "Printzy",
-  tagline: "Custom Packaging",
+  tagline: "Packaging & Branding",
   url: getEnvConfig().siteUrl,
   email: "sales.printzy@gmail.com",
   phoneDisplay: "0321 9091707",
@@ -12,8 +12,7 @@ export const site = {
   phoneHref: "tel:+923219091707",
   whatsapp: buildWhatsAppUrl(),
   whatsappNumber: "923219091707",
-  about:
-    "Printzy works with businesses in Pakistan on custom printed packaging, including cups, boxes, bags, and napkins.",
+  about: "Complete Packaging, Printing & Branding Solutions for Growing Brands.",
   social: {
     instagram: null,
     facebook: null,

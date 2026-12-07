@@ -82,12 +82,7 @@
   --input: #e2ddd5;
   --ring: var(--teal);
 
-  --gradient-hero: linear-gradient(
-    160deg,
-    color-mix(in oklab, var(--peach) 25%, var(--cream)) 0%,
-    var(--cream) 50%,
-    #ffffff 100%
-  );
+  --gradient-hero: linear-gradient(180deg, var(--cream) 0%, #ffffff 100%);
   --shadow-soft: 0 4px 24px -6px color-mix(in oklab, var(--navy) 18%, transparent);
   --shadow-lift: 0 16px 40px -12px color-mix(in oklab, var(--navy) 28%, transparent);
   --shadow-card:

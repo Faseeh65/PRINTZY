@@ -3,23 +3,21 @@ import { seo } from "@/lib/seo";
 import {
   Hero,
   TrustBar,
-  OneSupplierSection,
-  ProductsSection,
+  SolutionsSection,
   IndustriesSection,
+  ProductsSection,
   HowItWorksSection,
   WhySection,
   Testimonials,
-  FAQ,
-  QuoteCTA,
+  HomeQuoteSection,
 } from "@/components/site/sections";
-import { InternationalGlobeShowcase } from "@/components/site/international-globe";
 
 export const Route = createFileRoute("/")({
   head: () =>
     seo({
-      title: "Custom Printed Packaging Pakistan | Printzy",
+      title: "Custom Packaging, Printing & Branding Partner in Pakistan | Printzy",
       description:
-        "Custom printed cups, pizza boxes, food boxes, paper bags and napkins for businesses in Pakistan. Share your requirements for a tailored quote.",
+        "Launch your brand with one partner. Printzy manages custom packaging, printed boxes, paper bags, coffee cups, labels, and branding solutions across Pakistan.",
       path: "/",
     }),
   component: Index,
@@ -30,19 +28,13 @@ function Index() {
     <>
       <Hero />
       <TrustBar />
-      <ProductsSection />
-      <OneSupplierSection />
+      <SolutionsSection />
       <IndustriesSection />
+      <ProductsSection />
       <HowItWorksSection />
       <WhySection />
-      <section className="section-pad bg-muted/40">
-        <div className="container-site max-w-7xl">
-          <InternationalGlobeShowcase />
-        </div>
-      </section>
       <Testimonials />
-      <FAQ />
-      <QuoteCTA />
+      <HomeQuoteSection />
     </>
   );
 }

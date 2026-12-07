@@ -1,14 +1,19 @@
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   Check,
-  Palette,
-  Truck,
   BadgeCheck,
   Clock,
   ChevronLeft,
   ChevronRight,
   ArrowRight,
+  Package,
+  Printer,
+  Sparkles,
+  Layers,
+  Tag,
+  MessageSquare,
+  Handshake,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -17,14 +22,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import {
-  Reveal,
-  SectionHeader,
-  ProductCard,
-  IndustryCard,
-  StepCard,
-  StatCounter,
-} from "./primitives";
+import { Reveal, SectionHeader, ProductCard, IndustryCard, StepCard } from "./primitives";
+import { QuoteRequestForm } from "./QuoteRequestForm";
 import { site } from "@/data/site";
 import { products } from "@/data/products";
 import { industries } from "@/data/industries";
@@ -59,97 +58,85 @@ export function WhatsAppButton({
   );
 }
 
-/* ───────── 1. HERO — layered product composition ───────── */
+/* ───────── 1. HERO — brand launch partner composition ───────── */
 export function Hero() {
   return (
-    <section className="relative bg-hero section-pad overflow-hidden bg-grain">
-      {/* Decorative ambient blobs */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-24 -top-24 size-96 rounded-full bg-peach/30 blur-3xl animate-blob"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-24 bottom-0 size-80 rounded-full bg-secondary/12 blur-3xl animate-blob-delayed"
-      />
-
-      <div className="container-site relative z-10 grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+    <section className="bg-hero border-b border-border/50 section-pad">
+      <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
         {/* Copy */}
         <div>
-          <Reveal delay={150}>
-            <h1 className="tracking-tight">
-              Custom Printed Packaging for Food Brands and Growing Businesses in Pakistan
-            </h1>
+          <Reveal delay={100}>
+            <h1 className="tracking-tight text-balance">Launch Your Brand with One Partner.</h1>
           </Reveal>
-          <Reveal delay={200}>
-            <p className="mt-5 max-w-xl text-lg text-muted-foreground leading-relaxed">
-              From your first cup to your hundredth branch, Printzy prints packaging that looks the
-              same everywhere your customer meets your brand. Share your logo, get a free mockup,
-              approve a proof, and we print and deliver.
+          <Reveal delay={150}>
+            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+              From custom packaging and premium printing to complete branding solutions, Printzy
+              helps businesses build professional brands without dealing with multiple vendors.
             </p>
           </Reveal>
-          <Reveal delay={250}>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-              <Button asChild size="lg" shimmer>
+          <Reveal delay={200}>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <Button asChild size="lg">
                 <Link to="/quote" search={{ product: undefined }}>
                   Get a Free Quote
                 </Link>
               </Button>
-              <WhatsAppButton />
+              <Button asChild size="lg" variant="outline">
+                <a href="#solutions">
+                  <span>Explore Packaging Solutions</span>
+                  <ArrowRight className="size-4" aria-hidden="true" />
+                </a>
+              </Button>
             </div>
           </Reveal>
-          <Reveal delay={300}>
-            <ul className="mt-6 flex flex-wrap gap-x-6 gap-y-2 text-sm font-medium text-foreground">
+          <Reveal delay={250}>
+            <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm font-medium text-foreground sm:grid-cols-3">
               {[
-                "Free mockup before you pay",
-                "Printed proof approval",
-                "Order quantities confirmed by product",
-                "Delivery across Pakistan",
+                "Custom Packaging",
+                "Printing",
+                "Branding",
+                "Design",
+                "Consultation",
+                "Production Management",
               ].map((t) => (
-                <li
-                  key={t}
-                  className="inline-flex items-center gap-2 transition-transform duration-200 hover:translate-x-1"
-                >
-                  <Check className="size-4 text-secondary" aria-hidden />
-                  {t}
+                <li key={t} className="inline-flex items-center gap-2">
+                  <Check className="size-4 shrink-0 text-secondary" aria-hidden="true" />
+                  <span>{t}</span>
                 </li>
               ))}
             </ul>
           </Reveal>
         </div>
 
-        {/* Layered product composition — cup + box + bag */}
-        <Reveal delay={200} className="relative mx-auto w-full max-w-lg">
+        {/* Clean calm packaging showcase — cup + box + bag */}
+        <Reveal delay={150} className="relative mx-auto w-full max-w-lg">
           <div className="relative aspect-[4/3]">
-            {/* Main hero image — largest, background */}
             <img
               src={images.food}
               {...responsiveImageProps(images.food, "(min-width: 1024px) 50vw, 100vw")}
-              alt="Branded pizza box, takeaway food packaging and paper cup with custom logo"
+              alt="Custom branded food box, coffee cup and takeaway packaging suite by Printzy"
               width={1024}
               height={768}
               fetchPriority="high"
-              className="absolute inset-0 h-full w-full rounded-2xl object-cover shadow-soft"
+              className="h-full w-full rounded-2xl border border-border/50 object-cover shadow-soft"
             />
-            {/* Overlapping cup image — floats top-left */}
             <img
               src={images.cups}
               {...responsiveImageProps(images.cups, "(min-width: 1024px) 20vw, 35vw")}
-              alt="Custom printed coffee and tea cups for Pakistani cafes"
+              alt="Custom printed coffee cups for growing brands in Pakistan"
               width={400}
               height={400}
               loading="lazy"
-              className="animate-float-slow absolute -left-4 -top-4 w-[38%] rounded-xl border-4 border-card object-cover shadow-lift md:-left-8 md:-top-6"
+              className="absolute -left-3 -top-3 w-[34%] rounded-xl border-4 border-card object-cover shadow-lift md:-left-6 md:-top-5"
             />
-            {/* Overlapping bag image — floats bottom-right */}
             <img
               src={images.bags}
               {...responsiveImageProps(images.bags, "(min-width: 1024px) 20vw, 35vw")}
-              alt="Kraft and white paper bags with printed logo"
+              alt="Kraft and white paper bags with custom logo printing"
               width={400}
               height={400}
               loading="lazy"
-              className="animate-float-delayed absolute -bottom-4 -right-4 w-[35%] rounded-xl border-4 border-card object-cover shadow-lift md:-bottom-6 md:-right-8"
+              className="absolute -bottom-3 -right-3 w-[32%] rounded-xl border-4 border-card object-cover shadow-lift md:-bottom-5 md:-right-6"
             />
           </div>
         </Reveal>
@@ -158,149 +145,126 @@ export function Hero() {
   );
 }
 
-/* ───────── 2. TRUST STRIP — infinite industry marquee ───────── */
-const marqueeItems = [
-  "Cafes",
-  "Restaurants",
-  "Bakeries",
-  "Cloud Kitchens",
-  "Retail & E-commerce",
-  "Corporate Gifting",
-  "Events & Weddings",
+/* ───────── 2. TRUST SECTION — partner credibility without hype ───────── */
+const trustPillars = [
+  {
+    title: "Everything under one roof",
+    text: "Custom packaging, printing, branding, and consultation coordinated by one team.",
+  },
+  {
+    title: "Pre-production proof approval",
+    text: "Inspect your digital mockup before production starts so branding stays consistent.",
+  },
+  {
+    title: "Partner-verified quality",
+    text: "Produced through trusted manufacturing partners with dedicated quality control.",
+  },
+  {
+    title: "Built for growing brands",
+    text: "Structured guidance and responsive quotes tailored for small and medium businesses.",
+  },
 ];
 
 export function TrustBar() {
   return (
     <section
-      aria-label="Industries we print for"
-      className="border-y border-border bg-card py-4 overflow-hidden"
+      aria-label="Why growing businesses partner with Printzy"
+      className="border-b border-border/60 bg-card py-8"
     >
-      <div className="relative">
-        {/* Fade edges */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-0 z-10 w-16 bg-gradient-to-r from-card to-transparent"
-        />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 right-0 z-10 w-16 bg-gradient-to-l from-card to-transparent"
-        />
-        {/* Marquee track — duplicated content for seamless loop */}
-        <div className="animate-marquee flex w-max items-center gap-12">
-          {[...marqueeItems, ...marqueeItems].map((label, idx) => (
-            <span
-              key={`${label}-${idx}`}
-              className="inline-flex shrink-0 items-center text-sm font-semibold tracking-wide text-muted-foreground transition-colors hover:text-foreground"
-            >
-              {label}
-            </span>
-          ))}
-        </div>
-      </div>
-    </section>
-  );
-}
-
-/* ───────── 3. ONE SUPPLIER — scroll storytelling ───────── */
-export function OneSupplierSection() {
-  const journeys = [
-    {
-      title: "1. Handheld & Counter",
-      desc: "Single & double-wall paper cups and heat sleeves that leave a premium impression.",
-      slug: "custom-paper-cups",
-      img: images.cups,
-    },
-    {
-      title: "2. Kitchen to Table",
-      desc: "Sturdy pizza boxes and grease-resistant food cartons that keep meals hot and intact.",
-      slug: "custom-pizza-boxes",
-      img: images.boxes,
-    },
-    {
-      title: "3. Doorstep & Takeaway",
-      desc: "Coordinated takeaway packaging sets and carrier bags that deliver your menu safely.",
-      slug: "custom-takeaway-packaging",
-      img: images.bags,
-    },
-    {
-      title: "4. The Finishing Touch",
-      desc: "Custom printed napkins and packaging seal stickers that complete the dining experience.",
-      slug: "custom-napkins-tissues",
-      img: images.napkins,
-    },
-  ];
-
-  return (
-    <section className="section-pad bg-muted/50 bg-grain">
       <div className="container-site">
-        <div className="mx-auto max-w-3xl text-center">
-          <Reveal>
-            <h2 className="mt-3">One supplier for the whole customer journey</h2>
-            <p className="mt-4 text-base text-muted-foreground sm:text-lg">
-              Most food brands buy cups from one vendor, boxes from another and bags from a third,
-              and the colours never quite match. At Printzy you can order cups, pizza boxes, food
-              boxes, takeaway sets, paper bags, napkins and cup sleeves in one brand-consistent run.
-              One artwork approval, one delivery, one reorder.
-            </p>
-          </Reveal>
-        </div>
-
-        <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {journeys.map((j, idx) => (
-            <Reveal key={j.title} delay={CARD_DELAYS[idx % CARD_DELAYS.length]}>
-              <div className="group flex h-full flex-col overflow-hidden rounded-2xl border border-border/60 bg-card shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-soft">
-                {/* Product image for visual rhythm */}
-                <div className="aspect-[16/10] overflow-hidden bg-muted/30">
-                  <img
-                    src={j.img}
-                    {...responsiveImageProps(
-                      j.img,
-                      "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw",
-                    )}
-                    alt={`${j.title} — Printzy custom packaging`}
-                    width={800}
-                    height={500}
-                    loading="lazy"
-                    className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                </div>
-                <div className="flex flex-1 flex-col p-5">
-                  <h3 className="text-base font-bold text-foreground">{j.title}</h3>
-                  <p className="mt-2 flex-1 text-sm text-muted-foreground leading-relaxed">
-                    {j.desc}
-                  </p>
-                  <Link
-                    to="/products/$slug"
-                    params={{ slug: j.slug }}
-                    className="mt-4 inline-flex min-h-11 items-center gap-1 text-xs font-semibold text-secondary hover:underline"
-                  >
-                    View specifications
-                    <ArrowRight className="size-3 transition-transform duration-200 group-hover:translate-x-1" />
-                  </Link>
-                </div>
-              </div>
-            </Reveal>
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {trustPillars.map((item) => (
+            <div key={item.title} className="space-y-1">
+              <p className="font-display text-sm font-semibold text-foreground">{item.title}</p>
+              <p className="text-xs leading-relaxed text-muted-foreground">{item.text}</p>
+            </div>
           ))}
         </div>
       </div>
     </section>
   );
 }
+
+/* ───────── 3. SOLUTIONS — Complete Packaging Solutions ───────── */
+const solutionCards = [
+  {
+    icon: Package,
+    title: "Custom Packaging",
+    text: "Branded boxes, paper bags, coffee cups, food cartons, and napkins built around your product.",
+    to: "/products",
+  },
+  {
+    icon: Printer,
+    title: "Printing Solutions",
+    text: "Coordinated colour printing across kraft, paperboard, corrugated board, and tissue stock.",
+    to: "/how-it-works",
+  },
+  {
+    icon: Sparkles,
+    title: "Branding",
+    text: "Consistent logo presentation across every item your customer holds, unboxes, or takes home.",
+    to: "/products/custom-takeaway-packaging",
+  },
+  {
+    icon: Layers,
+    title: "Packaging Design",
+    text: "Artwork prepress guidance, dieline alignment, and digital mockups ready for sign-off.",
+    to: "/artwork-guide",
+  },
+  {
+    icon: Tag,
+    title: "Labels & Stickers",
+    text: "Custom seal stickers, cup sleeves, and branded packaging labels for flexible rollouts.",
+    to: "/products/cup-sleeves-stickers",
+  },
+  {
+    icon: MessageSquare,
+    title: "Consultation",
+    text: "Practical advice on material grade, sizing, and quantities tailored to growing brands.",
+    to: "/quote",
+  },
+];
+
+export function SolutionsSection() {
+  return (
+    <section id="solutions" className="section-pad bg-background">
+      <div className="container-site">
+        <SectionHeader
+          title="Complete Packaging Solutions"
+          text="Whether you're launching a new business or scaling an existing one, Printzy manages every stage of your packaging journey."
+        />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {solutionCards.map((card, idx) => (
+            <IndustryCard
+              key={card.title}
+              icon={card.icon}
+              title={card.title}
+              text={card.text}
+              to={card.to}
+              delay={CARD_DELAYS[idx % CARD_DELAYS.length]}
+            />
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
+export const OneSupplierSection = SolutionsSection;
 
 const CARD_DELAYS = [100, 150, 200, 250] as const;
 
-/* ───────── 4. PRODUCTS — bento grid with varied sizes ───────── */
+/* ───────── 4. PRODUCTS — verified Printzy catalog ───────── */
 export function ProductsSection({ heading = "h2" as "h1" | "h2" }) {
   return (
-    <section id="products" className="section-pad">
+    <section id="products" className="section-pad bg-background">
       <div className="container-site">
         <SectionHeader
           as={heading}
-          eyebrow="Packaging We Print"
-          title="Engineered for Food Brands & Growing Retailers"
-          text="Select a category to view full material specifications, print options, and request a tailored quote."
+          title="Custom Branded Packaging We Deliver"
+          text="We help businesses create premium branded packaging—coordinating cups, boxes, paper bags, napkins, sleeves, and stickers through one reliable partner."
         />
-        {/* Bento grid: first 2 items span 2 cols each on row 1, remaining 4 fill row 2 cleanly */}
+        {/* Clean balanced grid showing Printzy's verified packaging categories */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {products.map((p, idx) => (
             <div
@@ -320,15 +284,15 @@ export function ProductsSection({ heading = "h2" as "h1" | "h2" }) {
   );
 }
 
+/* ───────── 5. INDUSTRIES — Small & Medium Businesses ───────── */
 export function IndustriesSection({ heading = "h2" as "h1" | "h2" }) {
   return (
-    <section className="section-pad bg-card">
+    <section id="industries" className="section-pad bg-card border-y border-border/50">
       <div className="container-site">
         <SectionHeader
           as={heading}
-          eyebrow="Industries"
-          title="Who We Print For"
-          text="We understand the operational demands of each trade, from fast-paced cafe counters to grease-proof delivery fleets."
+          title="Industries We Serve"
+          text="Built for small and medium businesses launching or scaling products—from local cafés and restaurants to skincare and retail brands."
         />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
           {industries.map((i, idx) => (
@@ -340,129 +304,100 @@ export function IndustriesSection({ heading = "h2" as "h1" | "h2" }) {
   );
 }
 
-/* ───────── 5. HOW IT WORKS — 4 steps with animated progress line ───────── */
+/* ───────── 6. PROCESS — 5 visually simple steps ───────── */
 const steps = [
   {
-    title: "Send Your Requirement",
-    text: "Share your target product, sizes, estimated quantities, and logo file via WhatsApp or our instant quote form.",
+    title: "Tell us about your product.",
+    text: "Share your product type, sizing requirements, estimated volume, and brand direction.",
   },
   {
-    title: "Mockup & Quote",
-    text: "Review a digital mockup and itemised price breakdown based on your requirements.",
+    title: "Choose your packaging.",
+    text: "Select the right packaging formats, materials, and print finishes with partner guidance.",
   },
   {
-    title: "Approve Your Proof",
-    text: "Review your high-resolution digital proof or printed sample. We adjust until your team is 100% satisfied.",
+    title: "Approve artwork.",
+    text: "Review your 3D digital mockup and print layout until your team signs off cleanly.",
   },
   {
-    title: "Print & Doorstep Delivery",
-    text: "We confirm production and delivery timing with your order details before you proceed.",
+    title: "Production begins.",
+    text: "Your order enters production through trusted manufacturing partners with quality checks.",
+  },
+  {
+    title: "Delivery.",
+    text: "Completed packaging is packed and shipped straight to your doorstep across Pakistan.",
   },
 ];
 
-const STEP_DELAYS = [100, 200, 300, 400] as const;
+const STEP_DELAYS = [100, 150, 200, 250, 300] as const;
 
 export function HowItWorksSection({ heading = "h2" as "h1" | "h2" }) {
-  const lineRef = useRef<SVGPathElement>(null);
-  const sectionRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    const path = lineRef.current;
-    const section = sectionRef.current;
-    if (!path || !section || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-
-    const totalLength = path.getTotalLength();
-    path.style.strokeDasharray = `${totalLength}`;
-    path.style.strokeDashoffset = `${totalLength}`;
-
-    const io = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting) {
-          path.style.transition = "stroke-dashoffset 1.5s ease-out";
-          path.style.strokeDashoffset = "0";
-          io.disconnect();
-        }
-      },
-      { threshold: 0.3 },
-    );
-    io.observe(section);
-    return () => io.disconnect();
-  }, []);
-
   return (
-    <section className="section-pad bg-grain">
-      <div className="container-site" ref={sectionRef}>
+    <section id="process" className="section-pad bg-card border-y border-border/50">
+      <div className="container-site">
         <SectionHeader
           as={heading}
-          eyebrow="Process"
-          title="How Ordering Works"
-          text="Four clear steps from initial artwork check to delivered packaging."
+          title="How It Works"
+          text="Five straightforward steps from product conversation to delivered packaging."
         />
-        <div className="relative">
-          {/* Animated progress line — desktop only */}
-          <svg
-            aria-hidden="true"
-            className="absolute left-0 top-6 hidden h-1 w-full md:block"
-            viewBox="0 0 1000 4"
-            preserveAspectRatio="none"
-            fill="none"
-          >
-            <path
-              ref={lineRef}
-              d="M0,2 L1000,2"
-              stroke="var(--teal)"
-              strokeWidth="3"
-              strokeLinecap="round"
+        <ol className="grid gap-8 md:grid-cols-5">
+          {steps.map((s, i) => (
+            <StepCard
+              key={s.title}
+              n={i + 1}
+              title={s.title}
+              text={s.text}
+              delay={STEP_DELAYS[i % STEP_DELAYS.length]}
             />
-          </svg>
-          <ol className="relative grid gap-8 md:grid-cols-4">
-            {/* Mobile vertical line */}
-            <span aria-hidden className="absolute left-6 top-0 h-full w-0.5 bg-border md:hidden" />
-            {steps.map((s, i) => (
-              <StepCard
-                key={s.title}
-                n={i + 1}
-                {...s}
-                delay={STEP_DELAYS[i % STEP_DELAYS.length]}
-              />
-            ))}
-          </ol>
-        </div>
+          ))}
+        </ol>
       </div>
     </section>
   );
 }
 
-/* ───────── 6. WHY PRINTZY — consolidated to 4 points ───────── */
+/* ───────── 7. WHY PRINTZY — 6 exact positioning cards ───────── */
 const features = [
   {
-    icon: BadgeCheck,
-    title: "Transparent pricing",
-    text: "Review quantities, pricing, and timing in your quotation before committing — no hidden costs.",
+    icon: Handshake,
+    title: "One Partner",
+    text: "No need to manage multiple suppliers.",
   },
   {
-    icon: Palette,
-    title: "Brand colour consistency",
-    text: "Precise ink matching ensures your cups, boxes, bags, and napkins match perfectly across every product.",
+    icon: Layers,
+    title: "Complete Solution",
+    text: "Packaging, printing and branding under one roof.",
+  },
+  {
+    icon: BadgeCheck,
+    title: "Reliable Quality",
+    text: "Produced through trusted manufacturing partners with quality control.",
+  },
+  {
+    icon: MessageSquare,
+    title: "Business Consultation",
+    text: "Helping brands choose the right packaging for their products.",
+  },
+  {
+    icon: Sparkles,
+    title: "Professional Branding",
+    text: "Packaging designed to increase brand value.",
   },
   {
     icon: Clock,
-    title: "Frictionless reorders",
-    text: "We keep your approved production artwork on file. Reorders take just a quick WhatsApp confirmation.",
-  },
-  {
-    icon: Truck,
-    title: "Nationwide delivery",
-    text: "Reliable shipping to Lahore, Karachi, Islamabad, Faisalabad, and all commercial centres across Pakistan.",
+    title: "Fast Communication",
+    text: "Quick quotations and dedicated customer support.",
   },
 ];
 
 export function WhySection() {
   return (
-    <section className="section-pad bg-card">
+    <section id="why-printzy" className="section-pad bg-background">
       <div className="container-site">
-        <SectionHeader eyebrow="Why Printzy" title="Why Brands Choose Printzy" />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+        <SectionHeader
+          title="Why Growing Brands Choose Printzy"
+          text="Instead of juggling separate packaging, print, and design vendors, businesses work with one dependable launch partner."
+        />
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {features.map((f, idx) => (
             <IndustryCard key={f.title} {...f} delay={CARD_DELAYS[idx % CARD_DELAYS.length]} />
           ))}
@@ -755,28 +690,60 @@ export function FAQ() {
   );
 }
 
-/* ───────── 9. FINAL CTA BAND ───────── */
+/* ───────── 9. HOMEPAGE QUOTE FORM + CALL TO ACTION ───────── */
+export function HomeQuoteSection() {
+  return (
+    <section id="quote-form" className="section-pad bg-muted/40 border-t border-border/60">
+      <div className="container-site grid items-start gap-10 lg:grid-cols-12 lg:gap-12">
+        <div className="space-y-5 lg:col-span-5">
+          <h2 className="text-balance">Ready to Build Your Brand?</h2>
+          <p className="text-lg leading-relaxed text-muted-foreground">
+            Let&apos;s create packaging your customers will remember. Tell us what you are launching
+            and get one partner managing custom packaging, printing, and branding under one roof.
+          </p>
+          <ul className="space-y-3 pt-2 text-sm text-foreground">
+            {[
+              "Custom packaging, printing, branding & design support",
+              "Free digital mockup and consultation before production",
+              "Produced through trusted partners with quality control",
+            ].map((point) => (
+              <li key={point} className="flex items-start gap-2.5">
+                <Check className="mt-0.5 size-4 shrink-0 text-secondary" aria-hidden="true" />
+                <span>{point}</span>
+              </li>
+            ))}
+          </ul>
+          <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:flex-wrap">
+            <Button asChild size="lg" variant="outline">
+              <Link to="/quote" search={{ product: undefined }}>
+                Open Full Quote Page
+              </Link>
+            </Button>
+            <WhatsAppButton />
+          </div>
+        </div>
+
+        <div className="lg:col-span-7">
+          <QuoteRequestForm idPrefix="home-quote" submitLabel="Request a Quote" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
+/* ───────── 10. FINAL CTA BAND (shared across interior pages) ───────── */
 export function QuoteCTA() {
   return (
-    <section className="relative bg-navy section-pad text-navy-foreground overflow-hidden">
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-16 -top-16 size-72 rounded-full bg-secondary/25 blur-3xl animate-blob"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -right-16 -bottom-16 size-72 rounded-full bg-primary/20 blur-3xl animate-blob-delayed"
-      />
-      <Reveal className="container-site relative z-10 text-center">
-        <h2 className="text-navy-foreground">Ready to see your logo on your packaging?</h2>
+    <section className="bg-navy section-pad text-navy-foreground">
+      <Reveal className="container-site text-center">
+        <h2 className="text-navy-foreground">Ready to Build Your Brand?</h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-navy-foreground/85">
-          Send your required product, size, and estimated quantity. Get a complimentary 3D mockup
-          and itemised quote based on your requirements.
+          Let&apos;s create packaging your customers will remember.
         </p>
         <div className="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
-          <Button asChild size="lg" shimmer>
+          <Button asChild size="lg">
             <Link to="/quote" search={{ product: undefined }}>
-              Get a Free Quote
+              Request a Quote
             </Link>
           </Button>
           <WhatsAppButton variant="outlineLight" />

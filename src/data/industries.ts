@@ -1,37 +1,74 @@
-export const industries = [
+export interface IndustryItem {
+  title: string;
+  slug?: string;
+  to: string;
+  text: string;
+}
+
+export const industries: IndustryItem[] = [
   {
-    title: "Cafes & Coffee Shops",
-    slug: "cafes",
-    text: "Cups, sleeves and napkins that match your space.",
-  },
-  {
-    title: "Restaurants & Food Chains",
+    title: "Restaurants",
     slug: "restaurants",
-    text: "Consistent packaging across every branch.",
+    to: "/industries/restaurants",
+    text: "Consistent packaging across dine-in, takeaway, and delivery orders.",
   },
   {
-    title: "Bakeries & Patisseries",
+    title: "Cafés",
+    slug: "cafes",
+    to: "/industries/cafes",
+    text: "Cups, sleeves, napkins, and bags designed around your counter experience.",
+  },
+  {
+    title: "Coffee Brands",
+    to: "/industries/cafes",
+    text: "Cohesive beverage cups, custom sleeves, and retail carrier bags.",
+  },
+  {
+    title: "Bakeries",
     slug: "bakeries",
-    text: "Cake, pastry and cookie boxes that show off your work.",
+    to: "/industries/bakeries",
+    text: "Pastry, cake, and sweet cartons built for presentation and safe carry.",
   },
   {
-    title: "Cloud Kitchens",
-    slug: "cloud-kitchens",
-    text: "Delivery-ready packaging that builds recall.",
+    title: "Tea Brands",
+    to: "/industries/cafes",
+    text: "Insulated cups, sleeves, and branded paperboard boxes ready for retail.",
   },
   {
-    title: "Retail & E-commerce",
+    title: "Dry Fruit Brands",
+    to: "/products",
+    text: "Custom printed boxes, kraft paper bags, and sealed gift presentation.",
+  },
+  {
+    title: "Spice Brands",
+    to: "/products",
+    text: "Branded retail cartons, custom labels, and clean product seal stickers.",
+  },
+  {
+    title: "Cosmetic Brands",
+    to: "/industries/ecommerce",
+    text: "Custom boxes, branded tissue, carrier bags, and product labels.",
+  },
+  {
+    title: "Skincare Brands",
+    to: "/industries/ecommerce",
+    text: "Clean minimal carton printing and tactile unboxing details.",
+  },
+  {
+    title: "Retail Products",
     slug: "ecommerce",
-    text: "Custom bags, boxes and seal stickers for a memorable unboxing.",
+    to: "/industries/ecommerce",
+    text: "Paper bags, folded cartons, and sticker seals under one visual system.",
   },
   {
-    title: "Corporate Gifting",
-    slug: "corporate-gifting",
-    text: "Premium gift boxes with foil and embossing.",
+    title: "Small Businesses",
+    slug: "cloud-kitchens",
+    to: "/industries/cloud-kitchens",
+    text: "Starter-friendly custom packaging without juggling separate print vendors.",
   },
   {
-    title: "Events & Weddings",
-    slug: "events",
-    text: "Custom boxes and favours for special days.",
+    title: "Startups",
+    to: "/quote",
+    text: "From artwork consultation to launch packaging—guided with one partner.",
   },
 ];

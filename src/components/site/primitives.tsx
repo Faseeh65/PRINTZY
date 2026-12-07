@@ -159,28 +159,32 @@ export function IndustryCard({
   title,
   text,
   slug,
+  to,
   delay,
 }: {
   icon?: LucideIcon;
   title: string;
   text: string;
   slug?: string | undefined;
+  to?: string | undefined;
   delay?: RevealDelay | undefined;
 }) {
+  const targetRoute = to ?? (slug ? `/industries/${slug}` : undefined);
+
   const CardContent = (
     <>
       {Icon && (
-        <span className="mb-4 inline-flex size-12 items-center justify-center rounded-xl bg-accent text-secondary transition-transform duration-300 group-hover:scale-110">
-          <Icon aria-hidden="true" className="size-6" />
+        <span className="mb-4 inline-flex size-11 items-center justify-center rounded-xl bg-muted text-foreground transition-colors duration-200 group-hover:bg-accent group-hover:text-secondary">
+          <Icon aria-hidden="true" className="size-5" />
         </span>
       )}
       <h3 className="text-lg font-semibold text-foreground transition-colors duration-200 group-hover:text-secondary">
         {title}
       </h3>
-      <p className="mt-1 text-base text-muted-foreground">{text}</p>
-      {slug && (
-        <span className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-secondary group-hover:underline">
-          <span>Explore {title} Packaging</span>
+      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{text}</p>
+      {targetRoute && (
+        <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-secondary group-hover:underline">
+          <span>Explore {title}</span>
           <ArrowRight className="size-3 transition-transform duration-200 group-hover:translate-x-1" />
         </span>
       )}
@@ -190,10 +194,10 @@ export function IndustryCard({
   return (
     <Reveal
       delay={delay}
-      className="group rounded-2xl bg-card p-6 border border-border/40 hover:border-secondary/30 card-lift"
+      className="group rounded-2xl border border-border/60 bg-card p-6 transition-colors duration-200 hover:border-secondary/40 card-lift"
     >
-      {slug ? (
-        <Link to="/industries/$slug" params={{ slug }} className="block focus-visible:outline-none">
+      {targetRoute ? (
+        <Link to={targetRoute} className="block focus-visible:outline-none">
           {CardContent}
         </Link>
       ) : (
