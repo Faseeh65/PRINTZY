@@ -127,4 +127,16 @@ describe("Static Assets _headers Configuration", () => {
     // Ensure /assets/* is NOT duplicated in public/_headers (Nitro appends it automatically)
     expect(content).not.toContain("/assets/*");
   });
+
+  it("allows GTM, GA4, and Meta Pixel domains in Content-Security-Policy", () => {
+    const csp = SECURITY_HEADERS["Content-Security-Policy"] ?? "";
+    expect(csp).toContain("https://www.googletagmanager.com");
+    expect(csp).toContain("https://www.google-analytics.com");
+    expect(csp).toContain("https://connect.facebook.net");
+    expect(csp).toContain("https://www.facebook.com");
+
+    const content = readFileSync(headersFilePath, "utf-8");
+    expect(content).toContain("https://connect.facebook.net");
+    expect(content).toContain("https://www.facebook.com");
+  });
 });
