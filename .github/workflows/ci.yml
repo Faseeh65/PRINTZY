@@ -45,6 +45,10 @@ jobs:
 
       - name: Production bundle build
         run: npm run build
+        env:
+          VITE_APP_ENV: production
+          VITE_ANALYTICS_ENABLED: "true"
+          VITE_GTM_ID: GTM-W8JX29CJ
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium

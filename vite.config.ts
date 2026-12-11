@@ -9,8 +9,15 @@ import { loadEnv } from "vite";
 import { visualizer } from "rollup-plugin-visualizer";
 import type { PluginOption } from "vite";
 
-export default defineConfig(({ mode }) => {
+export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), "");
+  if (command === "build" && mode === "production") {
+    // Guarantee production build flags locally and in CI even if .env/.env.local carry dev settings.
+    process.env["VITE_APP_ENV"] = "production";
+    process.env["VITE_ANALYTICS_ENABLED"] = "true";
+    process.env["VITE_GTM_ID"] = process.env["VITE_GTM_ID"]?.trim() || "GTM-W8JX29CJ";
+  }
+
   const serverEnvKeys = [
     "DATABASE_URL_POOLED",
     "DATABASE_URL",
