@@ -4,11 +4,9 @@ import {
   Clock,
   Truck,
   CheckCircle2,
-  Package,
   ArrowRight,
   HelpCircle,
   ChevronRight,
-  ShieldCheck,
 } from "lucide-react";
 import { seo } from "@/lib/seo";
 import { cityDetails, CityDetail } from "@/data/city-details";
@@ -233,11 +231,12 @@ function CityDetailPage() {
                   className="rounded-2xl border border-border bg-card p-6 shadow-soft flex flex-col justify-between transition-all duration-300 hover:shadow-lift hover:border-secondary/30"
                 >
                   <div>
-                    <div className="flex items-center justify-between">
-                      <h3 className="text-lg font-bold text-foreground">{p.title}</h3>
-                      <Package className="size-5 text-secondary" />
-                    </div>
-                    <p className="mt-3 text-sm text-muted-foreground leading-relaxed">{p.reason}</p>
+                    <h3 className="font-display text-lg sm:text-[1.1875rem] font-semibold leading-snug text-foreground">
+                      {p.title}
+                    </h3>
+                    <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed">
+                      {p.reason}
+                    </p>
                   </div>
                   <div className="mt-6 pt-4 border-t border-border flex items-center justify-between">
                     <Link

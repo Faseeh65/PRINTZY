@@ -1,7 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Quote } from "lucide-react";
-import type { LucideIcon } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { responsiveImageProps } from "@/data/images";
 
@@ -155,14 +154,12 @@ export function ProductCard({
 }
 
 export function IndustryCard({
-  icon: Icon,
   title,
   text,
   slug,
   to,
   delay,
 }: {
-  icon?: LucideIcon;
   title: string;
   text: string;
   slug?: string | undefined;
@@ -172,32 +169,27 @@ export function IndustryCard({
   const targetRoute = to ?? (slug ? `/industries/${slug}` : undefined);
 
   const CardContent = (
-    <>
-      {Icon && (
-        <span className="mb-4 inline-flex size-11 items-center justify-center rounded-xl bg-muted text-foreground transition-colors duration-200 group-hover:bg-accent group-hover:text-secondary">
-          <Icon aria-hidden="true" className="size-5" />
-        </span>
-      )}
-      <h3 className="text-lg font-semibold text-foreground transition-colors duration-200 group-hover:text-secondary">
+    <div className="flex h-full flex-col">
+      <h3 className="font-display text-lg sm:text-[1.1875rem] font-semibold leading-snug text-foreground transition-colors duration-200 group-hover:text-secondary">
         {title}
       </h3>
-      <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground">{text}</p>
+      <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
       {targetRoute && (
-        <span className="mt-4 inline-flex items-center gap-1 text-xs font-semibold text-secondary group-hover:underline">
+        <span className="mt-5 inline-flex items-center gap-1 pt-1 text-xs font-semibold text-secondary group-hover:underline">
           <span>Explore {title}</span>
           <ArrowRight className="size-3 transition-transform duration-200 group-hover:translate-x-1" />
         </span>
       )}
-    </>
+    </div>
   );
 
   return (
     <Reveal
       delay={delay}
-      className="group rounded-2xl border border-border/60 bg-card p-6 transition-colors duration-200 hover:border-secondary/40 card-lift"
+      className="group flex h-full flex-col rounded-2xl border border-border/70 border-t-2 border-t-secondary bg-card p-6 shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-secondary/50 hover:border-t-secondary hover:shadow-soft"
     >
       {targetRoute ? (
-        <Link to={targetRoute} className="block focus-visible:outline-none">
+        <Link to={targetRoute} className="flex h-full flex-col focus-visible:outline-none">
           {CardContent}
         </Link>
       ) : (

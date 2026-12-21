@@ -32,8 +32,8 @@ describe("Brand Repositioning Guardrails (changes.md)", () => {
       "<Hero />",
       "<TrustBar />",
       "<SolutionsSection />",
-      "<IndustriesSection />",
       "<ProductsSection />",
+      "<IndustriesSection />",
       "<HowItWorksSection />",
       "<WhySection />",
       "<Testimonials />",
@@ -48,6 +48,15 @@ describe("Brand Repositioning Guardrails (changes.md)", () => {
     }
 
     expect(clientReviews).toHaveLength(0);
+  });
+
+  it("removes decorative card-top icons from Solutions, Industries, and Why sections", () => {
+    const primitivesSrc = fs.readFileSync(
+      path.resolve(__dirname, "../components/site/primitives.tsx"),
+      "utf-8",
+    );
+    expect(primitivesSrc).not.toContain("LucideIcon");
+    expect(sectionsSrc).not.toMatch(/\bicon\s*:/);
   });
 
   it("avoids in-house manufacturing claims and enterprise messaging", () => {

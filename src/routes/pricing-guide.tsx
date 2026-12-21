@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Calculator, Ruler, Shapes } from "lucide-react";
 import { PageHero, QuoteCTA } from "@/components/site/sections";
 import { Button } from "@/components/ui/button";
 import { seo } from "@/lib/seo";
@@ -17,17 +16,14 @@ export const Route = createFileRoute("/pricing-guide")({
 
 const factors = [
   {
-    icon: Shapes,
     title: "Packaging format",
     text: "Cups, boxes, bags, napkins, and sleeves use different materials and production setups.",
   },
   {
-    icon: Ruler,
     title: "Size and construction",
     text: "Dimensions, wall structure, closures, and inserts affect the material and production plan.",
   },
   {
-    icon: Calculator,
     title: "Quantity and print details",
     text: "Share the required quantity, artwork, print coverage, and finish so the team can prepare a relevant quote.",
   },
@@ -43,14 +39,17 @@ function PricingGuide() {
       <section className="section-pad">
         <div className="container-site max-w-5xl">
           <div className="grid gap-6 md:grid-cols-3">
-            {factors.map(({ icon: Icon, title, text }) => (
+            {factors.map(({ title, text }) => (
               <article
                 key={title}
-                className="rounded-2xl border border-border bg-card p-6 shadow-soft"
+                className="flex h-full flex-col rounded-2xl border border-border/70 border-t-2 border-t-secondary bg-card p-6 shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-secondary/50 hover:border-t-secondary hover:shadow-soft"
               >
-                <Icon className="size-8 text-secondary" aria-hidden="true" />
-                <h2 className="mt-4 text-lg font-bold">{title}</h2>
-                <p className="mt-2 text-sm text-muted-foreground">{text}</p>
+                <h2 className="font-display text-lg sm:text-[1.1875rem] font-semibold leading-snug text-foreground">
+                  {title}
+                </h2>
+                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {text}
+                </p>
               </article>
             ))}
           </div>

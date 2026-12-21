@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Globe2, MapPin, PackageCheck } from "lucide-react";
 import { PageHero, QuoteCTA } from "@/components/site/sections";
 import { Button } from "@/components/ui/button";
 import { seo } from "@/lib/seo";
@@ -32,28 +31,28 @@ function ExportCustomPackaging() {
             <div className="grid gap-6 md:grid-cols-3">
               {[
                 {
-                  icon: PackageCheck,
                   title: "Product and quantity",
                   text: "Tell us the packaging format, dimensions, print requirements, and requested quantity.",
                 },
                 {
-                  icon: MapPin,
                   title: "Destination",
                   text: "Include the destination country, city or port, and any delivery requirements.",
                 },
                 {
-                  icon: Globe2,
                   title: "Documents and terms",
                   text: "List any shipping terms or product documents you need us to review. Availability is confirmed for each inquiry.",
                 },
-              ].map(({ icon: Icon, title, text }) => (
+              ].map(({ title, text }) => (
                 <article
                   key={title}
-                  className="rounded-2xl border border-border bg-card p-6 shadow-soft"
+                  className="flex h-full flex-col rounded-2xl border border-border/70 border-t-2 border-t-secondary bg-card p-6 shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-secondary/50 hover:border-t-secondary hover:shadow-soft"
                 >
-                  <Icon className="size-8 text-secondary" aria-hidden="true" />
-                  <h2 className="mt-4 text-lg font-bold">{title}</h2>
-                  <p className="mt-2 text-sm text-muted-foreground">{text}</p>
+                  <h2 className="font-display text-lg sm:text-[1.1875rem] font-semibold leading-snug text-foreground">
+                    {title}
+                  </h2>
+                  <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">
+                    {text}
+                  </p>
                 </article>
               ))}
             </div>

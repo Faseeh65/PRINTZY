@@ -1,14 +1,5 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import {
-  Check,
-  ChevronRight,
-  ArrowRight,
-  ShieldCheck,
-  Truck,
-  Sparkles,
-  HelpCircle,
-  FileCheck,
-} from "lucide-react";
+import { Check, ChevronRight, ArrowRight, ShieldCheck, Truck } from "lucide-react";
 import { seo } from "@/lib/seo";
 import { site } from "@/data/site";
 import { getProductBySlug, products, type Product, type ProductFaq } from "@/data/products";
@@ -394,11 +385,14 @@ function ProductDetailPage() {
             {product.industries.map((ind: { name: string; slug: string; useCase: string }) => (
               <div
                 key={ind.name}
-                className="rounded-2xl bg-card p-6 border border-border/40 shadow-soft hover:border-secondary/40 card-lift"
+                className="flex h-full flex-col rounded-2xl border border-border/70 border-t-2 border-t-secondary bg-card p-6 shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-secondary/50 hover:border-t-secondary hover:shadow-soft"
               >
-                <Sparkles className="size-6 text-secondary mb-3" aria-hidden="true" />
-                <h3 className="text-lg font-semibold text-foreground">{ind.name}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{ind.useCase}</p>
+                <h3 className="font-display text-lg sm:text-[1.1875rem] font-semibold leading-snug text-foreground">
+                  {ind.name}
+                </h3>
+                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">
+                  {ind.useCase}
+                </p>
               </div>
             ))}
           </div>

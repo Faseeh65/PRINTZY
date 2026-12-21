@@ -1,5 +1,4 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { FileCheck2, MessageCircle, PackageCheck } from "lucide-react";
 import { PageHero, QuoteCTA } from "@/components/site/sections";
 import { Button } from "@/components/ui/button";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
@@ -27,18 +26,20 @@ function QualityAndCompliance() {
       <section className="section-pad">
         <div className="container-site max-w-4xl space-y-8">
           <div className="grid gap-6 md:grid-cols-2">
-            <article className="rounded-2xl border border-border bg-card p-6 shadow-soft">
-              <PackageCheck className="size-8 text-secondary" aria-hidden="true" />
-              <h2 className="mt-4 text-xl font-bold">Material specifications</h2>
-              <p className="mt-2 text-sm text-muted-foreground">
+            <article className="flex h-full flex-col rounded-2xl border border-border/70 border-t-2 border-t-secondary bg-card p-6 shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-secondary/50 hover:border-t-secondary hover:shadow-soft">
+              <h2 className="font-display text-lg sm:text-xl font-semibold leading-snug text-foreground">
+                Material specifications
+              </h2>
+              <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">
                 Board, coating, barrier, and print options vary by product. Share the packaging
                 format and how it will be used so we can discuss the relevant specification.
               </p>
             </article>
-            <article className="rounded-2xl border border-border bg-card p-6 shadow-soft">
-              <FileCheck2 className="size-8 text-secondary" aria-hidden="true" />
-              <h2 className="mt-4 text-xl font-bold">Documents for your order</h2>
-              <p className="mt-2 text-sm text-muted-foreground">
+            <article className="flex h-full flex-col rounded-2xl border border-border/70 border-t-2 border-t-secondary bg-card p-6 shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-secondary/50 hover:border-t-secondary hover:shadow-soft">
+              <h2 className="font-display text-lg sm:text-xl font-semibold leading-snug text-foreground">
+                Documents for your order
+              </h2>
+              <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">
                 Document availability depends on the selected material and product. Request the
                 specific document you need and have its availability confirmed before ordering.
               </p>

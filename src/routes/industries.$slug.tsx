@@ -1,5 +1,5 @@
 import { createFileRoute, notFound, Link } from "@tanstack/react-router";
-import { Check, HelpCircle, ArrowRight, CheckCircle2, ChevronRight, Package } from "lucide-react";
+import { Check, HelpCircle, ArrowRight, CheckCircle2, ChevronRight } from "lucide-react";
 import { seo } from "@/lib/seo";
 import { industryDetails, IndustryDetail } from "@/data/industry-details";
 import { PageHero, QuoteCTA } from "@/components/site/sections";
@@ -238,11 +238,10 @@ function IndustryDetailPage() {
                     className="rounded-2xl border border-border bg-card p-6 shadow-soft flex flex-col justify-between transition-all duration-300 hover:shadow-lift hover:border-secondary/30"
                   >
                     <div>
-                      <div className="flex items-center justify-between">
-                        <h3 className="text-lg font-bold text-foreground">{p.title}</h3>
-                        <Package className="size-5 text-secondary" />
-                      </div>
-                      <p className="mt-3 text-sm text-muted-foreground leading-relaxed">
+                      <h3 className="font-display text-lg sm:text-[1.1875rem] font-semibold leading-snug text-foreground">
+                        {p.title}
+                      </h3>
+                      <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed">
                         {p.reason}
                       </p>
                     </div>

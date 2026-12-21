@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { Check, Sparkles, Box, FileCheck, ArrowRight, ShieldCheck } from "lucide-react";
+import { Check, ArrowRight, ShieldCheck } from "lucide-react";
 import { seo } from "@/lib/seo";
 import { PageHero, QuoteCTA } from "@/components/site/sections";
 import { Button } from "@/components/ui/button";
@@ -23,7 +23,6 @@ function RequestSample() {
       title: "1. Free 3D Digital Mockup",
       cost: "No charge",
       turnaround: "Timing confirmed with your request",
-      icon: Sparkles,
       highlight: true,
       desc: "Perfect for visualizing your logo and colours in photorealistic 3D before committing.",
       features: [
@@ -39,7 +38,6 @@ function RequestSample() {
       title: "2. Material Stock Swatch Pack",
       cost: "Confirm delivery cost with the team",
       turnaround: "Timing confirmed with your request",
-      icon: Box,
       highlight: false,
       desc: "Feel real paperboard GSM, inspect PE moisture linings, and test greaseproof fluting.",
       features: [
@@ -56,7 +54,6 @@ function RequestSample() {
       title: "3. Pre-Production Printed Sample",
       cost: "Ask us for the sample cost",
       turnaround: "Timing confirmed with your request",
-      icon: FileCheck,
       highlight: false,
       desc: "A single custom-printed physical sample bearing your exact branding prior to full run.",
       features: [
@@ -95,64 +92,56 @@ function RequestSample() {
 
           {/* Sample Cards Grid */}
           <div className="grid gap-8 md:grid-cols-3">
-            {sampleTiers.map((tier) => {
-              const Icon = tier.icon;
-              return (
-                <div
-                  key={tier.title}
-                  className={`flex flex-col justify-between rounded-2xl border p-6 shadow-soft transition-all duration-300 hover:shadow-lift ${
-                    tier.highlight
-                      ? "border-secondary bg-card ring-2 ring-secondary/20"
-                      : "border-border bg-card"
-                  }`}
-                >
-                  <div>
-                    <div className="flex size-12 items-center justify-center rounded-xl bg-peach text-navy font-bold">
-                      <Icon className="size-6" />
-                    </div>
-                    <h2 className="mt-4 text-xl font-bold text-foreground">{tier.title}</h2>
-                    <div className="mt-2 flex items-baseline gap-2">
-                      <span className="font-display text-2xl font-bold text-secondary">
-                        {tier.cost}
-                      </span>
-                    </div>
-                    <div className="text-xs text-muted-foreground">
-                      Turnaround: {tier.turnaround}
-                    </div>
-                    <p className="mt-4 text-sm text-muted-foreground leading-relaxed">
-                      {tier.desc}
-                    </p>
-
-                    <ul className="mt-6 space-y-2 border-t border-border pt-4 text-xs sm:text-sm text-muted-foreground">
-                      {tier.features.map((f) => (
-                        <li key={f} className="flex items-start gap-2">
-                          <Check className="mt-0.5 size-4 shrink-0 text-secondary" />
-                          <span>{f}</span>
-                        </li>
-                      ))}
-                    </ul>
+            {sampleTiers.map((tier) => (
+              <div
+                key={tier.title}
+                className={`flex h-full flex-col justify-between rounded-2xl border border-t-2 border-t-secondary p-6 shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:shadow-soft ${
+                  tier.highlight
+                    ? "border-secondary/60 bg-card ring-1 ring-secondary/20"
+                    : "border-border/70 bg-card hover:border-secondary/50"
+                }`}
+              >
+                <div>
+                  <h2 className="font-display text-xl font-semibold leading-snug text-foreground">
+                    {tier.title}
+                  </h2>
+                  <div className="mt-2 flex items-baseline gap-2">
+                    <span className="font-display text-2xl font-bold text-secondary">
+                      {tier.cost}
+                    </span>
                   </div>
+                  <div className="text-xs text-muted-foreground">Turnaround: {tier.turnaround}</div>
+                  <p className="mt-4 text-sm text-muted-foreground leading-relaxed">{tier.desc}</p>
 
-                  <div className="mt-8 pt-4">
-                    {tier.isExternal ? (
-                      <Button asChild className="w-full" variant="outline">
-                        <a href={tier.actionHref} target="_blank" rel="noopener noreferrer">
-                          <WhatsAppIcon />
-                          {tier.actionLabel}
-                        </a>
-                      </Button>
-                    ) : (
-                      <Button asChild className="w-full" shimmer>
-                        <Link to="/quote" search={{ product: undefined }}>
-                          {tier.actionLabel}
-                          <ArrowRight className="ml-2 size-4" />
-                        </Link>
-                      </Button>
-                    )}
-                  </div>
+                  <ul className="mt-6 space-y-2 border-t border-border pt-4 text-xs sm:text-sm text-muted-foreground">
+                    {tier.features.map((f) => (
+                      <li key={f} className="flex items-start gap-2">
+                        <Check className="mt-0.5 size-4 shrink-0 text-secondary" />
+                        <span>{f}</span>
+                      </li>
+                    ))}
+                  </ul>
                 </div>
-              );
-            })}
+
+                <div className="mt-8 pt-4">
+                  {tier.isExternal ? (
+                    <Button asChild className="w-full" variant="outline">
+                      <a href={tier.actionHref} target="_blank" rel="noopener noreferrer">
+                        <WhatsAppIcon />
+                        {tier.actionLabel}
+                      </a>
+                    </Button>
+                  ) : (
+                    <Button asChild className="w-full" shimmer>
+                      <Link to="/quote" search={{ product: undefined }}>
+                        {tier.actionLabel}
+                        <ArrowRight className="ml-2 size-4" />
+                      </Link>
+                    </Button>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
 
           {/* Workflow & Transparency Guarantee */}

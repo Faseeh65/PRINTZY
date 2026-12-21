@@ -4,8 +4,8 @@ import {
   Hero,
   TrustBar,
   SolutionsSection,
-  IndustriesSection,
   ProductsSection,
+  IndustriesSection,
   HowItWorksSection,
   WhySection,
   Testimonials,
@@ -29,8 +29,8 @@ function Index() {
       <Hero />
       <TrustBar />
       <SolutionsSection />
-      <IndustriesSection />
       <ProductsSection />
+      <IndustriesSection />
       <HowItWorksSection />
       <WhySection />
       <Testimonials />

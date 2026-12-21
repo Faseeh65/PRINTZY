@@ -1,20 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { Link } from "@tanstack/react-router";
-import {
-  Check,
-  BadgeCheck,
-  Clock,
-  ChevronLeft,
-  ChevronRight,
-  ArrowRight,
-  Package,
-  Printer,
-  Sparkles,
-  Layers,
-  Tag,
-  MessageSquare,
-  Handshake,
-} from "lucide-react";
+import { Check, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -188,37 +174,31 @@ export function TrustBar() {
 /* ───────── 3. SOLUTIONS — Complete Packaging Solutions ───────── */
 const solutionCards = [
   {
-    icon: Package,
     title: "Custom Packaging",
     text: "Branded boxes, paper bags, coffee cups, food cartons, and napkins built around your product.",
     to: "/products",
   },
   {
-    icon: Printer,
     title: "Printing Solutions",
     text: "Coordinated colour printing across kraft, paperboard, corrugated board, and tissue stock.",
     to: "/how-it-works",
   },
   {
-    icon: Sparkles,
     title: "Branding",
     text: "Consistent logo presentation across every item your customer holds, unboxes, or takes home.",
     to: "/products/custom-takeaway-packaging",
   },
   {
-    icon: Layers,
     title: "Packaging Design",
     text: "Artwork prepress guidance, dieline alignment, and digital mockups ready for sign-off.",
     to: "/artwork-guide",
   },
   {
-    icon: Tag,
     title: "Labels & Stickers",
     text: "Custom seal stickers, cup sleeves, and branded packaging labels for flexible rollouts.",
     to: "/products/cup-sleeves-stickers",
   },
   {
-    icon: MessageSquare,
     title: "Consultation",
     text: "Practical advice on material grade, sizing, and quantities tailored to growing brands.",
     to: "/quote",
@@ -237,7 +217,6 @@ export function SolutionsSection() {
           {solutionCards.map((card, idx) => (
             <IndustryCard
               key={card.title}
-              icon={card.icon}
               title={card.title}
               text={card.text}
               to={card.to}
@@ -255,9 +234,13 @@ export const OneSupplierSection = SolutionsSection;
 const CARD_DELAYS = [100, 150, 200, 250] as const;
 
 /* ───────── 4. PRODUCTS — verified Printzy catalog ───────── */
-export function ProductsSection({ heading = "h2" as "h1" | "h2" }) {
+export function ProductsSection({
+  heading = "h2" as "h1" | "h2",
+  surface = "card" as "card" | "background",
+}) {
+  const sectionTone = surface === "card" ? "bg-card border-y border-border/50" : "bg-background";
   return (
-    <section id="products" className="section-pad bg-background">
+    <section id="products" className={`section-pad ${sectionTone}`}>
       <div className="container-site">
         <SectionHeader
           as={heading}
@@ -285,9 +268,13 @@ export function ProductsSection({ heading = "h2" as "h1" | "h2" }) {
 }
 
 /* ───────── 5. INDUSTRIES — Small & Medium Businesses ───────── */
-export function IndustriesSection({ heading = "h2" as "h1" | "h2" }) {
+export function IndustriesSection({
+  heading = "h2" as "h1" | "h2",
+  surface = "background" as "card" | "background",
+}) {
+  const sectionTone = surface === "card" ? "bg-card border-y border-border/50" : "bg-background";
   return (
-    <section id="industries" className="section-pad bg-card border-y border-border/50">
+    <section id="industries" className={`section-pad ${sectionTone}`}>
       <div className="container-site">
         <SectionHeader
           as={heading}
@@ -358,32 +345,26 @@ export function HowItWorksSection({ heading = "h2" as "h1" | "h2" }) {
 /* ───────── 7. WHY PRINTZY — 6 exact positioning cards ───────── */
 const features = [
   {
-    icon: Handshake,
     title: "One Partner",
     text: "No need to manage multiple suppliers.",
   },
   {
-    icon: Layers,
     title: "Complete Solution",
     text: "Packaging, printing and branding under one roof.",
   },
   {
-    icon: BadgeCheck,
     title: "Reliable Quality",
     text: "Produced through trusted manufacturing partners with quality control.",
   },
   {
-    icon: MessageSquare,
     title: "Business Consultation",
     text: "Helping brands choose the right packaging for their products.",
   },
   {
-    icon: Sparkles,
     title: "Professional Branding",
     text: "Packaging designed to increase brand value.",
   },
   {
-    icon: Clock,
     title: "Fast Communication",
     text: "Quick quotations and dedicated customer support.",
   },

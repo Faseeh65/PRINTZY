@@ -12,7 +12,7 @@ export const Route = createFileRoute("/industries/")({
     }),
   component: () => (
     <>
-      <IndustriesSection heading="h1" />
+      <IndustriesSection heading="h1" surface="card" />
       <WhySection />
       <QuoteCTA />
     </>

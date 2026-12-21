@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CreditCard, FileText } from "lucide-react";
+import { FileText } from "lucide-react";
 import { PageHero, QuoteCTA } from "@/components/site/sections";
 import { Button } from "@/components/ui/button";
 import { seo } from "@/lib/seo";
@@ -31,10 +31,11 @@ function PaymentTerms() {
       />
       <section className="section-pad">
         <div className="container-site max-w-3xl space-y-6">
-          <article className="rounded-2xl border border-border bg-card p-6 shadow-soft">
-            <CreditCard className="size-8 text-secondary" aria-hidden="true" />
-            <h2 className="mt-4 text-xl font-bold">Before you approve an order</h2>
-            <p className="mt-2 text-sm text-muted-foreground">
+          <article className="rounded-2xl border border-border/70 border-t-2 border-t-secondary bg-card p-6 shadow-sm">
+            <h2 className="font-display text-lg sm:text-xl font-semibold leading-snug text-foreground">
+              Before you approve an order
+            </h2>
+            <p className="mt-2.5 text-sm leading-relaxed text-muted-foreground">
               {paymentSummary} Check your quotation for the accepted payment method, production
               start point, and any shipping charges. Contact us if a term is unclear or missing.
             </p>
