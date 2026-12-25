@@ -103,8 +103,8 @@ export function Navbar() {
           <img
             src="/images/logo-removebg-preview.png"
             alt="Printzy Custom Packaging"
-            width={1600}
-            height={628}
+            width={798}
+            height={313}
             className="h-10 w-auto max-w-[min(42vw,10rem)] object-contain transition-transform duration-300 group-hover:scale-105 sm:h-12 sm:max-w-none"
           />
         </Link>
@@ -164,6 +164,8 @@ export function Navbar() {
                             {src && (
                               <img
                                 key={src}
+                                width={320}
+                                height={320}
                                 alt=""
                                 src={src}
                                 {...responsiveImageProps(src, "300px")}
@@ -260,7 +262,7 @@ export function Footer() {
         <div className="sm:col-span-2 lg:col-span-1">
           <Link
             to="/"
-            aria-label="Printzy home"
+            aria-label="Printzy Custom Packaging home"
             className="inline-block group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring rounded-sm"
           >
             <div className="flex items-center gap-1.5">

@@ -169,7 +169,12 @@ describe("Custom Printed Napkins SEO Guide", () => {
     });
 
     const schemas = headObj.scripts.map((s) => JSON.parse(s.children ?? "{}"));
-    expect(schemas.map((s) => s["@type"])).toEqual(["BreadcrumbList", "BlogPosting", "FAQPage"]);
+    expect(schemas.map((s) => s["@type"])).toEqual([
+      "BreadcrumbList",
+      "BlogPosting",
+      "FAQPage",
+      "WebPage",
+    ]);
     expect(schemas[0].itemListElement[1].name).toBe("Guides");
     expect(schemas[0].itemListElement[2].name).toBe(post.title);
     expect(schemas[2].mainEntity).toHaveLength(6);

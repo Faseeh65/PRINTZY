@@ -65,7 +65,7 @@ export function RangePicture({
 }: PictureProps) {
   const sizeCapStyle =
     constrainToNaturalSize && photo.width && photo.height
-      ? { maxWidth: photo.width, maxHeight: photo.height }
+      ? { maxWidth: `min(100%, ${photo.width}px)`, maxHeight: `min(100%, ${photo.height}px)` }
       : undefined;
 
   return (
@@ -255,7 +255,7 @@ export function ProductRangeGallery({
                         variant="ghost"
                         size="sm"
                         onClick={() => openLightbox(item, 0)}
-                        className="min-h-9 px-3 text-xs font-semibold text-secondary hover:bg-accent hover:text-secondary"
+                        className="min-h-11 px-3 text-xs font-semibold text-secondary hover:bg-accent hover:text-secondary"
                       >
                         <Images className="size-4" aria-hidden="true" />
                         {hasMultiple ? `View all ${item.photos.length} photos` : "View photo"}
@@ -319,7 +319,7 @@ export function ProductRangeGallery({
                     type="button"
                     onClick={() => stepPhoto(-1)}
                     aria-label="Previous photo"
-                    className="absolute left-3 top-1/2 inline-flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border/60 bg-card/95 text-foreground shadow-soft transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                    className="absolute left-3 top-1/2 inline-flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border/60 bg-card/95 text-foreground shadow-soft transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                   >
                     <ChevronLeft className="size-5" aria-hidden="true" />
                   </button>
@@ -327,7 +327,7 @@ export function ProductRangeGallery({
                     type="button"
                     onClick={() => stepPhoto(1)}
                     aria-label="Next photo"
-                    className="absolute right-3 top-1/2 inline-flex size-10 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border/60 bg-card/95 text-foreground shadow-soft transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
+                    className="absolute right-3 top-1/2 inline-flex size-11 -translate-y-1/2 cursor-pointer items-center justify-center rounded-full border border-border/60 bg-card/95 text-foreground shadow-soft transition-colors hover:bg-accent focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-secondary"
                   >
                     <ChevronRight className="size-5" aria-hidden="true" />
                   </button>

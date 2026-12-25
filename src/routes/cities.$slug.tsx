@@ -45,39 +45,22 @@ export const Route = createFileRoute("/cities/$slug")({
 function CityDetailPage() {
   const { city } = Route.useLoaderData() as { city: CityDetail };
 
-  const structuredData = city.isPrimaryHub
-    ? {
-        "@context": "https://schema.org",
-        "@type": "LocalBusiness",
-        name: `${site.name} — Custom Packaging ${city.cityName}`,
-        description: city.metaDescription,
-        url: `${site.url}/cities/${city.slug}`,
-        telephone: site.phoneDisplay,
-        address: {
-          "@type": "PostalAddress",
-          addressLocality: city.cityName,
-          addressCountry: "PK",
-        },
-        areaServed: {
-          "@type": "City",
-          name: city.cityName,
-        },
-      }
-    : {
-        "@context": "https://schema.org",
-        "@type": "Service",
-        serviceType: "Custom Packaging Printing and Delivery",
-        provider: {
-          "@type": "Organization",
-          name: site.name,
-          url: site.url,
-        },
-        areaServed: {
-          "@type": "City",
-          name: city.cityName,
-        },
-        description: city.metaDescription,
-      };
+  const structuredData = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    serviceType: "Custom Packaging Printing and Delivery",
+    provider: {
+      "@id": site.url + "/#organization",
+      "@type": "Organization",
+      name: site.name,
+      url: site.url,
+    },
+    areaServed: {
+      "@type": "City",
+      name: city.cityName,
+    },
+    description: city.metaDescription,
+  };
 
   const faqSchema = {
     "@context": "https://schema.org",

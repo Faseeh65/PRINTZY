@@ -95,7 +95,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
   head: () => ({
     meta: [
       { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
+      {
+        name: "viewport",
+        content:
+          "width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content",
+      },
       { name: "author", content: "Printzy" },
       { name: "theme-color", content: "#1F4E5F" },
       { title: "Printzy | Custom Printed Packaging" },
@@ -154,7 +158,6 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
               description: site.about,
               url: siteUrl,
               telephone: site.phoneDisplay,
-              priceRange: "$$",
               image: `${siteUrl}/images/logo.jpeg`,
               address: {
                 "@type": "PostalAddress",
@@ -186,7 +189,7 @@ function RootShell({ children }: { children: ReactNode }) {
   const gtmId = env.gtmId;
 
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en-PK" suppressHydrationWarning>
       <head>
         {gtmId && (
           <script

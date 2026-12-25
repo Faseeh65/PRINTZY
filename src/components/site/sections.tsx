@@ -1,4 +1,4 @@
-import { useState, useRef, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { Link } from "@tanstack/react-router";
 import {
   Check,
@@ -7,7 +7,6 @@ import {
   ArrowRight,
   ArrowDown,
   ArrowUpRight,
-  ArrowLeft,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -54,16 +53,11 @@ export function WhatsAppButton({
 }
 
 /* ───────── 1. HERO — editorial brand launch partner composition ───────── */
-const scenes = [gallery[0]!, gallery[1]!, gallery[5]!];
+const campaign = gallery[0]!;
 
 export function Hero() {
   const headline = "Launch Your Brand with One Partner.";
   const words = headline.slice(0, -1).split(" ");
-  const [index, setIndex] = useState(0);
-  const start = useRef<{ x: number; y: number } | null>(null);
-  function move(delta: number) {
-    setIndex((i) => (i + delta + scenes.length) % scenes.length);
-  }
   return (
     <section aria-label="Printzy packaging" className="launch">
       <div className="launch-layout">
@@ -93,58 +87,19 @@ export function Hero() {
             </a>
           </div>
         </div>
-        <div
-          className="scenes"
-          role="region"
-          aria-roledescription="carousel"
-          aria-label="Packaging photography"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
-              e.preventDefault();
-              move(e.key === "ArrowLeft" ? -1 : 1);
-            }
-          }}
-          onTouchStart={(e) => {
-            const t = e.touches[0];
-            start.current = t && e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
-          }}
-          onTouchEnd={(e) => {
-            const t = e.changedTouches[0],
-              s = start.current;
-            start.current = null;
-            if (!s || !t) return;
-            const dx = s.x - t.clientX;
-            if (Math.abs(dx) > Math.max(45, Math.abs(s.y - t.clientY) * 1.4)) move(Math.sign(dx));
-          }}
-        >
-          {scenes.map((scene, i) => (
-            <img
-              key={scene.src}
-              {...responsiveImageProps(scene.src, "(min-width: 900px) 54vw, 100vw")}
-              src={scene.src}
-              alt={scene.alt}
-              width={1024}
-              height={1024}
-              aria-hidden={i !== index}
-              fetchPriority={i === 0 ? "high" : "low"}
-            />
-          ))}
-          <div className="scene-nav">
-            <button aria-label="Previous photograph" onClick={() => move(-1)}>
-              <ArrowLeft />
-            </button>
-            <span aria-live="polite" aria-atomic="true">
-              {String(index + 1).padStart(2, "0")}{" "}
-              <i>
-                <b style={{ transform: "scaleX(" + (index + 1) / scenes.length + ")" }} />
-              </i>{" "}
-              03<span className="sr-only">{scenes[index]?.alt}</span>
-            </span>
-            <button aria-label="Next photograph" onClick={() => move(1)}>
-              <ArrowRight />
-            </button>
-          </div>
+        <div className="campaign">
+          <img
+            src={campaign.src}
+            {...responsiveImageProps(
+              campaign.src,
+              "(min-width: 1900px) 1007px, (min-width: 900px) 53vw, 100vw",
+            )}
+            alt="Pizza House branded pizza box, paper bag, takeaway carton, cup and napkins"
+            width={campaign.w}
+            height={campaign.h}
+            fetchPriority="high"
+            loading="eager"
+          />
         </div>
       </div>
       <ul className="service-strip container-site">
@@ -299,6 +254,16 @@ export function IndustriesSection({
           text="Built for small and medium businesses launching or scaling products—from local cafés and restaurants to skincare and retail brands."
         />
         <Directory items={industries} industry />
+        {heading === "h1" && (
+          <nav className="related-links" aria-label="Additional packaging applications">
+            <Link to="/industries/$slug" params={{ slug: "corporate-gifting" }}>
+              Corporate gift packaging
+            </Link>
+            <Link to="/industries/$slug" params={{ slug: "events" }}>
+              Wedding and event packaging
+            </Link>
+          </nav>
+        )}
       </div>
     </section>
   );

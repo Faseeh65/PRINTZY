@@ -7,7 +7,7 @@ import { InternationalGlobeShowcase } from "@/components/site/international-glob
 export const Route = createFileRoute("/export-custom-packaging")({
   head: () =>
     seo({
-      title: "Export Packaging Inquiries | Printzy Pakistan",
+      title: "Custom Packaging Export Inquiries from Pakistan | Printzy",
       description:
         "Discuss a custom packaging inquiry for an international destination. Export quantities, documentation, shipping, and terms are confirmed per request.",
       path: "/export-custom-packaging",

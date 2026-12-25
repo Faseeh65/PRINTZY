@@ -7,7 +7,7 @@ import { ProductsSection, QuoteCTA } from "@/components/site/sections";
 export const Route = createFileRoute("/products/")({
   head: () =>
     seo({
-      title: "Custom Packaging Products | Printzy",
+      title: "Custom Packaging Products & Printed Boxes in Pakistan | Printzy",
       description:
         "Printed cups, boxes, pizza boxes, takeaway packaging, napkins, paper bags, sleeves and stickers. Choose a product and get a quote.",
       path: "/products",

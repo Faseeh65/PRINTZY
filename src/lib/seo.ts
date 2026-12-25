@@ -6,7 +6,11 @@ const breadcrumbLabels: Record<string, string> = {
   "/blog": "Packaging Guides",
   "/contact": "Contact",
   "/faq": "FAQ",
-  "/gallery": "Gallery",
+  "/pricing-guide": "Pricing Guide",
+  "/quality-and-compliance": "Materials & Documentation",
+  "/shipping-and-delivery": "Shipping & Delivery",
+  "/payment-terms": "Payment Terms",
+  "/export-custom-packaging": "Export Inquiries",
   "/how-it-works": "How It Works",
   "/industries": "Industries",
   "/privacy": "Privacy Policy",
@@ -56,131 +60,41 @@ export function seo({
       : `${siteUrl}${imagePath.startsWith("/") ? "" : "/"}${imagePath}`
     : `${siteUrl}/og-image.jpg`;
   const resolvedImageAlt = imageAlt ?? `${site.name} — ${title}`;
-  const resolvedImageWidth = imageWidth ?? "1456";
-  const resolvedImageHeight = imageHeight ?? "816";
-  const breadcrumbName = breadcrumbLabels[path];
-  let breadcrumb: Record<string, unknown> | undefined;
-
-  if (path.startsWith("/products/") && path !== "/products") {
-    breadcrumb = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${siteUrl}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Products",
-          item: `${siteUrl}/products`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: title.split("|")[0]?.trim() || "Product",
-          item: url,
-        },
-      ],
-    };
-  } else if (path.startsWith("/industries/") && path !== "/industries") {
-    breadcrumb = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${siteUrl}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Industries",
-          item: `${siteUrl}/industries`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: title.split("|")[0]?.trim() || "Industry",
-          item: url,
-        },
-      ],
-    };
-  } else if (path.startsWith("/cities/")) {
-    breadcrumb = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${siteUrl}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: "Cities",
-          item: `${siteUrl}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: title.split("|")[0]?.trim() || "City",
-          item: url,
-        },
-      ],
-    };
-  } else if (path.startsWith("/blog/") && path !== "/blog") {
-    breadcrumb = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${siteUrl}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: breadcrumbCategoryName ?? "Packaging Guides",
-          item: `${siteUrl}/blog`,
-        },
-        {
-          "@type": "ListItem",
-          position: 3,
-          name: breadcrumbTitle ?? (title.split("|")[0]?.trim() || "Guide"),
-          item: url,
-        },
-      ],
-    };
-  } else if (breadcrumbName) {
-    breadcrumb = {
-      "@context": "https://schema.org",
-      "@type": "BreadcrumbList",
-      itemListElement: [
-        {
-          "@type": "ListItem",
-          position: 1,
-          name: "Home",
-          item: `${siteUrl}/`,
-        },
-        {
-          "@type": "ListItem",
-          position: 2,
-          name: breadcrumbName,
-          item: url,
-        },
-      ],
-    };
-  }
+  const resolvedImageWidth = imageWidth ?? "1376";
+  const resolvedImageHeight = imageHeight ?? "768";
+  const parent = path.split("/").slice(0, -1).join("/");
+  const parentLabel = breadcrumbCategoryName ?? breadcrumbLabels[parent];
+  const crumbs = [{ name: "Home", item: siteUrl + "/" }];
+  if (parentLabel) crumbs.push({ name: parentLabel, item: siteUrl + parent });
+  if (path !== "/")
+    crumbs.push({
+      name: breadcrumbTitle ?? breadcrumbLabels[path] ?? title.split("|")[0]!.trim(),
+      item: url,
+    });
+  const breadcrumb =
+    path === "/"
+      ? undefined
+      : {
+          "@context": "https://schema.org",
+          "@type": "BreadcrumbList",
+          "@id": url + "#breadcrumbs",
+          itemListElement: crumbs.map((crumb, i) => ({
+            "@type": "ListItem",
+            position: i + 1,
+            ...crumb,
+          })),
+        };
+  const page = {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": url,
+    url,
+    name: title,
+    description,
+    inLanguage: "en-PK",
+    isPartOf: { "@id": siteUrl + "/#website" },
+    ...(breadcrumb ? { breadcrumb: { "@id": breadcrumb["@id"] } } : {}),
+  };
 
   const extraSchemas = Array.isArray(structuredData)
     ? structuredData
@@ -216,11 +130,11 @@ export function seo({
       { name: "twitter:image:alt", content: resolvedImageAlt },
     ],
     links: [{ rel: "canonical", href: url }],
-    scripts: [breadcrumb, ...extraSchemas]
+    scripts: [breadcrumb, ...extraSchemas, page]
       .filter((data): data is Record<string, unknown> => data !== undefined)
       .map((data) => ({
         type: "application/ld+json",
-        children: JSON.stringify(data),
+        children: JSON.stringify(data).replace(/</g, "\\u003c"),
       })),
   };
 }
@@ -256,9 +170,11 @@ export function getCanonicalRedirectUrl(request: Request): string | undefined {
     return undefined;
   }
 
-  if (hostname === canonicalUrl.hostname && requestUrl.protocol === "https:") {
-    return undefined;
+  const destination = new URL(requestUrl);
+  destination.protocol = "https:";
+  destination.host = canonicalUrl.host;
+  if (request.method === "GET" || request.method === "HEAD") {
+    destination.pathname = requestUrl.pathname.replace(/\/+$/, "") || "/";
   }
-
-  return new URL(`${requestUrl.pathname}${requestUrl.search}`, canonicalUrl.origin).href;
+  return destination.href === requestUrl.href ? undefined : destination.href;
 }

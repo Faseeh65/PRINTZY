@@ -1,20 +1,25 @@
 import { expect, test } from "@playwright/test";
 
-test("packaging photographs support keyboard navigation and wrap around", async ({ page }) => {
+test("hero has one prioritized original Pizza House photo", async ({ page }) => {
   await page.goto("/");
-  await page
-    .locator(".trust.is-visible, .trust.reveal-ready")
-    .first()
-    .waitFor({ state: "attached" });
-  const carousel = page.getByRole("region", { name: "Packaging photography" });
-  const photo = carousel.getByRole("img");
-  await expect(photo).toHaveAttribute("alt", /pizza box/i);
-  await carousel.press("ArrowLeft");
-  await expect(photo).toHaveAttribute("alt", /paper bags/i);
-  await carousel.getByRole("button", { name: "Next photograph" }).click();
-  await expect(photo).toHaveAttribute("alt", /pizza box/i);
-  await carousel.press("ArrowRight");
-  await expect(photo).toHaveAttribute("alt", /coffee cups/i);
+  const hero = page.locator(".launch");
+  const photo = hero.locator("img");
+  await expect(photo).toHaveCount(1);
+  await expect(photo).toHaveAttribute("alt", /Pizza House/);
+  await expect(photo).toHaveAttribute("loading", "eager");
+  await expect(photo).toHaveAttribute("fetchpriority", "high");
+  await expect(hero.getByRole("button")).toHaveCount(0);
+  await expect(hero.getByRole("link")).toHaveCount(2);
+  await expect
+    .poll(() =>
+      photo.evaluate(
+        (img) =>
+          img instanceof HTMLImageElement &&
+          img.naturalWidth > 0 &&
+          img.currentSrc.includes("/images/food-"),
+      ),
+    )
+    .toBe(true);
 });
 
 test("navigation restores focus and all product links carry their quote selections", async ({

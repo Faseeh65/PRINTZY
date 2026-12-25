@@ -47,7 +47,10 @@ describe("Link Integrity & Broken Link Verification", () => {
     const locMatches = sitemapContent.matchAll(/<loc>([^<]+)<\/loc>/g);
     const urls = Array.from(locMatches, (m) => m[1]);
 
-    expect(urls.length).toBeGreaterThan(0);
+    const canonical = [...REGISTERED_ROUTES]
+      .filter((path) => !path.includes("$") && path !== "/gallery")
+      .map((path) => new URL(path, site.url).href);
+    expect(urls.sort()).toEqual(canonical.sort());
 
     for (const rawUrl of urls) {
       if (!rawUrl) continue;

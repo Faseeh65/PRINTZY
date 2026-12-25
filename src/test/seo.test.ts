@@ -21,7 +21,7 @@ describe("SEO Meta Generator", () => {
 
     const linkArray = metaObj.links;
     expect(linkArray).toContainEqual({ rel: "canonical", href: `${site.url}/about` });
-    expect(metaObj.scripts).toHaveLength(1);
+    expect(metaObj.scripts).toHaveLength(2);
     expect(metaObj.scripts[0]?.children).toContain('"@type":"BreadcrumbList"');
   });
 
@@ -35,7 +35,7 @@ describe("SEO Meta Generator", () => {
     });
 
     expect(metaObj.meta).toContainEqual({ name: "robots", content: "noindex, follow" });
-    expect(metaObj.scripts).toHaveLength(2);
+    expect(metaObj.scripts).toHaveLength(3);
     expect(metaObj.scripts[1]?.children).toContain('"@type":"Product"');
   });
 
@@ -46,7 +46,7 @@ describe("SEO Meta Generator", () => {
       path: "/products/custom-paper-cups",
     });
 
-    expect(metaObj.scripts).toHaveLength(1);
+    expect(metaObj.scripts).toHaveLength(2);
     const breadcrumb = JSON.parse(metaObj.scripts[0]?.children ?? "{}");
     expect(breadcrumb["@type"]).toBe("BreadcrumbList");
     expect(breadcrumb.itemListElement).toHaveLength(3);
@@ -57,6 +57,13 @@ describe("SEO Meta Generator", () => {
 });
 
 describe("Canonical redirects", () => {
+  it("normalizes trailing slashes while retaining query selections", () => {
+    expect(getCanonicalRedirectUrl(new Request("https://printzy.site/quote/?product=cups"))).toBe(
+      "https://printzy.site/quote?product=cups",
+    );
+    expect(getCanonicalRedirectUrl(new Request("https://printzy.site/"))).toBeUndefined();
+  });
+
   it("redirects www to apex canonical host and preserves path and query", () => {
     const redirect = getCanonicalRedirectUrl(
       new Request("https://www.printzy.site/quote?product=cups&qty=500"),

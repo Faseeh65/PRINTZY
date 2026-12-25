@@ -1,4 +1,4 @@
-import { createFileRoute, notFound, Link } from "@tanstack/react-router";
+import { createFileRoute, notFound, redirect, Link } from "@tanstack/react-router";
 import { Check, ChevronRight, ArrowRight, ShieldCheck, Truck } from "lucide-react";
 import { seo } from "@/lib/seo";
 import { site } from "@/data/site";
@@ -22,6 +22,13 @@ export const Route = createFileRoute("/products/$slug")({
     if (!product) {
       throw notFound();
     }
+    if (params.slug !== product.slug)
+      throw redirect({
+        to: "/products/$slug",
+        params: { slug: product.slug },
+        search: true,
+        statusCode: 301,
+      });
     return { product };
   },
   head: ({ loaderData }) => {
@@ -31,10 +38,15 @@ export const Route = createFileRoute("/products/$slug")({
       title: p.metaTitle,
       description: p.metaDescription,
       path: `/products/${p.slug}`,
+      imagePath: p.image,
+      imageAlt: p.imageAlt,
+      imageWidth: "800",
+      imageHeight: "800",
       structuredData: {
         "@context": "https://schema.org",
         "@type": "Product",
         name: p.title,
+        url: new URL("/products/" + p.slug, site.url).href,
         description: p.intro,
         image: new URL(p.image, site.url).href,
         brand: {

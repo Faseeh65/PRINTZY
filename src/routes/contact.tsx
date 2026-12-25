@@ -77,6 +77,13 @@ function Contact() {
             ))}
           </div>
 
+          <nav aria-label="Packaging by city" className="related-links">
+            {["Lahore", "Karachi", "Islamabad", "Faisalabad"].map((city) => (
+              <Link key={city} to="/cities/$slug" params={{ slug: city.toLowerCase() }}>
+                Packaging in {city}
+              </Link>
+            ))}
+          </nav>
           <div className="mt-10 text-center">
             <Button asChild size="lg" shimmer>
               <Link to="/quote" search={{ product: undefined }}>

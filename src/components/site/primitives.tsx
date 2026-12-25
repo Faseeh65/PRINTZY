@@ -25,9 +25,13 @@ export function Reveal({
     const el = ref.current;
     if (!el) return;
     if (
-      window.matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      window.matchMedia("(prefers-reduced-motion: reduce), (max-width: 899px)").matches ||
       !("IntersectionObserver" in window)
     ) {
+      setVisible(true);
+      return;
+    }
+    if (el.getBoundingClientRect().top < window.innerHeight) {
       setVisible(true);
       return;
     }
@@ -38,7 +42,7 @@ export function Reveal({
           io.disconnect();
         }
       },
-      { threshold: 0.12 },
+      { threshold: 0 },
     );
     io.observe(el);
     setArmed(true);
@@ -129,6 +133,7 @@ export function ProductCard({
             className="inline-flex min-h-11 items-center gap-1 font-display font-semibold text-sm text-foreground hover:text-secondary"
           >
             <span>Details</span>
+            <span className="sr-only"> for {title}</span>
             <ArrowRight
               className="size-4 transition-transform duration-200 group-hover:translate-x-1"
               aria-hidden
@@ -137,6 +142,7 @@ export function ProductCard({
           <Link
             to="/quote"
             search={{ product: slug }}
+            aria-label={"Get Quote for " + title}
             className="inline-flex min-h-11 items-center rounded-md bg-secondary/10 px-3 py-1.5 font-display text-sm font-semibold text-[#286f7f] hover:bg-secondary hover:text-secondary-foreground transition-colors"
           >
             Get Quote

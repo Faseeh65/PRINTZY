@@ -1,6 +1,6 @@
 import { test, expect, type Page } from "@playwright/test";
 
-async function openQuotePage(page: Page, turnstileMode?: "pending" | "verified") {
+async function openQuotePage(page: Page, turnstileMode?: "pending" | "verified", path = "/quote") {
   if (turnstileMode) {
     await page.addInitScript((mode) => {
       window.turnstile = {
@@ -17,7 +17,7 @@ async function openQuotePage(page: Page, turnstileMode?: "pending" | "verified")
     }, turnstileMode);
   }
 
-  await page.goto("/quote");
+  await page.goto(path);
   await expect(page.locator("h1")).toBeVisible();
   if (turnstileMode) {
     await page.waitForFunction(
@@ -72,3 +72,51 @@ test.describe("Quote Request Critical Flow", () => {
     await expect(page.locator('p[role="alert"]')).toContainText(/Please enter a valid phone/i);
   });
 });
+
+for (const path of ["/", "/quote?product=custom-paper-cups"]) {
+  test("quote validation, failure and retry on " + path, async ({ page }) => {
+    let attempts = 0;
+    let release!: () => void;
+    const pending = new Promise<void>((resolve) => {
+      release = resolve;
+    });
+    await page.route("**/*", async (route) => {
+      const request = route.request();
+      if (request.method() === "GET") return route.continue();
+      if (request.method() !== "POST" || !request.url().includes("/_serverFn/"))
+        return route.abort();
+      attempts++;
+      if (attempts === 1) return route.fulfill({ status: 500, body: "Server error" });
+      await pending;
+      return route.fulfill({ json: { result: { success: true } } });
+    });
+    await openQuotePage(page, "verified", path);
+    const form = page.locator("form:has(input[name=quantity])");
+    const submit = form.locator("button[type=submit]");
+    const alert = form.locator("p[role=alert]");
+    await form.locator("[name=name]").fill("Test Buyer");
+    await form.locator("[name=phone]").fill("03001234567");
+    const product = form.locator("select");
+    if (path === "/") await product.selectOption({ index: 1 });
+    else await expect(product).toHaveValue("custom-paper-cups");
+    await form.locator("[name=email]").fill("invalid");
+    await form.locator("[name=quantity]").fill("12abc");
+    await submit.click();
+    await expect(alert).toContainText(/valid email/i);
+    await form.locator("[name=email]").fill("test@example.com");
+    await submit.click();
+    await expect(alert).toContainText(/numeric quantity/i);
+    expect(attempts).toBe(0);
+    await form.locator("[name=quantity]").fill("2500");
+    await submit.click();
+    await expect(alert).toContainText(/try again/i);
+    await form.evaluate((el) => {
+      (el as HTMLFormElement).requestSubmit();
+      (el as HTMLFormElement).requestSubmit();
+    });
+    await expect(submit).toBeDisabled();
+    release();
+    await expect(page.getByText(/your quote request has been received/i)).toBeVisible();
+    expect(attempts).toBe(2);
+  });
+}

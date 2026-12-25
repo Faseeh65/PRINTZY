@@ -98,7 +98,10 @@ export function PizzaBoxSizesSection() {
               >
                 <PizzaBoxPicture
                   item={item}
-                  style={{ maxWidth: item.width, maxHeight: item.height }}
+                  style={{
+                    maxWidth: `min(100%, ${item.width}px)`,
+                    maxHeight: `min(100%, ${item.height}px)`,
+                  }}
                   className="h-auto max-h-full w-auto max-w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                 />
                 <span
@@ -171,7 +174,10 @@ export function PizzaBoxSizesSection() {
             <div className="relative flex min-h-[280px] items-center justify-center overflow-hidden rounded-xl border border-border/40 bg-muted/20 p-6">
               <PizzaBoxPicture
                 item={activeItem}
-                style={{ maxWidth: activeItem.width, maxHeight: activeItem.height }}
+                style={{
+                  maxWidth: `min(100%, ${activeItem.width}px)`,
+                  maxHeight: `min(100%, ${activeItem.height}px)`,
+                }}
                 className="h-auto max-h-[55vh] w-auto max-w-full object-contain"
               />
 

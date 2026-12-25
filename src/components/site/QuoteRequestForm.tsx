@@ -148,7 +148,7 @@ export function QuoteRequestForm({
 
     const data = parseResult.data;
     const parsedQty = Number.parseInt(data.quantity, 10);
-    if (Number.isNaN(parsedQty) || parsedQty <= 0) {
+    if (!/^\d+$/.test(data.quantity) || !Number.isSafeInteger(parsedQty) || parsedQty <= 0) {
       setError("Please enter a valid numeric quantity.");
       return;
     }
@@ -281,6 +281,7 @@ export function QuoteRequestForm({
           <Input
             id={`${idPrefix}-quantity`}
             name="quantity"
+            enterKeyHint="next"
             inputMode="numeric"
             placeholder="e.g. 1000"
             required

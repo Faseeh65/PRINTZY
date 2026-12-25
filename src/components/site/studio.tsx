@@ -43,6 +43,8 @@ export function Directory({
               key={src}
               alt=""
               loading="lazy"
+              width={800}
+              height={800}
               src={src}
               {...responsiveImageProps(src, "40vw")}
               data-active={src === photos[active]}
@@ -62,6 +64,8 @@ export function Directory({
               <img
                 alt=""
                 loading="lazy"
+                width={800}
+                height={800}
                 src={photos[i]}
                 {...responsiveImageProps(photos[i]!, "65px")}
               />
@@ -84,6 +88,8 @@ export function Directory({
             {expanded === i && (
               <img
                 className="inline-photo"
+                width={800}
+                height={800}
                 src={photos[i]}
                 alt={title}
                 {...responsiveImageProps(photos[i]!)}

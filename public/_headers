@@ -10,6 +10,12 @@
 /images/*
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
+/fonts/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=604800
+
+/favicon.png
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
 /favicon.ico
   Cache-Control: public, max-age=86400, stale-while-revalidate=604800
 
