@@ -64,12 +64,9 @@ function BlogIndexPage() {
           </div>
         </div>
 
-        <div className="mt-8 grid auto-rows-fr gap-5 sm:gap-6 md:grid-cols-2 xl:grid-cols-3">
+        <div className="journal">
           {visiblePosts.map((post: BlogPost) => (
-            <article
-              key={post.slug}
-              className="group flex h-full min-w-0 flex-col rounded-2xl border border-border/80 bg-card p-5 shadow-soft transition-all duration-300 hover:-translate-y-1 hover:border-secondary/40 hover:shadow-lift sm:p-6"
-            >
+            <article key={post.slug} className="group">
               <div className="flex-1">
                 <div className="flex items-center justify-between gap-2 text-xs">
                   <span className="rounded-full bg-accent px-3 py-1 font-semibold text-navy">
@@ -87,7 +84,7 @@ function BlogIndexPage() {
                   </Link>
                 </h2>
 
-                <p className="mt-3 text-sm text-muted-foreground line-clamp-3">{post.summary}</p>
+                <p className="mt-3 text-sm text-muted-foreground">{post.summary}</p>
               </div>
 
               <div className="mt-6 border-t border-border pt-4">

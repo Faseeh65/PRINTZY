@@ -30,6 +30,7 @@ export function TurnstileCaptcha({ onVerify, siteKey }: TurnstileCaptchaProps) {
       if (window.turnstile) {
         window.turnstile.render(containerRef.current, {
           sitekey: activeSiteKey,
+          size: containerRef.current.parentElement!.clientWidth < 305 ? "compact" : "normal",
           action: QUOTE_TURNSTILE_ACTION,
           callback: (token: string) => {
             if (onVerify) {
@@ -58,6 +59,7 @@ export function TurnstileCaptcha({ onVerify, siteKey }: TurnstileCaptchaProps) {
           if (window.turnstile && containerRef.current) {
             window.turnstile.render(containerRef.current, {
               sitekey: activeSiteKey,
+              size: containerRef.current.parentElement!.clientWidth < 305 ? "compact" : "normal",
               action: QUOTE_TURNSTILE_ACTION,
               callback: (token: string) => {
                 if (onVerify) {

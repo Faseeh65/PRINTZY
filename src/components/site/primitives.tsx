@@ -1,3 +1,4 @@
+import type * as React from "react";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowRight, Quote } from "lucide-react";
@@ -64,7 +65,7 @@ export function SectionHeader({
   eyebrow,
   title,
   text,
-  center = true,
+  center = false,
   as = "h2",
 }: {
   eyebrow?: string;
@@ -75,9 +76,9 @@ export function SectionHeader({
 }) {
   const H = as;
   return (
-    <Reveal className={cn("mb-10 max-w-2xl md:mb-14", center && "mx-auto text-center")}>
+    <Reveal className={cn("spread", center && "mx-auto text-center")}>
       <H>{title}</H>
-      {text && <p className="mt-4 text-lg">{text}</p>}
+      {text && <p className="text-lg">{text}</p>}
     </Reveal>
   );
 }
@@ -96,38 +97,31 @@ export function ProductCard({
   delay?: RevealDelay | undefined;
 }) {
   return (
-    <Reveal
-      delay={delay}
-      className="group flex h-full flex-col overflow-hidden rounded-2xl bg-card border border-border/40 hover:border-secondary/40 card-lift"
-    >
+    <Reveal delay={delay} className="group print-item">
       <Link
         to="/products/$slug"
         params={{ slug }}
-        className="aspect-[4/3] overflow-hidden bg-muted/30 block shrink-0"
+        className="aspect-square overflow-hidden bg-muted/30 block shrink-0"
         aria-label={`View ${title} custom packaging`}
       >
         <img
           src={image}
           {...responsiveImageProps(
             image,
-            "(min-width: 1024px) 25vw, (min-width: 640px) 50vw, 100vw",
+            "(min-width: 1024px) 55vw, (min-width: 640px) 50vw, 100vw",
           )}
           alt={`${title} by Printzy`}
           width={1024}
-          height={768}
+          height={1024}
           loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-105"
+          className="h-full w-full object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03]"
         />
       </Link>
-      <div className="flex flex-1 flex-col p-5">
+      <div className="print-caption">
         <Link to="/products/$slug" params={{ slug }} className="block">
-          <h3 className="text-base sm:text-lg font-bold transition-colors duration-200 group-hover:text-secondary line-clamp-2 min-h-[3rem] sm:min-h-[3.5rem] flex items-start">
-            {title}
-          </h3>
+          <h3 className="transition-colors group-hover:text-secondary">{title}</h3>
         </Link>
-        <p className="mt-2 flex-1 text-sm text-muted-foreground leading-relaxed line-clamp-3">
-          {benefit}
-        </p>
+        <p className="mt-2 flex-1 text-sm text-muted-foreground leading-relaxed">{benefit}</p>
         <div className="mt-4 flex items-center justify-between gap-2 pt-3 border-t border-border/40">
           <Link
             to="/products/$slug"
@@ -143,83 +137,11 @@ export function ProductCard({
           <Link
             to="/quote"
             search={{ product: slug }}
-            className="inline-flex min-h-10 items-center rounded-lg bg-secondary/10 px-3 py-1.5 font-display text-sm font-semibold text-[#286f7f] hover:bg-secondary hover:text-secondary-foreground transition-colors"
+            className="inline-flex min-h-11 items-center rounded-md bg-secondary/10 px-3 py-1.5 font-display text-sm font-semibold text-[#286f7f] hover:bg-secondary hover:text-secondary-foreground transition-colors"
           >
             Get Quote
           </Link>
         </div>
-      </div>
-    </Reveal>
-  );
-}
-
-export function IndustryCard({
-  title,
-  text,
-  slug,
-  to,
-  delay,
-}: {
-  title: string;
-  text: string;
-  slug?: string | undefined;
-  to?: string | undefined;
-  delay?: RevealDelay | undefined;
-}) {
-  const targetRoute = to ?? (slug ? `/industries/${slug}` : undefined);
-
-  const CardContent = (
-    <div className="flex h-full flex-col">
-      <h3 className="font-display text-lg sm:text-[1.1875rem] font-semibold leading-snug text-foreground transition-colors duration-200 group-hover:text-secondary">
-        {title}
-      </h3>
-      <p className="mt-2.5 flex-1 text-sm leading-relaxed text-muted-foreground">{text}</p>
-      {targetRoute && (
-        <span className="mt-5 inline-flex items-center gap-1 pt-1 text-xs font-semibold text-secondary group-hover:underline">
-          <span>Explore {title}</span>
-          <ArrowRight className="size-3 transition-transform duration-200 group-hover:translate-x-1" />
-        </span>
-      )}
-    </div>
-  );
-
-  return (
-    <Reveal
-      delay={delay}
-      className="group flex h-full flex-col rounded-2xl border border-border/70 border-t-2 border-t-secondary bg-card p-6 shadow-sm transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-secondary/50 hover:border-t-secondary hover:shadow-soft"
-    >
-      {targetRoute ? (
-        <Link to={targetRoute} className="flex h-full flex-col focus-visible:outline-none">
-          {CardContent}
-        </Link>
-      ) : (
-        CardContent
-      )}
-    </Reveal>
-  );
-}
-
-export function StepCard({
-  n,
-  title,
-  text,
-  delay,
-}: {
-  n: number;
-  title: string;
-  text: string;
-  delay?: RevealDelay | undefined;
-}) {
-  return (
-    <Reveal as="li" delay={delay} className="group relative flex gap-4 md:flex-col md:gap-0">
-      <span className="relative z-10 flex size-12 shrink-0 items-center justify-center rounded-full bg-navy font-display text-lg font-bold text-navy-foreground shadow-soft transition-all duration-300 group-hover:scale-110 group-hover:bg-secondary md:mb-5">
-        {n}
-      </span>
-      <div>
-        <h3 className="text-lg transition-colors duration-200 group-hover:text-secondary">
-          {title}
-        </h3>
-        <p className="mt-1 text-base">{text}</p>
       </div>
     </Reveal>
   );

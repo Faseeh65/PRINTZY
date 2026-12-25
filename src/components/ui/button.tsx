@@ -4,16 +4,16 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const buttonVariants = cva(
-  "inline-flex max-w-full items-center justify-center gap-2 whitespace-normal text-center leading-snug rounded-xl font-display font-semibold transition-all duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
+  "inline-flex max-w-full items-center justify-center gap-2 whitespace-normal text-center leading-snug rounded-md font-display font-semibold transition-all duration-200 active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:size-5 [&_svg]:shrink-0",
   {
     variants: {
       variant: {
-        default: "bg-primary text-primary-foreground hover:bg-primary-hover shadow-soft",
+        default: "bg-primary text-primary-foreground hover:bg-primary-hover",
         teal: "bg-secondary text-secondary-foreground hover:bg-secondary-hover",
         outline:
-          "border-2 border-secondary text-secondary bg-transparent hover:bg-secondary hover:text-secondary-foreground",
+          "border border-secondary text-secondary bg-transparent hover:bg-secondary hover:text-secondary-foreground",
         outlineLight:
-          "border-2 border-navy-foreground/80 text-navy-foreground bg-transparent hover:bg-navy-foreground hover:text-navy",
+          "border border-navy-foreground/80 text-navy-foreground bg-transparent hover:bg-navy-foreground hover:text-navy",
         ghost: "text-foreground hover:bg-accent",
         link: "text-secondary underline-offset-4 hover:underline",
         destructive: "bg-destructive text-destructive-foreground",

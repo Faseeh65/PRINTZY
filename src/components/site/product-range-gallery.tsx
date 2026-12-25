@@ -152,7 +152,7 @@ export function ProductRangeGallery({
   return (
     <section aria-labelledby={headingId} className={sectionClassName}>
       <div className="container-site">
-        <div className="mx-auto mb-10 max-w-2xl text-center">
+        <div className="spread range-title">
           <h2 id={headingId} className="text-2xl font-bold text-foreground sm:text-3xl">
             {title}
           </h2>
@@ -169,10 +169,7 @@ export function ProductRangeGallery({
             const isPriority = eagerFirstImage && cardIndex === 0;
 
             return (
-              <article
-                key={item.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-border/40 bg-card shadow-soft card-lift"
-              >
+              <article key={item.id} className="range-item flex flex-col overflow-hidden">
                 {/* Main Product Image */}
                 <button
                   type="button"
@@ -202,7 +199,7 @@ export function ProductRangeGallery({
                 </button>
 
                 {/* Card Body */}
-                <div className="flex flex-1 flex-col p-5">
+                <div className="flex flex-1 flex-col py-5">
                   <h3 className="font-display text-base font-semibold leading-snug text-foreground">
                     {item.title}
                   </h3>

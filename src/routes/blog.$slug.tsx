@@ -157,10 +157,10 @@ function BlogPostPage() {
   };
 
   return (
-    <article className="space-y-12">
+    <article className="story space-y-12">
       {/* Article Header & Breadcrumbs */}
-      <section className="border-b border-border bg-peach/10 py-10">
-        <div className="container-site max-w-5xl">
+      <section className="border-b border-border bg-card section-pad">
+        <div className="container-site">
           <nav
             aria-label="Breadcrumb"
             className="mb-6 flex flex-wrap items-center gap-2 text-xs text-muted-foreground"

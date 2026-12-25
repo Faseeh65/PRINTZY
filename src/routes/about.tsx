@@ -6,7 +6,6 @@ import {
   MapPin,
   Phone,
   Mail,
-  User,
   ExternalLink,
   ArrowRight,
   FileText,
@@ -15,7 +14,6 @@ import {
 import { seo } from "@/lib/seo";
 import { PageHero, WhySection, QuoteCTA } from "@/components/site/sections";
 import { Button } from "@/components/ui/button";
-import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import { site } from "@/data/site";
 import { images, responsiveImageProps } from "@/data/images";
 import { businessFacts } from "@/config/business-facts";
@@ -52,7 +50,7 @@ function About() {
               loading="lazy"
               className="w-full rounded-2xl object-cover shadow-soft transition-transform duration-500 hover:scale-[1.01]"
             />
-            <div className="absolute -bottom-4 -right-4 rounded-xl border border-border bg-card p-4 shadow-lift sm:p-5">
+            <div className="proof-caption">
               <div className="font-display text-xl font-bold text-secondary">Artwork Proof</div>
               <div className="text-xs text-muted-foreground">
                 Pre-production approval on every order
@@ -87,7 +85,7 @@ function About() {
       {/* What We Do & How We Work */}
       <section className="section-pad bg-card">
         <div className="container-site space-y-12">
-          <div className="mx-auto max-w-3xl text-center">
+          <div className="spread">
             <h2 className="mt-3 text-3xl font-bold">What We Do & How We Work</h2>
             <p className="mt-4 text-muted-foreground">
               We design, print, and deliver complete branded packaging suites across Pakistan:
@@ -97,10 +95,8 @@ function About() {
           </div>
 
           <div className="grid gap-6 md:grid-cols-3">
-            <div className="rounded-2xl border border-border bg-background p-6 shadow-soft">
-              <div className="flex size-12 items-center justify-center rounded-xl bg-peach text-navy font-bold text-lg">
-                01
-              </div>
+            <div className="border-t pt-6">
+              <div className="text-secondary text-4xl tracking-tight">01</div>
               <h3 className="mt-4 text-xl font-semibold">1. Requirement & Logo</h3>
               <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                 Send your product selection, target size, estimated quantity, and brand logo via
@@ -109,10 +105,8 @@ function About() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border bg-background p-6 shadow-soft">
-              <div className="flex size-12 items-center justify-center rounded-xl bg-peach text-navy font-bold text-lg">
-                02
-              </div>
+            <div className="border-t pt-6">
+              <div className="text-secondary text-4xl tracking-tight">02</div>
               <h3 className="mt-4 text-xl font-semibold">2. Mockup & Quote</h3>
               <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                 Receive an itemised price breakdown and a digital mockup for review. We confirm
@@ -120,10 +114,8 @@ function About() {
               </p>
             </div>
 
-            <div className="rounded-2xl border border-border bg-background p-6 shadow-soft">
-              <div className="flex size-12 items-center justify-center rounded-xl bg-peach text-navy font-bold text-lg">
-                03
-              </div>
+            <div className="border-t pt-6">
+              <div className="text-secondary text-4xl tracking-tight">03</div>
               <h3 className="mt-4 text-xl font-semibold">3. Proof Approval & Print</h3>
               <p className="mt-2 text-sm text-muted-foreground leading-relaxed">
                 You approve a high-res digital proof or printed sample before mass printing begins.
@@ -136,7 +128,7 @@ function About() {
 
       {/* Production Standards & Quality Assurance */}
       <section className="section-pad">
-        <div className="container-site grid items-center gap-10 lg:grid-cols-2">
+        <div className="container-site max-w-3xl">
           <div className="space-y-6">
             <h2 className="text-3xl font-bold">Product Materials & Proof Review</h2>
             <p className="text-muted-foreground">
@@ -195,35 +187,6 @@ function About() {
                 <HelpCircle className="size-4" />
                 Reprint & Return Policy
               </Link>
-            </div>
-          </div>
-
-          {/* Owner / Leadership Card */}
-          <div className="rounded-2xl border border-border bg-card p-8 shadow-soft">
-            <div className="flex items-center gap-4">
-              <div className="flex size-16 items-center justify-center rounded-2xl bg-secondary/10 text-secondary">
-                <User className="size-8" />
-              </div>
-              <div>
-                <h3 className="text-xl font-bold">{businessFacts.company.founderName}</h3>
-                <p className="text-sm text-secondary font-medium">
-                  {businessFacts.company.founderRole}
-                </p>
-                <p className="text-xs text-muted-foreground">Printzy Custom Packaging</p>
-              </div>
-            </div>
-            <div className="mt-6 border-t border-border pt-4 text-sm text-muted-foreground leading-relaxed">
-              <p>
-                Contact our operations team to discuss your packaging requirements and next steps.
-              </p>
-            </div>
-            <div className="mt-6 flex flex-wrap gap-3">
-              <Button asChild size="sm" variant="outline">
-                <a href={site.whatsapp} target="_blank" rel="noopener noreferrer">
-                  <WhatsAppIcon />
-                  Speak with Operations
-                </a>
-              </Button>
             </div>
           </div>
         </div>

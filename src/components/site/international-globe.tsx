@@ -1,11 +1,15 @@
 "use client";
 
 import { Link } from "@tanstack/react-router";
-import { Globe3D, type GlobeMarker } from "@/components/ui/3d-globe";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
+import type { GlobeMarker } from "@/components/ui/3d-globe";
 import { Button } from "@/components/ui/button";
 import { WhatsAppButton } from "@/components/site/sections";
+import { ErrorBoundary } from "./ErrorBoundary";
+import { images, responsiveImageProps } from "@/data/images";
 
-export const internationalMarkers: GlobeMarker[] = [
+const Globe3D = lazy(() => import("@/components/ui/3d-globe"));
+const internationalMarkers: GlobeMarker[] = [
   {
     lat: 40.7128,
     lng: -74.006,
@@ -87,19 +91,37 @@ export const internationalMarkers: GlobeMarker[] = [
 ];
 
 export function InternationalGlobeShowcase() {
+  const photo = (
+    <img
+      src={images.boxes}
+      {...responsiveImageProps(images.boxes, "(min-width:1024px) 45vw, 100vw")}
+      alt="Printed kraft boxes"
+      className="h-full w-full object-cover"
+      loading="lazy"
+    />
+  );
+  const host = useRef<HTMLDivElement>(null);
+  const [nearby, setNearby] = useState(false);
+  useEffect(() => {
+    if (!host.current || !("IntersectionObserver" in window)) {
+      setNearby(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry?.isIntersecting) {
+          setNearby(true);
+          observer.disconnect();
+        }
+      },
+      { rootMargin: "400px" },
+    );
+    observer.observe(host.current);
+    return () => observer.disconnect();
+  }, []);
   return (
     <div className="relative mx-auto min-h-[460px] w-full max-w-7xl overflow-hidden rounded-3xl border border-border/60 bg-navy text-navy-foreground shadow-lift bg-grain">
-      {/* Decorative ambient gradients */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -left-20 -top-20 size-80 rounded-full bg-secondary/25 blur-3xl animate-blob"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute left-1/3 -bottom-20 size-72 rounded-full bg-primary/20 blur-3xl animate-blob-delayed"
-      />
-
-      <div className="relative z-10 flex flex-col justify-between p-6 sm:p-10 md:p-14 lg:max-w-2xl">
+      <div className="relative z-10 flex flex-col justify-between p-6 sm:p-10 md:p-14 lg:w-[55%]">
         <div>
           <h2 className="text-2xl font-extrabold tracking-tight text-navy-foreground sm:text-4xl lg:text-5xl">
             Custom Packaging Delivered Across the Globe
@@ -124,17 +146,28 @@ export function InternationalGlobeShowcase() {
       </div>
 
       {/* 3D Globe Container — centered within card */}
-      <div className="relative mx-auto h-[400px] w-full sm:h-[460px] md:absolute md:inset-y-0 md:right-0 md:flex md:h-full md:w-[520px] md:items-center md:justify-center lg:w-[600px]">
-        <Globe3D
-          className="h-full w-full md:h-[520px] md:w-[520px] lg:h-[600px] lg:w-[600px]"
-          markers={internationalMarkers}
-          config={{
-            atmosphereColor: "#4da6ff",
-            atmosphereIntensity: 20,
-            bumpScale: 5,
-            autoRotateSpeed: 0.8,
-          }}
-        />
+      <div
+        ref={host}
+        className="relative mx-auto h-[400px] w-full sm:h-[460px] lg:absolute lg:inset-y-0 lg:right-0 lg:flex lg:h-full lg:w-[45%] lg:items-center lg:justify-center"
+      >
+        {nearby ? (
+          <ErrorBoundary fallback={photo}>
+            <Suspense fallback={photo}>
+              <Globe3D
+                className="h-full w-full md:h-[520px] md:w-[520px] lg:h-[600px] lg:w-[600px]"
+                markers={internationalMarkers}
+                config={{
+                  atmosphereColor: "#4da6ff",
+                  atmosphereIntensity: 20,
+                  bumpScale: 5,
+                  autoRotateSpeed: 0,
+                }}
+              />
+            </Suspense>
+          </ErrorBoundary>
+        ) : (
+          photo
+        )}
       </div>
     </div>
   );

@@ -95,7 +95,7 @@ function ProductDetailPage() {
       </nav>
 
       {/* Product Hero Header */}
-      <section className="bg-hero section-pad pb-12 overflow-hidden">
+      <section className="product-story section-pad">
         <div className="container-site grid items-center gap-10 lg:grid-cols-2">
           <div>
             <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl md:text-5xl">
@@ -146,16 +146,16 @@ function ProductDetailPage() {
           </div>
 
           {/* Product Hero Image */}
-          <div className="relative mx-auto w-full max-w-lg">
+          <div className="relative w-full">
             <div className="overflow-hidden rounded-2xl bg-card border border-border/40 shadow-soft card-lift">
               <img
                 src={product.image}
                 {...responsiveImageProps(product.image, "(min-width: 1024px) 50vw, 100vw")}
                 alt={product.imageAlt}
                 width={1024}
-                height={768}
+                height={1024}
                 fetchPriority="high"
-                className="aspect-[4/3] w-full object-cover transition-transform duration-500 hover:scale-105"
+                className="aspect-square w-full object-cover transition-transform duration-500 hover:scale-[1.03]"
               />
             </div>
           </div>
