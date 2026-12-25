@@ -24,16 +24,16 @@ function Quote() {
   const { product } = Route.useSearch();
 
   return (
-    <>
+    <div className="quote-layout container-site">
       <PageHero
         title="Get a Free Quote"
         text="Share a few details so our team can review your requirements and prepare a quotation."
       />
       <section className="section-pad">
-        <div className="container-site max-w-2xl">
+        <div className="w-full">
           <QuoteRequestForm defaultProduct={product} />
         </div>
       </section>
-    </>
+    </div>
   );
 }

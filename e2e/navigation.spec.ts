@@ -6,7 +6,7 @@ test.describe("Site Navigation & Critical Page Rendering", () => {
     { path: "/products", titleFragment: "Products" },
     { path: "/industries", titleFragment: "Industries" },
     { path: "/how-it-works", titleFragment: "How It Works" },
-    { path: "/gallery", titleFragment: "Gallery" },
+    { path: "/gallery", titleFragment: "Products" },
     { path: "/about", titleFragment: "About" },
     { path: "/contact", titleFragment: "Contact" },
     { path: "/quote", titleFragment: "Quote" },
@@ -19,6 +19,7 @@ test.describe("Site Navigation & Critical Page Rendering", () => {
       const response = await page.goto(route.path);
       expect(response?.status()).toBe(200);
 
+      if (route.path === "/gallery") await expect(page).toHaveURL(/\/products\/?$/);
       // Verify page title
       await expect(page).toHaveTitle(new RegExp(route.titleFragment, "i"));
 

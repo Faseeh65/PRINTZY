@@ -1,6 +1,6 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, useRef } from "react";
 import { Link } from "@tanstack/react-router";
-import { Mail, Phone, Truck, Menu, Globe } from "lucide-react";
+import { Mail, Phone, Truck, Menu, Globe, ChevronDown, ArrowUp, ArrowUpRight } from "lucide-react";
 import { WhatsAppIcon } from "@/components/icons/WhatsAppIcon";
 import {
   Sheet,
@@ -14,10 +14,14 @@ import { site, navLinks } from "@/data/site";
 import { products } from "@/data/products";
 import { trackGtmWhatsAppClick } from "@/lib/gtm";
 
+import { industries } from "@/data/industries";
+import { industryPhotos, alternatePhotos } from "@/data/showcase";
+import { responsiveImageProps } from "@/data/images";
+
 export function TopBar() {
   return (
-    <div className="hidden bg-navy text-sm text-navy-foreground md:block">
-      <div className="container-site flex h-10 items-center justify-end gap-6">
+    <div className="announcement hidden bg-navy text-sm text-navy-foreground md:block">
+      <div className="container-site flex h-9 items-center justify-end gap-6">
         <Link
           to="/export-custom-packaging"
           className="inline-flex items-center gap-1.5 transition-colors duration-200 text-peach hover:underline font-medium"
@@ -50,17 +54,49 @@ export function TopBar() {
 }
 
 export function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const [menu, setMenu] = useState<string | null>(null);
+  const [preview, setPreview] = useState(0);
+  const header = useRef<HTMLElement>(null);
+  function showMenu(label: string | null) {
+    setMenu(label);
+    setPreview(0);
+  }
+
   const [open, setOpen] = useState(false);
   useEffect(() => {
-    const on = () => setScrolled(window.scrollY > 8);
+    let previous = window.scrollY;
+    const on = () => {
+      const y = window.scrollY;
+      if (Math.abs(y - previous) < 8) return;
+      setHidden(y > 160 && y > previous);
+      previous = y;
+    };
+    const dismiss = (event: PointerEvent) => {
+      if (!header.current?.contains(event.target as Node)) setMenu(null);
+    };
+    document.addEventListener("pointerdown", dismiss);
     on();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    return () => {
+      window.removeEventListener("scroll", on);
+      document.removeEventListener("pointerdown", dismiss);
+    };
   }, []);
   return (
     <header
-      className={`sticky top-0 z-40 bg-card/95 backdrop-blur transition-all duration-300 ${scrolled ? "shadow-soft py-0" : "py-1"}`}
+      ref={header}
+      className="masthead sticky top-0 z-40"
+      data-hidden={hidden && !menu && !open}
+      onKeyDown={(e) => {
+        if (e.key === "Escape" && menu) {
+          header.current?.querySelector<HTMLButtonElement>('[aria-expanded="true"]')?.focus();
+          showMenu(null);
+        }
+      }}
+      onBlur={(e) => {
+        if (!e.currentTarget.contains(e.relatedTarget)) showMenu(null);
+      }}
     >
       <div className="container-site flex h-16 items-center justify-between gap-3 py-2 sm:h-18 sm:gap-4">
         <Link to="/" aria-label="Printzy home" className="flex min-w-0 shrink items-center group">
@@ -73,25 +109,80 @@ export function Navbar() {
           />
         </Link>
         <nav aria-label="Main navigation" className="hidden lg:block">
-          <ul className="flex items-center gap-0.5 xl:gap-1">
-            {navLinks.map((l) => (
-              <li key={l.to}>
-                <Link
-                  to={l.to}
-                  className="whitespace-nowrap rounded-lg px-2.5 py-1.5 text-sm font-medium text-foreground transition-all duration-200 hover:text-secondary hover:bg-accent/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  activeProps={{ className: "text-secondary font-semibold bg-accent/30" }}
-                  activeOptions={{ exact: true }}
+          <ul className="main-links">
+            {navLinks.map((l) => {
+              const entries =
+                l.to === "/products"
+                  ? products.map((p) => ({
+                      title: p.title,
+                      to: "/products/" + p.slug,
+                      image: alternatePhotos[p.slug] ?? p.image,
+                    }))
+                  : l.to === "/industries"
+                    ? industries.map((item, i) => ({ ...item, image: industryPhotos[i]! }))
+                    : null;
+              const expanded = menu === l.label;
+              const src = entries?.[preview]?.image;
+              return (
+                <li
+                  key={l.to}
+                  onBlur={(e) => {
+                    if (!e.currentTarget.contains(e.relatedTarget)) showMenu(null);
+                  }}
                 >
-                  {l.label}
-                </Link>
-              </li>
-            ))}
+                  <Link to={l.to} onClick={() => showMenu(null)} activeOptions={{ exact: true }}>
+                    {l.label}
+                  </Link>
+                  {entries && (
+                    <>
+                      <button
+                        type="button"
+                        aria-label={"Browse " + l.label}
+                        aria-expanded={expanded}
+                        aria-controls={expanded ? "browse" : undefined}
+                        onClick={() => showMenu(expanded ? null : l.label)}
+                      >
+                        <ChevronDown size={15} />
+                      </button>
+                      {expanded && (
+                        <div id="browse" className="browse">
+                          <div className="container-site">
+                            <div>
+                              {entries.map((item, i) => (
+                                <Link
+                                  key={item.title}
+                                  to={item.to}
+                                  onClick={() => showMenu(null)}
+                                  onMouseEnter={() => setPreview(i)}
+                                  onFocus={() => setPreview(i)}
+                                >
+                                  {item.title}
+                                  <ArrowUpRight size={16} />
+                                </Link>
+                              ))}
+                            </div>
+                            {src && (
+                              <img
+                                key={src}
+                                alt=""
+                                src={src}
+                                {...responsiveImageProps(src, "300px")}
+                              />
+                            )}
+                          </div>
+                        </div>
+                      )}
+                    </>
+                  )}
+                </li>
+              );
+            })}
           </ul>
         </nav>
         <div className="flex items-center gap-2">
           <Button asChild className="hidden sm:inline-flex" shimmer>
             <Link to="/quote" search={{ product: undefined }}>
-              Get a Free Quote
+              Get a Free Quote <ArrowUpRight aria-hidden />
             </Link>
           </Button>
           <Sheet open={open} onOpenChange={setOpen}>
@@ -105,15 +196,13 @@ export function Navbar() {
                 <Menu aria-hidden="true" />
               </Button>
             </SheetTrigger>
-            <SheetContent
-              side="right"
-              className="flex w-[min(20rem,calc(100vw-1rem))] flex-col bg-card"
-            >
+            <SheetContent side="right" className="mobile-nav flex flex-col bg-card">
               <SheetTitle className="font-display text-foreground">Menu</SheetTitle>
               <SheetDescription className="sr-only">Site navigation menu links</SheetDescription>
               <nav aria-label="Mobile navigation" className="mt-4 flex flex-col">
-                {navLinks.map((l) => (
+                {navLinks.map((l, i) => (
                   <Link
+                    style={{ animationDelay: i * 50 + "ms" }}
                     key={l.to}
                     to={l.to}
                     onClick={() => setOpen(false)}
@@ -154,6 +243,18 @@ export function Footer() {
       className="bg-navy pb-[calc(5rem+env(safe-area-inset-bottom))] text-navy-foreground md:pb-0"
       aria-label="Site footer"
     >
+      <div className="container-site footer-top">
+        <button
+          onClick={() => {
+            window.scrollTo({ top: 0 });
+            document
+              .querySelector<HTMLAnchorElement>('a[href="#main-content"]')
+              ?.focus({ preventScroll: true });
+          }}
+        >
+          Back to top <ArrowUp />
+        </button>
+      </div>
       <h2 className="sr-only">Footer navigation and company information</h2>
       <div className="container-site grid grid-cols-1 gap-x-8 gap-y-10 py-12 sm:grid-cols-2 sm:py-14 lg:grid-cols-5 lg:py-16">
         <div className="sm:col-span-2 lg:col-span-1">
@@ -374,11 +475,11 @@ export function FloatingActions() {
         rel="noopener noreferrer"
         onClick={() => trackGtmWhatsAppClick("floating_button")}
         aria-label="Chat with Printzy on WhatsApp"
-        className="wa-pulse fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-3 z-40 inline-flex size-12 items-center justify-center rounded-full shadow-soft transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-lift active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366] sm:right-4 md:bottom-6 md:right-6 md:size-14"
+        className="wa-contact fixed bottom-[calc(5rem+env(safe-area-inset-bottom))] right-3 z-40 inline-flex size-12 items-center justify-center rounded-full shadow-soft transition-all duration-300 hover:scale-110 hover:-translate-y-1 hover:shadow-lift active:scale-95 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-[#25D366] sm:right-4 md:bottom-6 md:right-6 md:size-14"
       >
-        <WhatsAppIcon className="size-12 md:size-14" aria-hidden="true" />
+        <WhatsAppIcon className="size-full" aria-hidden="true" />
       </a>
-      <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t bg-card p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:hidden">
+      <div className="contact-bar fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t bg-card p-2 pb-[calc(0.5rem+env(safe-area-inset-bottom))] md:hidden">
         <Button asChild variant="outline" className="min-h-11">
           <a href={site.phoneHref} aria-label={`Call Printzy at ${site.phoneDisplay}`}>
             <Phone aria-hidden="true" />

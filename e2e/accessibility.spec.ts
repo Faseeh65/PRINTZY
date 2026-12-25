@@ -75,7 +75,7 @@ test.describe("WCAG 2.1 AA Accessibility & Keyboard Navigation Suite", () => {
     await phoneInput.focus();
     await expect(phoneInput).toBeFocused();
 
-    const productSelect = page.getByLabel(/Product/i);
+    const productSelect = page.getByRole("combobox", { name: /Product/i });
     await expect(productSelect).toBeVisible();
     await productSelect.focus();
     await expect(productSelect).toBeFocused();

@@ -1,6 +1,14 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useRef, useEffect, useCallback } from "react";
 import { Link } from "@tanstack/react-router";
-import { Check, ChevronLeft, ChevronRight, ArrowRight } from "lucide-react";
+import {
+  Check,
+  ChevronLeft,
+  ChevronRight,
+  ArrowRight,
+  ArrowDown,
+  ArrowUpRight,
+  ArrowLeft,
+} from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   Accordion,
@@ -8,14 +16,15 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from "@/components/ui/accordion";
-import { Reveal, SectionHeader, ProductCard, IndustryCard, StepCard } from "./primitives";
+import { Reveal, SectionHeader, ProductCard } from "./primitives";
 import { QuoteRequestForm } from "./QuoteRequestForm";
-import { site } from "@/data/site";
+import { Directory, Timeline } from "./studio";
+import { alternatePhotos } from "@/data/showcase";
 import { products } from "@/data/products";
 import { industries } from "@/data/industries";
 import { faqs } from "@/data/faqs";
 import { clientReviews, clientLogos, caseStudies } from "@/data/proof";
-import { images, gallery, responsiveImageProps } from "@/data/images";
+import { gallery, responsiveImageProps } from "@/data/images";
 import { trackGtmWhatsAppClick } from "@/lib/gtm";
 import { buildWhatsAppUrl } from "@/config/business-facts";
 
@@ -44,89 +53,112 @@ export function WhatsAppButton({
   );
 }
 
-/* ───────── 1. HERO — brand launch partner composition ───────── */
-export function Hero() {
-  return (
-    <section className="bg-hero border-b border-border/50 section-pad">
-      <div className="container-site grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-        {/* Copy */}
-        <div>
-          <Reveal delay={100}>
-            <h1 className="tracking-tight text-balance">Launch Your Brand with One Partner.</h1>
-          </Reveal>
-          <Reveal delay={150}>
-            <p className="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-              From custom packaging and premium printing to complete branding solutions, Printzy
-              helps businesses build professional brands without dealing with multiple vendors.
-            </p>
-          </Reveal>
-          <Reveal delay={200}>
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
-              <Button asChild size="lg">
-                <Link to="/quote" search={{ product: undefined }}>
-                  Get a Free Quote
-                </Link>
-              </Button>
-              <Button asChild size="lg" variant="outline">
-                <a href="#solutions">
-                  <span>Explore Packaging Solutions</span>
-                  <ArrowRight className="size-4" aria-hidden="true" />
-                </a>
-              </Button>
-            </div>
-          </Reveal>
-          <Reveal delay={250}>
-            <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-2.5 text-sm font-medium text-foreground sm:grid-cols-3">
-              {[
-                "Custom Packaging",
-                "Printing",
-                "Branding",
-                "Design",
-                "Consultation",
-                "Production Management",
-              ].map((t) => (
-                <li key={t} className="inline-flex items-center gap-2">
-                  <Check className="size-4 shrink-0 text-secondary" aria-hidden="true" />
-                  <span>{t}</span>
-                </li>
-              ))}
-            </ul>
-          </Reveal>
-        </div>
+/* ───────── 1. HERO — editorial brand launch partner composition ───────── */
+const scenes = [gallery[0]!, gallery[1]!, gallery[5]!];
 
-        {/* Clean calm packaging showcase — cup + box + bag */}
-        <Reveal delay={150} className="relative mx-auto w-full max-w-lg">
-          <div className="relative aspect-[4/3]">
-            <img
-              src={images.food}
-              {...responsiveImageProps(images.food, "(min-width: 1024px) 50vw, 100vw")}
-              alt="Custom branded food box, coffee cup and takeaway packaging suite by Printzy"
-              width={1024}
-              height={768}
-              fetchPriority="high"
-              className="h-full w-full rounded-2xl border border-border/50 object-cover shadow-soft"
-            />
-            <img
-              src={images.cups}
-              {...responsiveImageProps(images.cups, "(min-width: 1024px) 20vw, 35vw")}
-              alt="Custom printed coffee cups for growing brands in Pakistan"
-              width={400}
-              height={400}
-              loading="lazy"
-              className="absolute -left-3 -top-3 w-[34%] rounded-xl border-4 border-card object-cover shadow-lift md:-left-6 md:-top-5"
-            />
-            <img
-              src={images.bags}
-              {...responsiveImageProps(images.bags, "(min-width: 1024px) 20vw, 35vw")}
-              alt="Kraft and white paper bags with custom logo printing"
-              width={400}
-              height={400}
-              loading="lazy"
-              className="absolute -bottom-3 -right-3 w-[32%] rounded-xl border-4 border-card object-cover shadow-lift md:-bottom-5 md:-right-6"
-            />
+export function Hero() {
+  const headline = "Launch Your Brand with One Partner.";
+  const words = headline.slice(0, -1).split(" ");
+  const [index, setIndex] = useState(0);
+  const start = useRef<{ x: number; y: number } | null>(null);
+  function move(delta: number) {
+    setIndex((i) => (i + delta + scenes.length) % scenes.length);
+  }
+  return (
+    <section aria-label="Printzy packaging" className="launch">
+      <div className="launch-layout">
+        <div className="launch-copy">
+          <h1>
+            {[0, 2, 4].map((offset, i) => (
+              <span key={offset}>
+                <span>
+                  {words.slice(offset, offset + 2).join(" ")}
+                  {i === 2 ? <em>.</em> : " "}
+                </span>
+              </span>
+            ))}
+          </h1>
+          <p>
+            From custom packaging and premium printing to complete branding solutions, Printzy helps
+            businesses build professional brands without dealing with multiple vendors.
+          </p>
+          <div className="launch-links">
+            <Button asChild size="lg">
+              <Link to="/quote" search={{ product: undefined }}>
+                Get a Free Quote <ArrowUpRight aria-hidden />
+              </Link>
+            </Button>
+            <a href="#solutions">
+              Explore Packaging Solutions <ArrowDown size={17} aria-hidden />
+            </a>
           </div>
-        </Reveal>
+        </div>
+        <div
+          className="scenes"
+          role="region"
+          aria-roledescription="carousel"
+          aria-label="Packaging photography"
+          tabIndex={0}
+          onKeyDown={(e) => {
+            if (e.key === "ArrowLeft" || e.key === "ArrowRight") {
+              e.preventDefault();
+              move(e.key === "ArrowLeft" ? -1 : 1);
+            }
+          }}
+          onTouchStart={(e) => {
+            const t = e.touches[0];
+            start.current = t && e.touches.length === 1 ? { x: t.clientX, y: t.clientY } : null;
+          }}
+          onTouchEnd={(e) => {
+            const t = e.changedTouches[0],
+              s = start.current;
+            start.current = null;
+            if (!s || !t) return;
+            const dx = s.x - t.clientX;
+            if (Math.abs(dx) > Math.max(45, Math.abs(s.y - t.clientY) * 1.4)) move(Math.sign(dx));
+          }}
+        >
+          {scenes.map((scene, i) => (
+            <img
+              key={scene.src}
+              {...responsiveImageProps(scene.src, "(min-width: 900px) 54vw, 100vw")}
+              src={scene.src}
+              alt={scene.alt}
+              width={1024}
+              height={1024}
+              aria-hidden={i !== index}
+              fetchPriority={i === 0 ? "high" : "low"}
+            />
+          ))}
+          <div className="scene-nav">
+            <button aria-label="Previous photograph" onClick={() => move(-1)}>
+              <ArrowLeft />
+            </button>
+            <span aria-live="polite" aria-atomic="true">
+              {String(index + 1).padStart(2, "0")}{" "}
+              <i>
+                <b style={{ transform: "scaleX(" + (index + 1) / scenes.length + ")" }} />
+              </i>{" "}
+              03<span className="sr-only">{scenes[index]?.alt}</span>
+            </span>
+            <button aria-label="Next photograph" onClick={() => move(1)}>
+              <ArrowRight />
+            </button>
+          </div>
+        </div>
       </div>
+      <ul className="service-strip container-site">
+        {[
+          "Custom Packaging",
+          "Printing",
+          "Branding",
+          "Design",
+          "Consultation",
+          "Production Management",
+        ].map((t) => (
+          <li key={t}>{t}</li>
+        ))}
+      </ul>
     </section>
   );
 }
@@ -159,11 +191,11 @@ export function TrustBar() {
     >
       <div className="container-site">
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {trustPillars.map((item) => (
-            <div key={item.title} className="space-y-1">
+          {trustPillars.map((item, i) => (
+            <Reveal key={item.title} className="trust" delay={CARD_DELAYS[i]}>
               <p className="font-display text-sm font-semibold text-foreground">{item.title}</p>
               <p className="text-xs leading-relaxed text-muted-foreground">{item.text}</p>
-            </div>
+            </Reveal>
           ))}
         </div>
       </div>
@@ -213,17 +245,7 @@ export function SolutionsSection() {
           title="Complete Packaging Solutions"
           text="Whether you're launching a new business or scaling an existing one, Printzy manages every stage of your packaging journey."
         />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {solutionCards.map((card, idx) => (
-            <IndustryCard
-              key={card.title}
-              title={card.title}
-              text={card.text}
-              to={card.to}
-              delay={CARD_DELAYS[idx % CARD_DELAYS.length]}
-            />
-          ))}
-        </div>
+        <Directory items={solutionCards} />
       </div>
     </section>
   );
@@ -247,19 +269,14 @@ export function ProductsSection({
           title="Custom Branded Packaging We Deliver"
           text="We help businesses create premium branded packaging—coordinating cups, boxes, paper bags, napkins, sleeves, and stickers through one reliable partner."
         />
-        {/* Clean balanced grid showing Printzy's verified packaging categories */}
-        <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-          {products.map((p, idx) => (
-            <div
+        <div className="portfolio">
+          {products.map((p, i) => (
+            <ProductCard
               key={p.slug}
-              className={
-                idx < 2
-                  ? "h-full flex flex-col sm:col-span-1 lg:col-span-2"
-                  : "h-full flex flex-col sm:col-span-1"
-              }
-            >
-              <ProductCard {...p} delay={CARD_DELAYS[idx % CARD_DELAYS.length]} />
-            </div>
+              {...p}
+              image={alternatePhotos[p.slug] ?? p.image}
+              delay={CARD_DELAYS[i % 2]}
+            />
           ))}
         </div>
       </div>
@@ -281,11 +298,7 @@ export function IndustriesSection({
           title="Industries We Serve"
           text="Built for small and medium businesses launching or scaling products—from local cafés and restaurants to skincare and retail brands."
         />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
-          {industries.map((i, idx) => (
-            <IndustryCard key={i.title} {...i} delay={CARD_DELAYS[idx % CARD_DELAYS.length]} />
-          ))}
-        </div>
+        <Directory items={industries} industry />
       </div>
     </section>
   );
@@ -315,8 +328,6 @@ const steps = [
   },
 ];
 
-const STEP_DELAYS = [100, 150, 200, 250, 300] as const;
-
 export function HowItWorksSection({ heading = "h2" as "h1" | "h2" }) {
   return (
     <section id="process" className="section-pad bg-card border-y border-border/50">
@@ -326,17 +337,7 @@ export function HowItWorksSection({ heading = "h2" as "h1" | "h2" }) {
           title="How It Works"
           text="Five straightforward steps from product conversation to delivered packaging."
         />
-        <ol className="grid gap-8 md:grid-cols-5">
-          {steps.map((s, i) => (
-            <StepCard
-              key={s.title}
-              n={i + 1}
-              title={s.title}
-              text={s.text}
-              delay={STEP_DELAYS[i % STEP_DELAYS.length]}
-            />
-          ))}
-        </ol>
+        <Timeline steps={steps} />
       </div>
     </section>
   );
@@ -378,10 +379,25 @@ export function WhySection() {
           title="Why Growing Brands Choose Printzy"
           text="Instead of juggling separate packaging, print, and design vendors, businesses work with one dependable launch partner."
         />
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {features.map((f, idx) => (
-            <IndustryCard key={f.title} {...f} delay={CARD_DELAYS[idx % CARD_DELAYS.length]} />
-          ))}
+        <div className="benefits">
+          <Reveal>
+            <img
+              loading="lazy"
+              src={gallery[5]!.src}
+              {...responsiveImageProps(gallery[5]!.src, "(min-width:900px) 45vw,100vw")}
+              width={1024}
+              height={1024}
+              alt={gallery[5]!.alt}
+            />
+          </Reveal>
+          <div>
+            {features.map((f, idx) => (
+              <Reveal key={f.title} delay={CARD_DELAYS[idx % CARD_DELAYS.length]}>
+                <h3>{f.title}</h3>
+                <p>{f.text}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </div>
     </section>
@@ -715,7 +731,7 @@ export function HomeQuoteSection() {
 /* ───────── 10. FINAL CTA BAND (shared across interior pages) ───────── */
 export function QuoteCTA() {
   return (
-    <section className="bg-navy section-pad text-navy-foreground">
+    <section className="closing bg-navy section-pad text-navy-foreground">
       <Reveal className="container-site text-center">
         <h2 className="text-navy-foreground">Ready to Build Your Brand?</h2>
         <p className="mx-auto mt-4 max-w-xl text-lg text-navy-foreground/85">
@@ -737,10 +753,10 @@ export function QuoteCTA() {
 /* ───────── PageHero (shared) ───────── */
 export function PageHero({ title, text }: { title: string; text: string }) {
   return (
-    <section className="bg-hero py-12 sm:py-14 md:py-16 bg-grain">
-      <div className="container-site max-w-3xl text-center relative z-10">
+    <section className="page-intro section-pad">
+      <div className="container-site spread">
         <h1 className="text-balance">{title}</h1>
-        <p className="mx-auto mt-4 max-w-2xl text-base text-muted-foreground sm:text-lg">{text}</p>
+        <p className="text-muted-foreground">{text}</p>
       </div>
     </section>
   );
